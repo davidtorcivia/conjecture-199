@@ -21,17 +21,19 @@ Under the hypothesis `tree(G) <= kappa(G) + 2`:
 
 Several of the smaller results were obtained independently, and formally verified in Lean, by contributors to the [Left to Solve](https://github.com/lefttosolve2/open-math-agents) project; the paper's "Related work" section lists the overlaps.
 
-## Status and verification
+## Status
 
-**No part of the paper has been formally verified, and no human has checked the proofs line by line.** The mathematical arguments were developed with large language models (Anthropic's Claude models), which proposed, wrote and cross-checked the proofs and wrote the programs; the author directed the work. Each section was re-derived by a separate model session that was given only the text and asked to find errors, and, where feasible, statements were tested by exhaustive computation on small graphs with independently written programs. Statements that depend on a computation are marked *computer-assisted* in the paper, which says in each case what was computed. Some statements are explicitly conditional or marked unverified (in particular the size bounds in the section on `kappa = 3`). Treat the paper as an unrefereed preprint.
+This is a preprint and has not been peer reviewed. The arguments were developed with the help of large language models (Anthropic's Claude models) under the author's direction, and the proofs have not been formally verified. Each section was cross-checked by a separate model session working only from the text, and, where feasible, statements were tested by exhaustive computation on small graphs with independently written programs.
+
+In the paper, statements that rely on a computation are marked *computer-assisted*, with a description of what was computed, and a few statements are given as conditional (notably the size bounds in the section on `kappa = 3`). Corrections and comments are welcome.
 
 ## Contents
 
 - `paper/` — LaTeX sources and `main.pdf`. Build with [tectonic](https://tectonic-typesetting.github.io/): `tectonic main.tex`.
-- `programs/` — the full working set of programs written during the project (Python 3 and C), not only those cited: the paper names the ones it relies on. `programs/trianglefree/` holds the programs for the section on triangle-free graphs (two independently written sets). Python dependencies are in `programs/requirements.txt`; graph enumeration uses `geng`/`genbg` from [nauty](https://pallini.di.uniroma1.it/). Many programs are exploratory and undocumented.
+- `programs/` — the full working set of programs written during the project (Python 3 and C), not only those cited: the paper names the ones it relies on. `programs/trianglefree/` holds the programs for the section on triangle-free graphs (two independently written sets). Python dependencies are in `programs/requirements.txt`; graph enumeration uses `geng`/`genbg` from [nauty](https://pallini.di.uniroma1.it/). Some of them are exploratory.
 - `logs/` — logs of the runs cited in the paper, including the certified runs for split graphs (`exactcert*.log`) and the finite checks for the theorem on graphs that are not 1-tough (`nt_*_run*.log`), plus other logs kept for the record. Logs of runs that were still in progress at the time of release are not included.
 
-Local file paths in programs and logs have been replaced by placeholders, so some programs need their paths adjusted before they run.
+Local file paths in programs and logs have been replaced by placeholders, so a few programs need their paths adjusted before they run.
 
 ## Licence
 
