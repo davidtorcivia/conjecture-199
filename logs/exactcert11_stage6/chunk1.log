@@ -1,0 +1,9 @@
+sub-case (23, 20, 4, 11, 2, 1, 11): dead; cumulative certified 360, LP-feasible 0, failed 0
+sub-case (24, 20, 4, 10, 1, 1, 11): dead; cumulative certified 797, LP-feasible 0, failed 0
+sub-case (24, 22, 4, 13, 1, 1, 11): dead; cumulative certified 1133, LP-feasible 0, failed 0
+sub-case (25, 20, 4, 10, 1, 1, 11): dead; cumulative certified 1590, LP-feasible 0, failed 0
+sub-case (25, 21, 4, 12, 2, 1, 12): dead; cumulative certified 2357, LP-feasible 0, failed 0
+sub-case (26, 20, 4, 10, 1, 1, 12): dead; cumulative certified 3270, LP-feasible 0, failed 0
+sub-case (26, 21, 5, 11, 1, 1, 12): dead; cumulative certified 4428, LP-feasible 0, failed 0
+sub-case (27, 21, 4, 12, 1, 1, 12): dead; cumulative certified 5270, LP-feasible 0, failed 0
+CHUNK DONE: sub-cases 8; certified 5270, LP-feasible 0, failed 0; alive []

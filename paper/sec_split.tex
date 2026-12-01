@@ -126,7 +126,7 @@ The proof (Appendix~\ref{app:sp-systems}) is a row-by-row derivation: every cons
 For $6\le\kappa\le11$ there is no admissible chain.
 \end{proposition}
 
-This is established by the completed runs listed in Table~\ref{tab:sp-runs}: every stage line in force reports ``failed $0$'' (the one void line is explained in the caption), and nothing is LP-feasible after the last stage. The drivers enumerate all $(k,m)$ in the range of Lemma~\ref{lem:sp-valid}, all parameter values in the ranges of Appendix~\ref{app:sp-systems}, and pass to the next stage exactly the tuples whose system is LP-feasible.
+This is established by the completed runs listed in Table~\ref{tab:sp-runs}: every stage reports ``failed $0$'', and nothing is LP-feasible after the last stage. The drivers enumerate all $(k,m)$ in the range of Lemma~\ref{lem:sp-valid}, all parameter values in the ranges of Appendix~\ref{app:sp-systems}, and pass to the next stage exactly the tuples whose system is LP-feasible.
 
 \begin{table}[ht]
 \centering\footnotesize
@@ -139,10 +139,10 @@ $\kappa$ & driver & log & certificates for $\Sigma_1,\Sigma_2,\Sigma_3,\Sigma_4,
 8 & \texttt{full3} & same file & 657, 146, 1245, 265; nothing after $\Sigma_4$\\
 9 & \texttt{full3} & \texttt{exactcert9\_full3\_run.log} & 1032, 304, 2189, 976, 33; nothing after $\Sigma_5$\\
 10 & \texttt{full3} & \texttt{exactcert10\_full3\_run.log} & 1526, 550, 3513, 2894, 290, 4333; nothing after $\Sigma_6$\\
-11 & \texttt{full2}, \texttt{last} & \texttt{exactcert11\_full.log} & 2168, 908, 5236, 7507, 1508, 44\,877, 8861\\
+11 & \texttt{full3}, \texttt{stage6}, \texttt{last} & \texttt{exactcert11\_summary\_2026-11-30.log} & 2168, 908, 5236, 7507, 1508, 44\,877, 8861\\
 \bottomrule
 \end{tabular}
-\caption{Completed certified runs; drivers are \texttt{exactcert\_<name>.py} and logs are in \texttt{conj199-tools/}. For $\kappa=11$ the first attempt at $\Sigma_7$ (inside \texttt{exactcert\_full2.py}, with \texttt{exactcert.py}) reported ``failed 8861'' and is void; $\Sigma_7$ was redone for the single tuple $(k,m,q,t,h,\ell,\tau)=(26,20,4,11,1,1,13)$ surviving $\Sigma_6$ by twelve runs of \texttt{exactcert\_last.py} (with \texttt{exactcert2.py}), one for each $r\in\{11,12,13\}$ and each block $\pi$ of $u^*$, which certified all $8861$ systems with no failure and left nothing LP-feasible; $783$ further combinations $(r,\pi,\sigma)$ are excluded without a linear programme because $x^*$ of type $\sigma$ would be adjacent to all of $\pi\ni u^*$. The totals line of that log was added by hand.}\label{tab:sp-runs}
+\caption{Completed certified runs; drivers are \texttt{exactcert\_<name>.py} and logs are in \texttt{logs/}. For $\kappa=11$ the stages $\Sigma_1$--$\Sigma_5$ were run by \texttt{exactcert\_full3.py}; $\Sigma_6$ by \texttt{exactcert\_stage6.py}, which applies the same routine in parallel to the $102$ tuples surviving $\Sigma_5$ (logs in \texttt{exactcert11\_stage6/}) and leaves the single tuple $(k,m,q,t,h,\ell,\tau)=(26,20,4,11,1,1,13)$; and $\Sigma_7$ for that tuple by twelve runs of \texttt{exactcert\_last.py}, one for each $r\in\{11,12,13\}$ and each block $\pi$ of $u^*$ (logs in \texttt{exactcert11\_last/}), which certify all $8861$ systems and leave nothing LP-feasible; $783$ further combinations $(r,\pi,\sigma)$ are excluded without a linear programme because $x^*$ of type $\sigma$ would be adjacent to all of $\pi\ni u^*$. Every stage reports no failed certificate.}\label{tab:sp-runs}
 \end{table}
 
 \emph{Status of the other values of $\kappa$.} For $\kappa=12$ a floating-point run of $\Sigma_1$, $\Sigma_3$ and $\Sigma_5$--$\Sigma_7$, restricted to $m\le2\kappa$ and to $z\in V(C_1)$, leaves no LP-feasible tuple (logs \texttt{float12\_refined\_closure.log} and \texttt{float12\_last\_stage.log}); a certified run is in progress and nothing is claimed for $\kappa=12$. For $\kappa=13$ the floating-point pipeline \texttt{float\_pipeline.py} (same restrictions; not completed for $30\le k\le34$; logs \texttt{k27.log}--\texttt{k47.log} in the directory \texttt{archive\_scratch\_2026-11-30/f13/}) finds that for $(k,m,q,t)=(32,23,2,11)$ and $(34,24,2,11)$ the systems $\Sigma_1$, $\Sigma_3$, $\Sigma_5$, $\Sigma_6$ and $\Sigma_7$ are LP-feasible for suitable values of the remaining parameters. So the method in its present form does not settle $\kappa=13$.

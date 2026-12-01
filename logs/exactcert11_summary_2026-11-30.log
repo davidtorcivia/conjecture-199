@@ -1,0 +1,12 @@
+# kappa = 11, complete certified run of 30 November 2026 (current code: exactcert2 certifier)
+# Stages 1-5: single process, exactcert_full3.py 11 (log exactcert11_stages1-5_run.log)
+kappa=11 histlp: certified 2168, LP-feasible 241, failed 0; feasible pairs 42
+hist4z: certified 908, LP-feasible 0, failed 0; alive []
+hist4c: certified 5236, LP-feasible 388, failed 0; alive profiles 388
+hist4h: certified 7507, LP-feasible 197, failed 0; alive sub-cases 197
+hist4j (dummy closure): certified 1508, LP-feasible 102, failed 0; alive (sub-case, tau) 102 [(23, 20, 4, 11, 
+# Stage 6 (hist4k): exactcert_stage6.py on 14 processes over the 102 tuples alive after stage 5 (logs exactcert11_stage6/chunk*.log)
+hist4k (refined closure): certified 44877, LP-feasible 1, failed 0; alive [(26, 20, 4, 11, 1, 1, 13)]
+# Stage 7 (hist4m): exactcert_last.py for the surviving tuple, r = 11, 12, 13 and blocks A, T, R, E (logs exactcert11_last/r*_*.log)
+hist4m: certified 8861, LP-feasible 0, failed 0; alive []; 783 of the 9644 (r, block, type) combinations excluded without a programme (u* not adjacent to x*)
+COMPLETE: every programme certified infeasible
