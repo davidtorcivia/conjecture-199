@@ -1,0 +1,7 @@
+n=13 d=4 D=5 kappa=4 alpha=6 tree=7 diam=3 bip=0 nbhd=0 L??EE?{}@m\_Fo
+n=13 d=4 D=6 kappa=4 alpha=6 tree=7 diam=3 bip=0 nbhd=0 L??E@syNFw^_~?
+n=13 d=4 D=6 kappa=4 alpha=6 tree=7 diam=3 bip=0 nbhd=0 L??E@sumBg^_~?
+n=13 d=4 D=5 kappa=4 alpha=6 tree=7 diam=3 bip=0 nbhd=0 L??E@sujAw^?|?
+n=13 d=5 D=6 kappa=5 alpha=6 tree=8 diam=2 bip=0 nbhd=1 L??FF?^Fvw^_~?
+n=13 d=4 D=5 kappa=4 alpha=6 tree=7 diam=3 bip=0 nbhd=0 L?`DA_{{?]@y{A
+n=13 d=4 D=6 kappa=4 alpha=6 tree=7 diam=3 bip=0 nbhd=0 L?`DA_{{?]@y{B

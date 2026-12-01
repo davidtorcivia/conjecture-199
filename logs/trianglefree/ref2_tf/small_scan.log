@@ -1,0 +1,61 @@
+== n=8 geng -tc -d3 -D4 kappa>=3
+7 graphs generated in 0.00 sec
+GCrb`o n=8 kappa=3 alpha=3 tree=5 deg=3..3
+read=7 pass_tree_delta=6 pass_kappa=6 bipartite=5 found=1
+== n=9 geng -tc -d3 -D4 kappa>=3
+12 graphs generated in 0.00 sec
+read=12 pass_tree_delta=1 pass_kappa=1 bipartite=1 found=0
+== n=10 geng -tc -d3 -D4 kappa>=3
+85 graphs generated in 0.00 sec
+I?rFf_{N? n=10 kappa=4 alpha=4 tree=6 deg=4..4
+read=85 pass_tree_delta=2 pass_kappa=2 bipartite=1 found=1
+== n=10 geng -tc -d4 -D5 kappa>=3
+7 graphs generated in 0.00 sec
+I?rFf_{N? n=10 kappa=4 alpha=4 tree=6 deg=4..4
+read=7 pass_tree_delta=7 pass_kappa=7 bipartite=6 found=1
+== n=11 geng -tc -d3 -D4 kappa>=3
+449 graphs generated in 0.01 sec
+J?bFF`wN?{? n=11 kappa=4 alpha=4 tree=6 deg=4..4
+read=449 pass_tree_delta=1 pass_kappa=1 bipartite=0 found=1
+== n=11 geng -tc -d4 -D5 kappa>=3
+9 graphs generated in 0.00 sec
+J?bFF`wN?{? n=11 kappa=4 alpha=4 tree=6 deg=4..4
+read=9 pass_tree_delta=3 pass_kappa=3 bipartite=2 found=1
+== n=12 geng -tc -d3 -D4 kappa>=3
+4079 graphs generated in 0.04 sec
+read=4079 pass_tree_delta=0 pass_kappa=0 bipartite=0 found=0
+== n=12 geng -tc -d4 -D5 kappa>=3
+115 graphs generated in 0.01 sec
+read=115 pass_tree_delta=5 pass_kappa=5 bipartite=5 found=0
+== n=13 geng -tc -d3 -D4 kappa>=3
+39560 graphs generated in 0.37 sec
+read=39560 pass_tree_delta=0 pass_kappa=0 bipartite=0 found=0
+== n=13 geng -tc -d4 -D5 kappa>=3
+1196 graphs generated in 0.11 sec
+read=1196 pass_tree_delta=0 pass_kappa=0 bipartite=0 found=0
+== n=13 geng -tc -d5 -D6 kappa>=3
+3 graphs generated in 0.01 sec
+read=3 pass_tree_delta=2 pass_kappa=2 bipartite=2 found=0
+== n=14 geng -tc -d3 -D4 kappa>=3
+452603 graphs generated in 4.15 sec
+read=452603 pass_tree_delta=0 pass_kappa=0 bipartite=0 found=0
+== n=14 geng -tc -d4 -D5 kappa>=3
+30881 graphs generated in 1.89 sec
+M?AEFBo}BwFoFoBw? n=14 kappa=5 alpha=5 tree=7 deg=5..5
+read=30881 pass_tree_delta=5 pass_kappa=5 bipartite=4 found=1
+== n=14 geng -tc -d5 -D6 kappa>=3
+97 graphs generated in 0.11 sec
+M?AEFBo}BwFoFoBw? n=14 kappa=5 alpha=5 tree=7 deg=5..5
+read=97 pass_tree_delta=74 pass_kappa=74 bipartite=73 found=1
+== n=15 geng -tc -d5 -D6 kappa>=5
+N??FFB_~Fw^_FwFwB{? n=15 kappa=6 alpha=6 tree=8 deg=6..6
+read=597 pass_tree_delta=12 pass_kappa=12 bipartite=11 found=1
+== n=15 geng -tc -d6 -D7 kappa>=5
+N??FFB_~Fw^_FwFwB{? n=15 kappa=6 alpha=6 tree=8 deg=6..6
+read=3 pass_tree_delta=3 pass_kappa=3 bipartite=2 found=1
+== n=16 geng -tc -d5 -D6 kappa>=5
+O??EEBo{Fw^_NoNo@}?^_ n=16 kappa=6 alpha=6 tree=8 deg=6..6
+read=41915 pass_tree_delta=8 pass_kappa=8 bipartite=7 found=1
+== n=16 geng -tc -d6 -D7 kappa>=5
+O??EEBo{Fw^_NoNo@}?^_ n=16 kappa=6 alpha=6 tree=8 deg=6..6
+read=137 pass_tree_delta=131 pass_kappa=131 bipartite=130 found=1

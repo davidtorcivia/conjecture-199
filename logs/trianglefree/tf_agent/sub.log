@@ -1,0 +1,9 @@
+UNSAT base=A7x1 k=5 n=20 after 121 iterations (3600 tree clauses, 0 other) 2s
+-- finished A7x1 5 (exit/timeout)
+UNSAT base=A3x3 k=7 n=24 after 294 iterations (8761 tree clauses, 0 other) 53s
+-- finished A3x3 7 (exit/timeout)
+UNSAT base=A4x2 k=6 n=22 after 214 iterations (6390 tree clauses, 0 other) 11s
+-- finished A4x2 6 (exit/timeout)
+UNSAT base=A8x1 k=6 n=23 after 225 iterations (6720 tree clauses, 0 other) 18s
+-- finished A8x1 6 (exit/timeout)
+-- A2x4 5 interrupted after ~5 min (restarted in sub2 logs)

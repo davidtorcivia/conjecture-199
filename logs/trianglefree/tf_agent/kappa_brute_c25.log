@@ -1,0 +1,4 @@
+n=25: 726206 subsets of size <= 7 removed, 0 disconnect the graph
+separator: 0 1 5 6 10 11 15 16
+separator: 1 2 6 7 11 12 16 17
+n=25: 1807781 subsets of size <= 8 removed, 25 disconnect the graph

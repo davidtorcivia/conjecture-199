@@ -1,0 +1,32 @@
+graphs read 8, kept 2
+n=8 d=3 D=4 kappa=3 alpha=4 tree=6 diam=2 bip=0 nbhd=1 G?o~f_
+n=8 d=3 D=3 kappa=3 alpha=3 tree=5 diam=2 bip=0 nbhd=1 GCrb`o
+graphs read 23, kept 10
+n=9 d=3 D=4 kappa=3 alpha=4 tree=6 diam=2 bip=0 nbhd=1 H?bF`xw
+n=9 d=3 D=4 kappa=3 alpha=4 tree=6 diam=3 bip=0 nbhd=0 H?be`pw
+n=9 d=3 D=4 kappa=3 alpha=4 tree=6 diam=2 bip=0 nbhd=1 H?rF`zo
+n=9 d=3 D=4 kappa=3 alpha=4 tree=6 diam=2 bip=0 nbhd=0 H?q`qjo
+n=9 d=3 D=4 kappa=3 alpha=4 tree=6 diam=3 bip=0 nbhd=0 H?re`ro
+n=9 d=3 D=4 kappa=3 alpha=4 tree=6 diam=3 bip=0 nbhd=0 H?opvbE
+n=9 d=3 D=4 kappa=3 alpha=4 tree=6 diam=3 bip=0 nbhd=0 H?opuJo
+n=9 d=3 D=4 kappa=3 alpha=4 tree=6 diam=3 bip=0 nbhd=0 H?o~Dbo
+n=9 d=3 D=4 kappa=3 alpha=4 tree=6 diam=3 bip=0 nbhd=0 H?o~Fbo
+n=9 d=3 D=4 kappa=3 alpha=4 tree=6 diam=2 bip=0 nbhd=1 H?o~fbo
+graphs read 209, kept 9
+n=10 d=3 D=4 kappa=3 alpha=5 tree=6 diam=3 bip=0 nbhd=0 I?AFfP[N?
+n=10 d=3 D=5 kappa=3 alpha=5 tree=6 diam=3 bip=0 nbhd=0 I?B@nrw}?
+n=10 d=3 D=4 kappa=3 alpha=4 tree=6 diam=3 bip=0 nbhd=0 I?bFBo{{?
+n=10 d=3 D=4 kappa=3 alpha=4 tree=6 diam=2 bip=0 nbhd=1 I?bF`xw{?
+n=10 d=3 D=4 kappa=3 alpha=4 tree=6 diam=2 bip=0 nbhd=1 I?bF`xw]?
+n=10 d=3 D=4 kappa=3 alpha=4 tree=6 diam=3 bip=0 nbhd=0 I?bBV_{]?
+n=10 d=4 D=4 kappa=4 alpha=4 tree=6 diam=2 bip=0 nbhd=1 I?rFf_{N?
+n=10 d=3 D=4 kappa=3 alpha=4 tree=6 diam=3 bip=0 nbhd=0 I?opvBop_
+n=10 d=3 D=4 kappa=3 alpha=4 tree=6 diam=3 bip=0 nbhd=0 I?opuNo{?
+graphs read 2052, kept 7
+n=11 d=4 D=5 kappa=4 alpha=5 tree=7 diam=2 bip=0 nbhd=1 J?BEFo}}@{?
+n=11 d=4 D=5 kappa=4 alpha=5 tree=7 diam=2 bip=0 nbhd=1 J?B@hzI}Fo?
+n=11 d=4 D=4 kappa=4 alpha=5 tree=7 diam=3 bip=0 nbhd=0 J?B@xzoyEo?
+n=11 d=4 D=5 kappa=4 alpha=5 tree=7 diam=3 bip=0 nbhd=0 J?B@xzoyFo?
+n=11 d=4 D=5 kappa=4 alpha=5 tree=7 diam=3 bip=0 nbhd=0 J?B@xzo}Fo?
+n=11 d=4 D=5 kappa=4 alpha=5 tree=7 diam=2 bip=0 nbhd=1 J?B@xzw}Fo?
+n=11 d=4 D=4 kappa=4 alpha=4 tree=6 diam=2 bip=0 nbhd=1 J?bFF`wN?{?

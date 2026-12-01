@@ -1,0 +1,73 @@
+\section{The piece inequality and the component bound}\label{sec:components}
+
+We prove the piece inequality (Theorem~\ref{thm:piece}) and deduce the component bound (Theorem~\ref{thm:components}); the piece inequality is used again in Section~\ref{sec:cover}.
+
+\subsection{The counting chain}
+
+Throughout, $k\ge1$, $G$ is connected with $\tree(G)\le k+2$, $S\subseteq V(G)$, and $\mathcal{P}$ is a family of pieces over $S$ (Definition~\ref{def:tools-pieces}); this is the setting of Theorem~\ref{thm:piece} with $\mathcal{P}=\{P_1,\dots,P_r\}$. For $P\in\mathcal{P}$ put $w_P=\min\{|N_S(P)|,k\}$ and $\sigma_P=|N_S(P)|-w_P\ge0$, and let
+\[
+\Xi=\Xi_k(S,\mathcal{P})=\sum_{P\in\mathcal{P}}w_P-k|S| .
+\]
+Let $a$ be the number of saturated vertices of $S$ (Lemma~\ref{lem:tools-saturated}), $a_P$ the number of saturated vertices in $N_S(P)$, and $\iota=\iota(k)$.
+
+\begin{lemma}[Counting chain]\label{lem:comp-chain}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{it:comp-d} We have, with both sums non-negative,
+\begin{equation}\label{eq:comp-d}
+\Xi+\sum_{P\in\mathcal{P}}\sigma_P+\sum_{s\in S\text{ not saturated}}\bigl(k-|\mathcal{D}(s)|\bigr)=a .
+\end{equation}
+\item\label{it:comp-e} For every saturated $u\in S$,
+\begin{equation}\label{eq:comp-e}
+\begin{aligned}
+(k+1)+(a-1)\iota&\le\sum_{v\text{ saturated}}|\mathcal{D}(u)\cap\mathcal{D}(v)|=\sum_{P\in\mathcal{D}(u)}a_P\le\sum_{P\in\mathcal{D}(u)}|N_S(P)|\\
+&\le k(k+1)+\sum_{P\in\mathcal{D}(u)}\sigma_P\le k(k+1)+a-\Xi .
+\end{aligned}
+\end{equation}
+\item\label{it:comp-f} If $a\ge1$, then
+\begin{equation}\label{eq:comp-f}
+(a-1)(\iota-1)\le k^2-\Xi .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Count the pairs $(s,P)$ with $P\in\mathcal{D}(s)$: $\sum_P|N_S(P)|=\sum_s|\mathcal{D}(s)|$. The left side is $\Xi+k|S|+\sum_P\sigma_P$; on the right a saturated vertex contributes $k+1$ and any other $s$ contributes $k-(k-|\mathcal{D}(s)|)$ with $k-|\mathcal{D}(s)|\ge0$ (Lemma~\ref{lem:tools-saturated}\ref{it:tools-sat-a}).
+(b) The term $v=u$ is $k+1$ and each of the other $a-1$ terms is at least $\iota$ (Lemma~\ref{lem:tools-saturated}\ref{it:tools-sat-c}). The equality counts pairs $(v,P)$ with $P\in\mathcal{D}(u)\cap\mathcal{D}(v)$. Then use $a_P\le|N_S(P)|=w_P+\sigma_P\le k+\sigma_P$, $|\mathcal{D}(u)|=k+1$, and $\sum_P\sigma_P\le a-\Xi$ from (a).
+(c) Compare the ends of \eqref{eq:comp-e} and subtract $a-1$.
+\end{proof}
+
+\subsection{The piece inequality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:piece}]
+Empty sets $P_i$ may be discarded. If $\Xi\ge1$, then $a\ge\Xi$ by \eqref{eq:comp-d}, and \eqref{eq:comp-f} gives $(\Xi-1)(\iota-1)\le(a-1)(\iota-1)\le k^2-\Xi$, that is,
+\begin{equation}\label{eq:comp-Xi-iota}
+\Xi\,\iota\le k^2+\iota-1 ,
+\end{equation}
+which holds trivially if $\Xi\le0$. With $\iota=\frac{k+2}2$ (even $k$) or $\frac{k+3}2$ (odd $k$) this reads $\Xi\le\frac{2k^2+k}{k+2}$, respectively $\Xi\le\frac{2k^2+k+1}{k+3}$, so $\Xi\le B(k)$ since $\Xi$ is an integer; and both fractions are less than $2k$ (as $k<4k$ and $k+1<6k$). For the last assertion, the $r'$ sets $P_i$ with $|N_S(P_i)|\ge k$ form a family of pieces with $w_P=k$ for all members, so $k(r'-|S|)\le B(k)<2k$ and $r'\le|S|+1$.
+\end{proof}
+
+\begin{corollary}[Piece lemma]\label{cor:comp-piecelemma}
+Let $k\ge1$, $G$ connected with $\tree(G)\le k+2$, $S\subseteq V(G)$, and $\mathcal{P}$ a family of pieces over $S$ each with at least $k$ neighbours in $S$. Then $|\mathcal{P}|\le|S|+1$.
+\end{corollary}
+
+\begin{lemma}\label{lem:comp-B}
+For every $k\ge1$,
+\begin{equation}\label{eq:comp-B}
+B(k)=2k-3+\bigl\lfloor\tfrac{6}{k+2}\bigr\rfloor\ \ (k\text{ even}),\qquad B(k)=2k-5+\bigl\lfloor\tfrac{16}{k+3}\bigr\rfloor\ \ (k\text{ odd}).
+\end{equation}
+So $B(1),\dots,B(8)=1,2,3,6,7,9,10,13$; $B(k)=2k-3$ for even $k\ge6$, $B(k)=2k-4$ for odd $7\le k\le13$, and $B(k)=2k-5$ for odd $k\ge15$.
+\end{lemma}
+
+This follows from $(2k-3)(k+2)=2k^2+k-6$ and $(2k-5)(k+3)=2k^2+k-15$; see Appendix~\ref{app:cover}, Lemma~\ref{lem:app-B}.
+
+\begin{remark}\label{rem:comp-sharp}
+$K_{k,k+1}$ has $\tree=k+2$ (an induced tree in a complete bipartite graph is a star), and with $S$ the smaller side and the vertices of the larger side as pieces, Corollary~\ref{cor:comp-piecelemma} is attained and $\Xi=k$; as $B(k)=k$ for $k\le3$, the piece inequality is attained for $k\le3$. For $k=4$ the bound $\Xi\le B(4)=6$ improves to $\Xi\le5$ (Lemma~\ref{lem:cover-sharp}), which is attained by a split graph on $12$ vertices (Appendix~\ref{app:cover}, Example~\ref{ex:app-split12}). We do not know the largest value of $\Xi$ for any $k\ge5$.
+\end{remark}
+
+\subsection{Proof of the component bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:components}]
+Let $A\subseteq V(G)$ with $c(G-A)\ge2$ (otherwise there is nothing to prove). Then $G$ is not complete and $\kappa\ge1$. For a component $C$ of $G-A$, $N(C)\subseteq A$ separates $C$ from the other components, so $|N_A(C)|\ge\kappa$. The components of $G-A$ form a family of pieces over $A$, and Corollary~\ref{cor:comp-piecelemma} with $k=\kappa$ gives $c(G-A)\le|A|+1$.
+\end{proof}
+
+The bound is attained by $K_{\kappa,\kappa+1}$, and the proof shows more generally: if $G$ is connected, $\tree(G)\le k+2$ and every component of $G-A$ has at least $k$ neighbours in $A$, then $c(G-A)\le|A|+1$.

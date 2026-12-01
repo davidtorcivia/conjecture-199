@@ -1,0 +1,21 @@
+m=3 t=4: min deg 2 on pairs, 3 on V1V2; #pair graphs 7343, #V1V2 graphs 209
+tested 300000, non-Hamiltonian 0
+m=4 t=4: min deg 2 on pairs, 3 on V1V2; #pair graphs 7343, #V1V2 graphs 209
+tested 200000, non-Hamiltonian 0
+m=5 t=4: min deg 2 on pairs, 3 on V1V2; #pair graphs 7343, #V1V2 graphs 209
+tested 100000, non-Hamiltonian 0
+m=3 t=5: min deg 3 on pairs, 4 on V1V2; #pair graphs 304186, #V1V2 graphs 1546
+tested 50000, non-Hamiltonian 0
+m=6 t=3: min deg 2 on pairs, 3 on V1V2; #pair graphs 34, #V1V2 graphs 1
+tested 200000, non-Hamiltonian 0
+RELAXED
+m=3 t=2: min deg 1 on pairs, 1 on V1V2; #pair graphs 7, #V1V2 graphs 7
+NON-HAMILTONIAN instance found
+NON-HAMILTONIAN instance found
+NON-HAMILTONIAN instance found
+NON-HAMILTONIAN instance found
+tested 343, non-Hamiltonian 52
+m=5 t=3: min deg 2 on pairs, 2 on V1V2; #pair graphs 34, #V1V2 graphs 34
+tested 200000, non-Hamiltonian 0
+m=4 t=4: min deg 2 on pairs, 2 on V1V2; #pair graphs 7343, #V1V2 graphs 7343
+tested 200000, non-Hamiltonian 0

@@ -1,0 +1,262 @@
+\section{Small connectivity, bipartite graphs and classical classes}\label{sec:classes}
+
+\providecommand{\cf}[1]{\hyperlink{cf#1}{\textup{(C#1)}}}
+
+In this section we prove Theorem~\ref{thm:classes}: the cases $\kappa\le1$ in Subsection~\ref{sec:cl-kappa1}, the case $\kappa=2$ in Subsection~\ref{sec:cl-prelim} (with the case analysis in Appendix~\ref{app:classes}), bipartite graphs in Subsection~\ref{sec:cl-bip}, and claw-free and interval graphs in Subsections~\ref{sec:cl-claw} and~\ref{sec:cl-interval}.
+We write $x\sim y$ if $x$ and $y$ are adjacent and $x\nsim y$ if they are distinct and non-adjacent; $N_S(x)=N(x)\cap S$ and $d_S(x)=|N_S(x)|$. A set $X$ is \emph{complete} (\emph{anticomplete}) to a disjoint set $Y$ if all (no) edges between $X$ and $Y$ are present. $F_1+F_2$ and $F_1\vee F_2$ denote the disjoint union and the join, and $\overline{G}$ the complement.
+Since deleting a leaf of a tree leaves a tree, $\tree(G)\le k-1$ if and only if no $k$ vertices of $G$ induce a tree.
+
+\subsection{Graphs with \texorpdfstring{$\tree(G)\le 3$}{tree(G) <= 3} and the cases \texorpdfstring{$\kappa\le 1$}{kappa <= 1}}\label{sec:cl-kappa1}
+
+The trees on four vertices are $P_4$ and the claw $K_{1,3}$, so $\tree(G)\le 3$ if and only if $G$ has neither $P_4$ nor the claw as an induced subgraph.
+
+\begin{lemma}\label{lem:cl-kappa1}
+Let $G$ be a connected graph with $\tree(G)\le 3$ \textup{(}no assumption on $\kappa(G)$\textup{)}. Then
+\textup{(i)} any two non-adjacent vertices have a common neighbour;
+\textup{(ii)} $\alpha(G)\le 2$;
+\textup{(iii)} $G$ is traceable.
+\end{lemma}
+
+\begin{proof}
+(i) A shortest path between non-adjacent vertices is induced; if it had four or more vertices, its first four would induce $P_4$.
+
+(ii) Let $\{a,b,c\}$ be independent and, by (i), $x$ a common neighbour of $a,b$. As $\{x,a,b,c\}$ does not induce a claw, $c\nsim x$; let $y$ be a common neighbour of $c$ and $x$ (so $y\notin\{a,b,c,x\}$). If $y\nsim a$, then $c\,y\,x\,a$ is an induced $P_4$; so $y\sim a$, likewise $y\sim b$, and $\{y,a,b,c\}$ induces a claw.
+
+(iii) Let $v_1\cdots v_k$ be a longest path, and suppose $k<|V(G)|$; as $G$ is connected, some $w$ off the path is adjacent to some $v_i$. Then $w\nsim v_1,v_k$, so $1<i<k$; and $v_1\nsim v_k$, as otherwise $w\,v_i\,v_{i+1}\cdots v_k\,v_1\cdots v_{i-1}$ is longer. So $\{w,v_1,v_k\}$ is independent, contradicting (ii).
+\end{proof}
+
+Part (iii) is the case $\kappa=1$ of the Chv\'atal--Erd\H{o}s theorem \cite{ce}.
+
+\begin{proposition}\label{lem:cl-structure}
+For a graph $G$ on $n\ge 2$ vertices the following are equivalent:
+\textup{(a)} $G$ is connected and $\tree(G)\le 3$;
+\textup{(b)} $\overline{G}$ is disconnected and each of its components is a single vertex or a complete bipartite graph $K_{a,b}$, $a,b\ge1$;
+\textup{(c)} $G=G_1\vee\dots\vee G_t$ with $t\ge 2$, each $G_i$ a single vertex or $K_a+K_b$ \textup{(}$a,b\ge 1$\textup{)}.
+Moreover, $G$ satisfies \textup{(a)} and $\kappa(G)=1$ if and only if $G=K_2$ or $G=K_1\vee(K_a+K_b)$ with $a,b\ge 1$, i.e.\ $G$ consists of two complete graphs with exactly one common vertex.
+\end{proposition}
+
+\begin{proof}
+(b)$\Leftrightarrow$(c) by complementation.
+(a)$\Rightarrow$(b): by Lemma~\ref{lem:cl-kappa1}(ii) $\overline{G}$ is triangle-free, and as $\overline{P_4}=P_4$ it has no induced $P_4$. In a component $D$ of $\overline{G}$ with at least two vertices, a shortest odd cycle would be an induced cycle of length at least five, which contains an induced $P_4$; so $D$ is bipartite, and two non-adjacent vertices on opposite sides would be joined by an induced path with at least four vertices; so $D$ is complete bipartite. If $\overline{G}=K_{a,b}$ were connected, $G=K_a+K_b$ would be disconnected.
+(b)$\Rightarrow$(a): vertices in different components of $\overline{G}$ are adjacent in $G$, and vertices in the same component have a common neighbour in another; so $G$ is connected. An induced $P_4$ of $G$ would be an induced $P_4$ of $\overline{G}$, inside one component $K_{a,b}$, whose induced subgraphs are complete bipartite or edgeless; and the leaves of an induced claw of $G$ would form a triangle of $\overline{G}$.
+
+For the last statement: a complete $G$ has $\kappa=1$ only if $G=K_2=K_1\vee K_1$. Otherwise $\kappa(G)=1$ means that $G$ has a cut vertex $v$. If $G-v$ meets two of the $G_i$ it is a join and connected; so $t=2$, $V(G_1)=\{v\}$, and $G_2=G-v$ is disconnected, i.e.\ $G_2=K_a+K_b$. Conversely $K_1\vee(K_a+K_b)$ is of the form (c) and has a cut vertex.
+\end{proof}
+
+\begin{corollary}\label{lem:cl-k01}
+Conjecture~199 holds for $\kappa(G)\le 1$. The graphs satisfying the hypothesis with $\kappa=0$ and $\kappa=1$ are $K_1$, and $K_2$ together with the graphs consisting of two complete graphs with exactly one common vertex, respectively.
+\end{corollary}
+
+\begin{proof}
+For $\kappa=0$, $G=K_1$. For $\kappa=1$ the hypothesis is $\tree(G)\le 3$; apply Lemma~\ref{lem:cl-kappa1}(iii) and Proposition~\ref{lem:cl-structure}.
+\end{proof}
+
+\subsection{The case \texorpdfstring{$\kappa=2$}{kappa = 2}}\label{sec:cl-prelim}
+
+\begin{theorem}\label{lem:cl-kappa2}
+Every graph $G$ with $\kappa(G)\ge 2$ and $\tree(G)\le 4$ is traceable. In particular Conjecture~199 holds for graphs with $\kappa(G)=2$.
+\end{theorem}
+
+The proof uses only the Chv\'atal--Erd\H{o}s theorem \cite{ce}, in the form \emph{every graph $F$ with $\alpha(F)\le\kappa(F)+1$ is traceable}. A minimal counterexample is reduced to a prime graph; a prime graph with $\tree\le4$ and $\alpha\ge4$ is a split graph (Proposition~\ref{lem:cl-primesplit}); and the resulting split graph is shown directly to be traceable. We state all intermediate results here; the long proofs, which consist of about a hundred verifications that five given vertices induce a tree, are in Appendix~\ref{app:classes}, where these verifications are listed in tables as \textup{(C1)}--\textup{(C95)}.
+
+A \emph{module} of $G$ is a set $M\subseteq V(G)$ such that every vertex outside $M$ is complete or anticomplete to $M$; it is \emph{proper} if $M\ne V(G)$. $G$ is \emph{prime} if it has no module $M$ with $2\le|M|<|V(G)|$.
+
+\begin{lemma}[Closure for paths; cf.\ \cite{bondychvatal}]\label{lem:cl-closure}
+Let $F$ be a graph on $n$ vertices and $a\nsim b$ vertices with $d(a)+d(b)\ge n-1$. If $F+ab$ is traceable, then so is $F$.
+\end{lemma}
+
+\begin{proof}
+Let $F^{*}$ be obtained from $F$ by adding a new vertex $s$ adjacent to all vertices of $F$. A Hamiltonian path of $F+ab$ together with $s$ forms a Hamiltonian cycle $D$ of $F^{*}+ab$. If $D$ does not contain $ab$, it is a Hamiltonian cycle of $F^{*}$.
+Otherwise $D-ab$ is a Hamiltonian path $a=y_1,y_2,\dots,y_{N}=b$ of $F^{*}$, where $N=n+1$. Let
+$I_a=\{i\in\{2,\dots,N\} : a\sim y_i\}$ and $I_b=\{i\in\{2,\dots,N\} : b\sim y_{i-1}\}$,
+adjacency being in $F^{*}$. Then $|I_a|=d(a)+1$ and $|I_b|=d(b)+1$, so $|I_a|+|I_b|\ge n+1>N-1$, and there is an index $i\in I_a\cap I_b$.
+Since $a\nsim b$ we have $i\ne 2$ and $i\ne N$, and $y_1\,y_2\cdots y_{i-1}\,y_N\,y_{N-1}\cdots y_i\,y_1$ is a Hamiltonian cycle of $F^{*}$.
+In both cases $F^{*}$ has a Hamiltonian cycle, and deleting $s$ from it leaves a Hamiltonian path of $F$.
+\end{proof}
+
+\begin{lemma}[Deleting a twin]\label{lem:cl-twin}
+Let $G$ have at least four vertices and $\kappa(G)\ge 2$. Let $Q$ be a clique with $|Q|\ge 2$ such that every vertex outside $Q$ with a neighbour in $Q$ is complete to $Q$, and the set $N(Q)$ of these vertices lies in one component of $G-Q$. Then for every $x'\in Q$, $\kappa(G-x')\ge 2$, and if $G-x'$ is traceable then so is $G$.
+\end{lemma}
+
+\begin{proof}
+By the assumptions, $N[q]=Q\cup N(Q)$ for every $q\in Q$. Let $G'=G-x'$; it has at least three vertices, so $\kappa(G')\ge 2$ means that $G'-A$ is connected for every $A\subseteq V(G')$ with $|A|\le 1$.
+Suppose that $G'-A$ is disconnected for such an $A$.
+If there is a vertex $q\in Q\setminus(\{x'\}\cup A)$, then every neighbour of $x'$ in $G-A$ lies in $N[q]$, hence in the component of $G'-A$ that contains $q$; so $G-A$ has as many components as $G'-A$ and is disconnected, contradicting $\kappa(G)\ge 2$.
+Otherwise $Q\setminus\{x'\}\subseteq A$, so $Q=\{x,x'\}$, $A=\{x\}$ and $G'-A=G-Q$. By assumption $N(Q)$ lies in one component of $G-Q$; every other component of $G-Q$ has no neighbour in $Q$ and is a component of $G$, so $G$ is disconnected, a contradiction.
+Hence $\kappa(G')\ge 2$.
+Now let $P'$ be a Hamiltonian path of $G'$, let $x\in Q\setminus\{x'\}$, and let $z$ be a vertex consecutive to $x$ on $P'$ (it exists as $|V(G')|\ge 2$).
+As $z\in N[x]\setminus\{x,x'\}\subseteq N(x')$ and $x\sim x'$, replacing the edge $xz$ of $P'$ by the path $x\,x'\,z$ gives a Hamiltonian path of $G$.
+\end{proof}
+
+\subsubsection*{Induced $5$-cycles}
+Let $\tree(G)\le 4$ (no connectivity assumption) and let $C=v_0v_1v_2v_3v_4$ be an induced $5$-cycle. Let $N(C)$ be the set of vertices outside $C$ with a neighbour on $C$, $N_C(x)=N(x)\cap V(C)$, and $R(C)=V(G)\setminus(V(C)\cup N(C))$. The proofs of the following four lemmas are short case distinctions (Appendix~\ref{app:cl-c5}).
+
+\begin{lemma}\label{lem:cl-c5-three}
+Every $x\in N(C)$ has at least three neighbours on $C$.
+\end{lemma}
+
+\begin{lemma}\label{lem:cl-c5-far}
+If $u\in N(C)$ has a neighbour in $R(C)$, then $u$ is adjacent to all five vertices of $C$.
+\end{lemma}
+
+\begin{lemma}\label{lem:cl-c5-join}
+If $u\in N(C)$ has a neighbour in $R(C)$ and $x\in N(C)$ is not adjacent to all vertices of $C$, then $u\sim x$.
+\end{lemma}
+
+\begin{lemma}\label{lem:cl-c5-dom}
+If $R(C)=\emptyset$, then $\alpha(G)\le 3$.
+\end{lemma}
+
+\begin{proposition}\label{lem:cl-primesplit}
+Let $G$ be a prime connected graph with $\tree(G)\le 4$ and $\alpha(G)\ge 4$. Then $G$ has no induced $5$-cycle, and $G$ is a split graph.
+More precisely, if $I$ is a maximum independent set of $G$ chosen so that $G-I$ has as many edges as possible, then $V(G)\setminus I$ is a clique.
+\end{proposition}
+
+The proof (Appendix~\ref{app:cl-primesplit}) produces, in each case, a module that contradicts primeness or an induced tree on five vertices. An induced $5$-cycle $C$ yields one: by Lemma~\ref{lem:cl-c5-dom} $R(C)\ne\emptyset$, and Lemmas~\ref{lem:cl-c5-far} and~\ref{lem:cl-c5-join} show that the co-component containing $V(C)$ of the set of vertices that neither lie in $R(C)$ nor have a neighbour in it is a module. Then, with $I$ as stated and $H=V(G)\setminus I$, every $u\in H$ has one to three neighbours in $I$, and for non-adjacent $u,v\in H$ the sets $N_I(u)$, $N_I(v)$ are either disjoint, or equal of size at least two, or \emph{nested} with sizes $(1,2)$ or $(2,3)$. Nested pairs and disjoint pairs are excluded in turn, by exhibiting a module or an induced tree on five vertices; hence non-adjacent vertices of $H$ have the same neighbours in $I$, and a co-component of $H$ with at least two vertices would be a module.
+
+\subsubsection*{Proof of Theorem~\ref{lem:cl-kappa2}}
+Suppose the theorem is false, and among the non-traceable graphs with $\kappa\ge 2$ and $\tree\le 4$ let $G$ have the fewest vertices, $n$, and subject to this the most edges. By the Chv\'atal--Erd\H{o}s theorem $\alpha(G)\ge\kappa(G)+2$, so
+\begin{equation}\label{eq:cl-alpha4}
+\alpha(G)\ge 4,\qquad\text{in particular } n\ge 5 .
+\end{equation}
+No vertex $u$ of $G$ is adjacent to all others, since $u$ and an independent set of four vertices would induce $K_{1,4}$ \cf{90}.
+
+\begin{claim}\label{lem:cl-A1}
+Every proper module of $G$ is a clique.
+\end{claim}
+
+For Claim~\ref{lem:cl-A1} (Appendix~\ref{app:cl-claims}), let $M$ be a proper module containing $u\nsim v$, $N$ the set of vertices complete to $M$ and $R$ the rest. Excluding induced five-vertex trees gives $R\ne\emptyset$, $\alpha(G[M])\le2$, and that every component $Q$ of $G[R]$ is a clique such that each vertex of $N$ with a neighbour in $Q$ is complete to $Q$ and has no other neighbour in $R$; a component with at least two vertices contains a twin removable by Lemma~\ref{lem:cl-twin}, so $R$ is independent and $|N|\ge2|R|$. Then non-adjacent $a,b\in M$ satisfy $d(a)+d(b)\ge n-1$, and by Lemma~\ref{lem:cl-closure} making $M$ a clique gives a non-traceable graph with $\kappa\ge2$, $\tree\le4$ and more edges, contrary to the choice of $G$.
+
+\begin{claim}\label{lem:cl-A2}
+The inclusion-maximal proper modules of $G$ form a partition $M_1,\dots,M_p$ of $V(G)$ into cliques, any two of which are complete or anticomplete to each other.
+If $v_i\in M_i$ for $1\le i\le p$, then $G_0=G[\{v_1,\dots,v_p\}]$ is a prime connected graph with $\tree(G_0)\le 4$ and $\alpha(G_0)\ge 4$.
+\end{claim}
+
+\begin{proof}[Proof of Claim~\ref{lem:cl-A2}]
+Every vertex lies in a proper module (itself), hence in a maximal one, and proper modules are cliques by Claim~\ref{lem:cl-A1}.
+\emph{Distinct maximal proper modules $M,M'$ are disjoint:} if $w\in M\cap M'$, then $M\cup M'$ is a module (a vertex outside it is complete or anticomplete to both $M$ and $M'$ according as it is adjacent to $w$ or not), so $M\cup M'$, which properly contains $M$, equals $V(G)$ by maximality, and $w$, which lies in the cliques $M$ and $M'$, is adjacent to all other vertices, which is excluded.
+\emph{They are complete or anticomplete to each other:} if some $y\in M'$ has a neighbour in $M$, then $y$ is complete to $M$; so every $x\in M$ has a neighbour in $M'$ and is complete to $M'$.
+So for $i\ne j$, $v_i\sim v_j$ if and only if $M_i$ is complete to $M_j$. Let $\rho(x)=v_i$ for $x\in M_i$; if $x\sim y$ then $\rho(x)=\rho(y)$ or $\rho(x)\sim\rho(y)$, and if $x\nsim y$ then $\rho(x)\nsim\rho(y)$ (the $M_i$ are cliques).
+Hence $G_0$ is connected ($\rho$ maps paths to walks), $\tree(G_0)\le4$ ($G_0$ is an induced subgraph), and $\alpha(G_0)\ge 4$ ($\rho$ maps an independent set of $G$ injectively to one of $G_0$).
+$G_0$ is prime: if $S_0$ is a module of $G_0$ with $2\le|S_0|<p$, then $M^{*}=\bigcup_{v_i\in S_0}M_i$ is a proper module of $G$ (a vertex $x\in M_j$, $v_j\notin S_0$, is complete or anticomplete to $M^{*}$ according as $v_j$ is to $S_0$) properly containing some $M_i$, contradicting maximality.
+\end{proof}
+
+\begin{claim}\label{lem:cl-A3}
+$G$ is a split graph: $V(G)=K\cup I$ with $K$ a clique, $I$ an independent set, $K\cap I=\emptyset$ and $|I|\ge 4$. Moreover
+\textup{(S1)} $d(x)=d_K(x)\ge 2$ for every $x\in I$;
+\textup{(S2)} $d_I(u)\le 3$ for every $u\in K$;
+\textup{(S3)} $|N_I(u)\symdiff N_I(v)|\le 2$ for all distinct $u,v\in K$.
+\end{claim}
+
+\begin{proof}
+By Proposition~\ref{lem:cl-primesplit} applied to $G_0$ of Claim~\ref{lem:cl-A2}, $V(G_0)=K_0\cup J_0$ with $K_0$ a clique and $J_0$ a maximum independent set, $|J_0|\ge 4$. Let $K=\bigcup_{v_i\in K_0}M_i$ and $I=\bigcup_{v_i\in J_0}M_i$; $K$ is a clique and the cliques $M_i$, $v_i\in J_0$, are pairwise anticomplete.
+If $Q=M_i$ with $v_i\in J_0$ had $|Q|\ge2$, then $N(Q)\subseteq K$ is complete to $Q$ ($Q$ is a module) and lies in one component of $G-Q$ ($K$ is a clique); for $x'\in Q$, Lemma~\ref{lem:cl-twin} gives $\kappa(G-x')\ge2$, and $\tree(G-x')\le4$, so $G-x'$ is traceable by the minimality of $n$, and so is $G$ by Lemma~\ref{lem:cl-twin}, a contradiction. So $I$ is independent and $|I|=|J_0|\ge4$.
+(S1): $d(x)\ge\kappa(G)\ge 2$. (S2): otherwise $u$ and four neighbours in $I$ induce $K_{1,4}$ \cf{95}. (S3): $\{u,v\}\cup(N_I(u)\symdiff N_I(v))$ induces a tree (a double star), so $2+|N_I(u)\symdiff N_I(v)|\le4$.
+\end{proof}
+
+\begin{claim}\label{lem:cl-A4}
+Any two vertices of $I$ have a common neighbour, and $|I|=4$.
+\end{claim}
+
+If $y_1,y_2\in I$ had no common neighbour, then by (S3) all vertices of $N(y_1)$ would have the same neighbourhood $C\cup\{y_1\}$ in $I$, and for distinct $a_1,b_1\in N(y_1)$ the graph $G-\{y_1,a_1\}$ would again have $\kappa\ge2$; a Hamiltonian path of it extends to $G$ by replacing an edge $b_1z$ by $b_1\,y_1\,a_1\,z$. If $|I|\ge5$, a vertex $u_0\in K$ with $d_I(u_0)$ maximal and a common neighbour of two vertices of $I\setminus N(u_0)$ violate (S3). Details are in Appendix~\ref{app:cl-claims}.
+
+\begin{claim}\label{lem:cl-A5}
+$G$ is traceable.
+\end{claim}
+
+Here $|I|=4$ and (S1)--(S3), Claim~\ref{lem:cl-A4} leave few possibilities: for $|K|=3$ the path is $x_1\,u_3\,x_2\,u_1\,x_3\,u_2\,x_4$, and for $|K|\ge4$ it has the form $x_1\,u_1\,x_2\,w_1\cdots w_2\,x_3\,u_2\,x_4$ with the rest of $K$ in the middle (Appendix~\ref{app:cl-claims}).
+Claim~\ref{lem:cl-A5} contradicts the choice of $G$, which proves Theorem~\ref{lem:cl-kappa2}. \qed
+
+\subsection{Bipartite graphs}\label{sec:cl-bip}
+
+\begin{lemma}[Moon--Moser \cite{moonmoser}]\label{lem:cl-moonmoser}
+Let $B$ be bipartite with sides $X,Y$, $|X|=|Y|=N\ge 2$, and $d(x)+d(y)\ge N+1$ for all non-adjacent $x\in X$, $y\in Y$. Then $B$ is Hamiltonian.
+\end{lemma}
+
+\begin{proof}
+Otherwise add edges between $X$ and $Y$ while no Hamiltonian cycle arises, obtaining $\widehat{B}\ne K_{N,N}$; let $x\in X$, $y\in Y$ be non-adjacent in $\widehat{B}$, so $d_{\widehat B}(x)+d_{\widehat B}(y)\ge N+1$. A Hamiltonian cycle of $\widehat{B}+xy$ gives a Hamiltonian path $x=u_1,y_1,u_2,y_2,\dots,u_N,y_N=y$ of $\widehat{B}$ ($u_i\in X$, $y_i\in Y$).
+If $u_1\sim y_i$ and $u_i\sim y_N$ for some $i$, then $2\le i\le N-1$ (as $u_1\nsim y_N$) and $u_1y_1\cdots u_i\,y_N u_N y_{N-1}\cdots u_{i+1}y_i\,u_1$ is a Hamiltonian cycle. So $\{i:u_1\sim y_i\}$ and $\{i:u_i\sim y_N\}$ are disjoint subsets of $\{1,\dots,N\}$, and $d_{\widehat B}(x)+d_{\widehat B}(y)\le N$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{lem:cl-bip}
+Every connected bipartite graph $B$ with $\tree(B)\le\kappa(B)+2$ is traceable.
+Moreover, if $\kappa=\kappa(B)\ge 2$ and the sides have $h\le m$ vertices, then $m\le h+1$, $h\le 2\kappa-1$, every vertex has degree $\kappa$ or $\kappa+1$, and $B$ is Hamiltonian if $m=h$.
+\end{proposition}
+
+\begin{proof}
+For $\kappa\le1$ use Corollary~\ref{lem:cl-k01}. Let $\kappa\ge 2$ and let $H$, $I$ be the sides, $h=|H|\le|I|=m$.
+(1) $m=c(B-H)\le h+1$ by Theorem~\ref{thm:components}.
+(2) A vertex with $\kappa+2$ neighbours would be the centre of an induced star on $\kappa+3$ vertices; so all degrees are $\kappa$ or $\kappa+1$, and $h\ge\kappa$.
+(3) \emph{Any two vertices of $H$ have a common neighbour.} Otherwise take $u,v\in H$ without one, and a shortest path $w_0x_1w_1x_2w_2\cdots w_\ell$ from $u$ to $v$ ($w_i\in H$, $x_i\in I$, $\ell\ge2$); $w_0$ and $w_2$ have no common neighbour (for $\ell=2$ by assumption, otherwise by minimality). Let $L=(N(w_0)\cup N(w_2))\setminus N(w_1)$; by (2) $|L|\ge 2\kappa-(\kappa+1)=\kappa-1$, and $x_1,x_2\notin L$. Then $\{w_0,x_1,w_1,x_2,w_2\}\cup L$ induces a tree on at least $\kappa+4$ vertices (the induced path $w_0x_1w_1x_2w_2$ with the vertices of $L$, which are adjacent to exactly one of $w_0,w_2$ and not to $w_1$, as pendant vertices), a contradiction.
+(4) \emph{$|N(u)\symdiff N(v)|\le\kappa-1$ for distinct $u,v\in H$}: with a common neighbour $x$, the set $\{x,u,v\}\cup(N(u)\symdiff N(v))$ induces a tree.
+(5) \emph{$h\le 2\kappa-1$.} Each $x\in I$, of degree $d_x\in\{\kappa,\kappa+1\}$, lies in $N(u)\symdiff N(v)$ for exactly $2d_x(h-d_x)$ ordered pairs of distinct $u,v\in H$, so by (4)
+\begin{equation}\label{eq:cl-plotkin}
+2\textstyle\sum_{x\in I}d_x(h-d_x)\le(\kappa-1)h(h-1).
+\end{equation}
+If $h\ge 2\kappa+1$, then $d_x(h-d_x)\ge\kappa(h-\kappa)$ for both values of $d_x$, and with $m\ge h$, \eqref{eq:cl-plotkin} gives $2\kappa(h-\kappa)\le(\kappa-1)(h-1)$, i.e.\ $(\kappa+1)h\le2\kappa^2-\kappa+1<(\kappa+1)(2\kappa+1)$, a contradiction. If $h=2\kappa$, then $d_x(h-d_x)\ge\kappa^2-1$ and \eqref{eq:cl-plotkin} gives $4\kappa(\kappa^2-1)\le2\kappa(\kappa-1)(2\kappa-1)$, i.e.\ $2\kappa+2\le2\kappa-1$, false.
+(6) If $m=h$, non-adjacent $u\in H$, $x\in I$ have $d(u)+d(x)\ge2\kappa\ge h+1$, and Lemma~\ref{lem:cl-moonmoser} gives a Hamiltonian cycle. If $m=h+1$, add to $H$ a vertex $u^{+}$ adjacent to all of $I$; in the new graph the sides have $h+1\ge3$ vertices, and non-adjacent $u\in H$, $x\in I$ have degree sum at least $\kappa+(\kappa+1)\ge h+2$; a Hamiltonian cycle given by Lemma~\ref{lem:cl-moonmoser}, minus $u^{+}$, is a Hamiltonian path of $B$.
+\end{proof}
+
+\begin{remark}\label{lem:cl-bipsmall}
+The connected bipartite graphs with $\tree\le 3$ are $K_1$, $K_2$, $P_3$ and $C_4$: by Lemma~\ref{lem:cl-kappa1}(ii) each side has at most two vertices, and $P_4$, $K_{1,3}$ are trees. Thus the bipartite graphs satisfying the hypothesis with $\kappa\le1$ are $K_1,K_2,P_3$, while $C_4$ has $\kappa=2$.
+\end{remark}
+
+\subsection{Claw-free graphs}\label{sec:cl-claw}
+
+We quote two theorems; a graph is \emph{$k$-connected} if $\kappa(G)\ge k$.
+
+\begin{theorem}[\L uczak and Pfender \cite{luczakpfender}]\label{lem:cl-LP}
+Every $3$-connected claw-free graph with no induced $P_{11}$ is Hamiltonian.
+\end{theorem}
+
+\begin{theorem}[Ryj\'a\v{c}ek \cite{ryjacek}]\label{lem:cl-Ryj}
+Every $7$-connected claw-free graph is Hamiltonian.
+\end{theorem}
+
+Theorem~\ref{lem:cl-Ryj} is obtained in \cite{ryjacek} from the closure concept introduced there and Zhan's theorem \cite{zhan} that $7$-connected line graphs are Hamiltonian; we quote it, and the attribution, from secondary sources.
+
+\begin{lemma}\label{lem:cl-clawpath}
+In a claw-free graph every induced tree is a path; so $\tree(G)$ is the largest order of an induced path.
+\end{lemma}
+
+\begin{proof}
+A vertex of an induced tree with three neighbours in the tree would be the centre of an induced claw.
+\end{proof}
+
+\begin{proposition}\label{lem:cl-clawfree}
+Let $G$ be a connected claw-free graph with $\tree(G)\le\kappa(G)+2$, i.e.\ with no induced path on $\kappa(G)+3$ vertices. Then $G$ is traceable, and Hamiltonian if $\kappa(G)\ge 3$.
+\end{proposition}
+
+\begin{proof}
+The two forms of the hypothesis agree by Lemma~\ref{lem:cl-clawpath}. If $\kappa\le 2$, use Corollary~\ref{lem:cl-k01} and Theorem~\ref{lem:cl-kappa2}. If $3\le\kappa\le 8$, $G$ has no induced $P_{11}$ (as $\kappa+3\le11$), and Theorem~\ref{lem:cl-LP} applies. If $\kappa\ge 9$, Theorem~\ref{lem:cl-Ryj} applies.
+\end{proof}
+
+\subsection{Interval graphs}\label{sec:cl-interval}
+
+An \emph{interval graph} is the intersection graph of a finite family of intervals of the real line. A \emph{path cover} of size $k$ is a set of $k$ vertex-disjoint paths covering all vertices. The \emph{scattering number} of a non-complete graph is $\operatorname{sc}(G)=\max\{c(G-S)-|S| : S\subseteq V(G),\ c(G-S)\ge 2\}$, and $\operatorname{sc}(G)=-\infty$ for complete $G$.
+
+\begin{theorem}[Hung and Chang \cite{hungchang}; see {\cite[Theorem~1.1]{bfgkpp}}]\label{lem:cl-HC}
+Let $G$ be an interval graph and $k\ge 1$. Then $G$ has a path cover of size at most $k$ if and only if $\operatorname{sc}(G)\le k$.
+\end{theorem}
+
+We quote Theorem~\ref{lem:cl-HC} in the form stated in \cite{bfgkpp}.
+
+\begin{proposition}\label{lem:cl-interval}
+Every connected interval graph $G$ with $\tree(G)\le\kappa(G)+2$ is traceable.
+\end{proposition}
+
+\begin{proof}
+A complete graph is traceable. If $G$ is not complete, Theorem~\ref{thm:components} gives $\operatorname{sc}(G)\le1$, and Theorem~\ref{lem:cl-HC} with $k=1$ gives a Hamiltonian path.
+\end{proof}
+
+\begin{remark}\label{lem:cl-cocomp}
+The proof uses of interval graphs only that $\operatorname{sc}(G)\le1$ implies traceability. In the literature the equivalence of Theorem~\ref{lem:cl-HC} is attributed, for cocomparability graphs, to Deogun, Kratsch and Steiner \cite{dks}; if so, Proposition~\ref{lem:cl-interval} extends verbatim to cocomparability graphs. We have not verified this from the original paper and do not claim the extension.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:classes}}\label{sec:cl-assembly}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classes}]
+Let $G$ be connected with $\tree(G)\le\kappa(G)+2$. If $\kappa(G)\le 1$, apply Corollary~\ref{lem:cl-k01}; if $\kappa(G)=2$, Theorem~\ref{lem:cl-kappa2}. If $G$ is bipartite, claw-free or an interval graph, apply Proposition~\ref{lem:cl-bip}, \ref{lem:cl-clawfree} or~\ref{lem:cl-interval}.
+\end{proof}
+
+The cases $\kappa\le2$ use only the Chv\'atal--Erd\H{o}s theorem; the bipartite and interval cases use Theorem~\ref{thm:components}; the claw-free case uses Theorem~\ref{lem:cl-kappa2} and Theorems~\ref{lem:cl-LP} and~\ref{lem:cl-Ryj}, but not Theorem~\ref{thm:components}.

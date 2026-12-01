@@ -1,0 +1,3 @@
+M22graph n=77 dmin=16 dmax=16 trifree=1 bip=0 kappaB=16 alphaB=21 n/k=4.812 fractional_member=no witness_tree_val=16005 size=21
+Gewirtz n=56 dmin=10 dmax=10 trifree=1 bip=0 kappaB=10 alphaB=16 n/k=5.600 fractional_member=no witness_tree_val=10010 size=20
+HigmanSims: fracchk KILLED by operator after ~9 min CPU: UNDECIDED

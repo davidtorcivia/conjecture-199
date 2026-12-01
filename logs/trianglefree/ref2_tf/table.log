@@ -1,0 +1,14 @@
+C30(2,3,7,8,12): n=30 m=150 deg=10..10 tf=1 bip=0 conn=1 kappa=10 alpha=12 tree=12 tree>=k+3:0 [nodes 17955/17955, 0.0s]
+   a max tree: 0 1 2 3 6 7 11 12 21 22 26 27
+C30(1,4,6,9,11): n=30 m=150 deg=10..10 tf=1 bip=0 conn=1 kappa=10 alpha=12 tree=12 tree>=k+3:0 [nodes 18427/18427, 0.0s]
+   a max tree: 0 1 2 3 5 8 10 13 20 23 25 28
+C35(2,3,7,8,12,13): n=35 m=210 deg=12..12 tf=1 bip=0 conn=1 kappa=12 alpha=14 tree=14 tree>=k+3:0 [nodes 31027/31027, 0.0s]
+   a max tree: 0 1 2 3 6 7 11 12 16 22 26 27 31 32
+C40(2,3,7,8,12,13): n=40 m=240 deg=12..12 tf=1 bip=0 conn=1 kappa=12 alpha=16 tree=14 tree>=k+3:0 [nodes 450325/450325, 0.0s]
+   a max tree: 0 1 2 3 6 7 11 12 16 17 22 25 31 36
+C40(3,4,5,11,12,13,20): n=40 m=260 deg=13..13 tf=1 bip=0 conn=1 kappa=13 alpha=15 tree=15 tree>=k+3:0 [nodes 116975/117383, 0.0s]
+   a max tree: 0 2 3 4 5 10 11 12 18 20 27 28 34 35 36
+C40(2,3,7,8,12,13,17): n=40 m=280 deg=14..14 tf=1 bip=0 conn=1 kappa=14 alpha=16 tree=16 tree>=k+3:0 [nodes 50637/50637, 0.0s]
+   a max tree: 0 1 2 3 6 7 11 12 16 17 26 27 31 32 36 37
+C44(2,5,6,9,13,16,17): n=44 m=308 deg=14..14 tf=1 bip=0 conn=1 kappa=14 alpha=16 tree=16 tree>=k+3:0 [nodes 209745/210017, 0.0s]
+   a max tree: 0 1 2 4 5 8 12 15 19 22 23 29 30 34 37 41

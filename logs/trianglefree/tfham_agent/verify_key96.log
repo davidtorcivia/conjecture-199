@@ -1,0 +1,2 @@
+Clebsch_x6-2f n=96 m=1344 degs=[28] trifree=True bip=False kappa=28 tree_k+3=none tree=30 alpha=30 member=True hamcycle=verified treeprogs=tree_alt (447s)
+Clebsch_x6-2f+add_0_6_0_0 n=96 m=1345 degs=[28, 29] trifree=True bip=False kappa=28 tree_k+3=none tree=30 alpha=30 member=True hamcycle=verified treeprogs=tree_alt (438s)

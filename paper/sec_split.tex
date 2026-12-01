@@ -1,0 +1,202 @@
+\section{Split graphs}\label{sec:split}
+
+\providecommand{\cS}{\mathcal{S}}
+
+A split graph $G$ comes with a partition $V(G)=K\cup I$ into a clique $K$ and an independent set $I$; we fix such a partition and write $k=|K|$, $m=|I|$. For $u\in K$ the \emph{row} of $u$ is $R_u=N(u)\cap I$; for $x\in I$ we write $d(x)=|N(x)|$ (all neighbours of $x$ lie in $K$) and, for $P\subseteq K$, $d_P(x)=|N(x)\cap P|$. This section proves Theorem~\ref{thm:split}, explains exactly what the computer does, and records a barrier and two lemmas valid for every $\kappa$. Long proofs are in Appendix~\ref{app:split}.
+
+\subsection{The hypothesis for split graphs}
+
+\begin{definition}\label{def:sp-class}
+For $\kappa\ge1$ let $\cS_\kappa$ be the class of split graphs $G$ with a fixed partition $(K,I)$, $k\ge1$, such that
+\begin{enumerate}[label=\textup{(S\arabic*)}]
+\item\label{it:sp-S1} $d(x)\ge\kappa$ for every $x\in I$;
+\item\label{it:sp-S2} $|R_u|\le\kappa+1$ for every $u\in K$;
+\item\label{it:sp-S3} $|R_u\symdiff R_v|\le\kappa$ for all $u,v\in K$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{lem:sp-translate}
+Let $G$ be a split graph with partition $(K,I)$, $k\ge1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\tree(G)=\max\{1,\ 1+\max_{u}|R_u|,\ 2+\max_{u\ne v}|R_u\symdiff R_v|\}$ \textup{(}the last term only if $k\ge2$\textup{)}.
+\item If $G$ is not complete, then $\kappa(G)=\min_{x\in I}d(x)$.
+\item Every member of $\cS_\kappa$ is connected and satisfies $\tree(G)\le\kappa(G)+2$. Conversely, if $G$ satisfies the hypothesis and $\kappa(G)=\kappa\ge1$, then $(G;K,I)\in\cS_\kappa$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $T$ induce a tree. Three vertices of $K$ span a triangle, so $|T\cap K|\le2$. If $T\cap K=\emptyset$, then $T$ is independent and $|T|=1$. If $T\cap K=\{u\}$, every vertex of $T\cap I$ has its only possible neighbour in $T$ at $u$, so $T\setminus\{u\}\subseteq R_u$. If $T\cap K=\{u,v\}$, a vertex of $T\cap I$ adjacent to both would close a triangle with the edge $uv$, and one adjacent to neither would be isolated in $G[T]$; so $T\cap I\subseteq R_u\symdiff R_v$. Conversely $\{u\}\cup R_u$ induces a star and $\{u,v\}\cup(R_u\symdiff R_v)$ induces a tree (the edge $uv$ plus pendant vertices), as $I$ is independent.
+
+(b) Let $S$ separate $G$. If $K\not\subseteq S$, then $K\setminus S$ lies in one component of $G-S$, and every other component is a single vertex $x\in I$ with $N(x)\subseteq S$; so $|S|\ge d(x)$. If $K\subseteq S$, then $|S|\ge k\ge d(x)$ for any $x\in I\setminus S$. Hence $\kappa(G)\ge\min_xd(x)$. Since $G$ is not complete, every $x\in I$ has a non-neighbour (another vertex of $I$ if $m\ge2$, a vertex of $K$ if $m=1$), and $N(x)$ separates $x$ from it.
+
+(c) Every $x\in I$ has a neighbour in the clique $K$ (as $\kappa\ge1$), so $G$ is connected. If $G$ is complete, $\tree(G)\le2\le\kappa(G)+2$. Otherwise $\kappa(G)\ge\kappa$ by (b) and \ref{it:sp-S1}, and $\tree(G)\le\kappa+2$ by (a), \ref{it:sp-S2} and \ref{it:sp-S3}. Conversely, $d(x)\ge\kappa(G)$ gives \ref{it:sp-S1}, and (a) gives \ref{it:sp-S2}, \ref{it:sp-S3}.
+\end{proof}
+
+By (c), Theorem~\ref{thm:split} for a given $\kappa$ follows from the statement that $\cS_\kappa$ has no non-traceable member. Since $\cS_\kappa$ is closed under the deletions of Lemma~\ref{lem:sp-closed}, we may work with a non-traceable member with the fewest vertices, a \emph{minimal counterexample}. Two counting tools are used throughout: Theorem~\ref{thm:components}, and the \emph{Plotkin inequalities} of Lemma~\ref{lem:sp-plotkin}, obtained by double counting \ref{it:sp-S3}: $\sum_{x\in I}2d_P(x)(|P|-d_P(x))\le\kappa|P|(|P|-1)$ for $P\subseteq K$, and a cross version for disjoint $P,Q\subseteq K$.
+
+\subsection{The dummy graph and its closure}\label{ssec:sp-dummy}
+
+\begin{definition}\label{def:sp-dummy}
+Let $G$ be a split graph with $k\ge1$ and $1\le m\le k+1$, and put $n=k+1$. The \emph{dummy graph} $B_d=B_d(G)$ is the bipartite graph with sides
+\[
+X=K\cup\{z\},\qquad Y=I\cup D,\qquad |D|=k+1-m,
+\]
+where $z$ and the elements of $D$ (the \emph{dummies}) are new vertices, in which $u\in K$ and $x\in I$ are adjacent if and only if they are adjacent in $G$, $z$ is adjacent to every vertex of $Y$, and every dummy is adjacent to every vertex of $X$. Thus $|X|=|Y|=n\ge2$, $d_{B_d}(u)=|R_u|+k+1-m$ for $u\in K$ and $d_{B_d}(x)=d(x)+1$ for $x\in I$.
+\end{definition}
+
+\begin{lemma}[Dummy graph]\label{lem:sp-dummy}
+Let $G$ be a split graph with $k\ge1$ and $1\le m\le k+1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $B_d(G)$ has a Hamiltonian cycle, then $G$ is traceable.
+\item If $m\le k$ and $G$ is traceable, then $B_d(G)$ has a Hamiltonian cycle.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) We use Lemmas~\ref{lem:sp-stitch} and~\ref{lem:sp-pathcount} of the appendix. Let $H$ be a Hamiltonian cycle of $B_d$. Then $H-z$ is a Hamiltonian path of $B_d-z$ whose ends $y_1,y_2$ lie in $Y$. Delete the dummies from this path. What remains is a spanning subgraph $F$ of $G$ whose components are subpaths of $H$ and whose edges join $K$ and $I$. An end of a component of $F$ is either one of $y_1,y_2$, or a neighbour on $H$ of a deleted dummy, hence a vertex of $X\setminus\{z\}=K$. So only $y_1$ and $y_2$ can be ends in $I$. A component consisting of a single vertex $x\in I$ is impossible, because the two neighbours of $x$ on $H$ lie in $K\cup\{z\}$ and at most one of them is $z$. If $D=\emptyset$, then $F=H-z$ is a Hamiltonian path of $G$. If $D\neq\emptyset$, then no component of $F$ contains both $y_1$ and $y_2$ (such a component would be all of $H-z$, which contains a dummy), so no component has both ends in $I$, and Lemma~\ref{lem:sp-stitch} gives a Hamiltonian path of $G$.
+
+(b) Let $P$ be a Hamiltonian path of $G$ with $\varepsilon$ ends in $I$. By Lemma~\ref{lem:sp-pathcount} (with $K'=K$) it has $p=k-m-1+\varepsilon$ edges inside $K$. Subdivide each of these by a dummy, attach a further dummy to each of the $2-\varepsilon$ ends of $P$ that lie in $K$, and join $z$ to the two ends of the resulting path. This uses $p+2-\varepsilon=k+1-m=|D|$ distinct dummies, the two ends are distinct vertices of $Y$ (note that $P$ has at least two vertices), and the result is a Hamiltonian cycle of $B_d$: it alternates between $X$ and $Y$ and every edge used is an edge of $B_d$.
+\end{proof}
+
+A \emph{closure} $C$ of $B_d$ is obtained by repeatedly joining non-adjacent $x\in X$, $y\in Y$ whose current degrees sum to at least $n+1$; $C$ is Hamiltonian if and only if $B_d$ is (closure step of Lemma~\ref{lem:nt-chvatal}, after Bondy and Chv\'atal \cite{bondychvatal}). If $G$ is not traceable, $C\ne K_{n,n}$; choosing a non-adjacent pair $u^*\in X$, $x^*\in Y$ of $C$ with maximum degree sum and putting $\tau=k-d_C(u^*)$, $r=d_C(x^*)-1$, $M=m-1-\tau$, $I_{\rm lo}=Y\setminus N_C(u^*)$, $K_{\rm lo}=X\setminus N_C(x^*)$, one obtains (Lemmas~\ref{lem:sp-pair} and~\ref{lem:sp-count}): $u^*\in K$, $x^*\in I$, $|I_{\rm lo}|=\tau+1$, $|K_{\rm lo}|=k-r$; every $y\in I_{\rm lo}$ has $d(y)\le r$ and is non-adjacent to $u^*$; every $v\in K_{\rm lo}$ has $|R_v|\le M$; at most $r-d(x^*)$ non-neighbours of $x^*$ lie outside $K_{\rm lo}$; and, for $G\in\cS_\kappa$, $\kappa\le r\le\tau\le m-2$, $|R_v\cap I_{\rm lo}|\le\kappa$ for all $v\in K$, an upper bound for $\sum_v|R_v|$ in terms of $M$ (Lemma~\ref{lem:sp-count}\ref{it:sp-count-e}), and the \emph{layered closure inequality} of Lemma~\ref{lem:sp-count}\ref{it:sp-count-g}.
+
+\subsection{Reductions, and the cases $\kappa\le5$}
+
+\begin{proposition}\label{prop:sp-range}
+Let $\kappa\ge2$ and let $G$ be a minimal counterexample in $\cS_\kappa$. Then:
+\begin{enumerate}[label=\textup{(R\arabic*)}]
+\item\label{it:sp-R1} $k\ge2\kappa+1$, and $k\le4\kappa-5$ if $\kappa\ge3$; more precisely \eqref{eq:sp-S9} holds if $m\ge k-\kappa+2$;
+\item\label{it:sp-R2} $\kappa+2\le m\le k-1$ and $2k\le3m-3$;
+\item\label{it:sp-R3} $R_u\ne\emptyset$ for every $u\in K$, and $\kappa\le d(x)\le m-1$ for every $x\in I$;
+\item\label{it:sp-R4} every $u\in K$ has a neighbour $x\in I$ with $d(x)=\kappa$;
+\item\label{it:sp-R5} $G-x$ is traceable for every $x\in I$, and $|N(X)|\ge|X|+1$ for every non-empty $X\subseteq I$ with $N(X)\ne K$.
+\end{enumerate}
+\end{proposition}
+
+The proof (Appendix~\ref{app:sp-range}) combines Theorem~\ref{thm:components}, the Plotkin inequalities, the closure facts above, a strict Hall lemma (Lemma~\ref{lem:sp-hall}), and a Hall-type construction of Hamiltonian paths from a $\tfrac32$-expansion condition (Lemma~\ref{lem:sp-forest}).
+
+\begin{proposition}\label{prop:sp-small}
+For $\kappa\in\{3,4,5\}$, every member of $\cS_\kappa$ is traceable.
+\end{proposition}
+
+In the proof (Appendix~\ref{app:sp-small}) Proposition~\ref{prop:sp-range} leaves ten pairs $(k,m)$, and each is excluded by comparing the closure upper bound $\Phi$ for $\sum_v|R_v|$ with a lower bound from the Plotkin inequality, with a short extra argument for three pairs.
+
+\subsection{The cycle structure of a minimal counterexample}\label{ssec:sp-cycle}
+
+Let $G$ be a minimal counterexample in $\cS_\kappa$, $\kappa\ge3$, and let $G^+$ be $G$ plus a vertex $z$ adjacent to all of $V(G)$; $G^+$ is a split graph with clique $K^+=K\cup\{z\}$. By Lemma~\ref{lem:sp-translate}(c) and Theorem~\ref{thm:pc}, $G^+$ has a $2$-factor; it has no Hamiltonian cycle, since $G$ is not traceable. Fix a $2$-factor $F$ of $G^+$ with the fewest cycles, and fix an orientation of each cycle; $w^-$, $w^+$ denote the predecessor and successor of $w$. Put $e=k+1-m$ ($\ge2$ by \ref{it:sp-R2}).
+
+\begin{lemma}\label{lem:sp-cycle}
+In this situation:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{it:sp-cyc-a} $F$ has exactly $e$ edges inside $K^+$, all on one cycle $C_1$; every other cycle alternates between $K^+$ and $I$.
+\end{enumerate}
+Let $I_1=I\cap V(C_1)$, $I_{\rm alt}=I\setminus I_1$, $K_{\rm alt}=K\setminus V(C_1)$, $q=|I_{\rm alt}|$, let $E^+$ \textup{(}$E^-$\textup{)} be the set of vertices $w\in K^+\cap V(C_1)$ with $w^-\in K^+$ \textup{(}$w^+\in K^+$\textup{)}, $T^*$ the set of vertices of $K\cap V(C_1)$ with a neighbour in $I_{\rm alt}$, $t=|T^*|$, and $T^*_z=T^*\cup(\{z\}\cap V(C_1))$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},resume]
+\item\label{it:sp-cyc-b} no vertex of $E^+\cup E^-$ has a neighbour in $I_{\rm alt}$; hence $z\notin E^+\cup E^-$, $|E^+|=|E^-|=e$, $E^\pm\subseteq K\setminus T^*$, and $w^-,w^+\in I_1$ for $w\in T^*_z$;
+\item\label{it:sp-cyc-c} \textup{(cross-cycle exchange)} if $v\in T^*_z$ is adjacent to $x\in I_{\rm alt}$, then neither $v^-$ nor $v^+$ is adjacent to $x^-$ or $x^+$;
+\item\label{it:sp-cyc-d} no vertex of $E^+$ is adjacent to $w^+$, and no vertex of $E^-$ to $w^-$, for any $w\in T^*_z$;
+\item\label{it:sp-cyc-e} $q\ge2$, $T^*\ne\emptyset$, and $\kappa\le|K_{\rm alt}|+t\le q+t\le m-1$;
+\item\label{it:sp-cyc-f} if $z\notin V(C_1)$, the alternating cycle through $z$ contains at least $\kappa+3$ vertices of $I$; in particular $q\ge\kappa+3$.
+\end{enumerate}
+\end{lemma}
+
+Parts \ref{it:sp-cyc-a}--\ref{it:sp-cyc-d} are exchange arguments (a non-merging $2$-factor with fewer cycles would result); \ref{it:sp-cyc-e} uses the strict Hall property \ref{it:sp-R5}; \ref{it:sp-cyc-f} is a rotation argument. Proofs: Appendix~\ref{app:sp-cycle}, which also derives the finer facts on the runs of clique vertices of $C_1$ used below.
+
+\subsection{The linear systems and the computer-assisted part}\label{ssec:sp-lp}
+
+\emph{Blocks and column types.} The set $K$ is partitioned into four \emph{blocks}: $A=K_{\rm alt}$, $T=T^*$, $E=E^+$ and $R=(K\cap V(C_1))\setminus(T^*\cup E^+)$, of sizes $q$ or $q-1$ (according as $z\in V(C_1)$ or not), $t$, $e$ and $\rho$. The set $I$ is partitioned into \emph{classes}: $I_{\rm alt}$, $(T^*)^+$, and the rest; in the finest version $(T^*)^+$ and $I_1\setminus(T^*)^+$ are split further according to membership in $(T^*)^-$. The \emph{type} of $x\in I$ is its class together with the vector $(d_A(x),d_T(x),d_R(x),d_E(x))$ and, for $x\in(T^*)^\pm$, the numbers $|N(v)\cap I_{\rm alt}|$ of the vertices $v\in T^*$ with $x=v^\pm$. A \emph{histogram system} has one non-negative variable $n_c$ for each admissible type $c$ (the number of vertices of $I$ of type $c$), and its constraints are linear in these variables with integer coefficients: every Plotkin inequality for blocks is linear, because its left-hand side is a sum over $I$ of a function of the type.
+
+\emph{The seven families.} The programs that build them are in the directory \texttt{conj199-tools/}; in the order in which they are applied, the families are
+$\Sigma_1(\kappa,k,m,p)$ (\texttt{histlp.py}; two blocks $E^+$, $K\setminus E^+$, and $p=|I_{\rm alt}\cup(T^*)^+|$);
+$\Sigma_2(\kappa,k,m,q,t)$ for $z\notin V(C_1)$ (\texttt{hist4z.py});
+$\Sigma_3(\kappa,k,m,q,t)$ for $z\in V(C_1)$ (\texttt{hist4c.py});
+$\Sigma_4(\kappa,k,m,q,t,h,\ell)$ (\texttt{hist4h.py}), where $h=|(T^*)^-\setminus(T^*)^+|$ and $\ell$ is the number of maximal runs of at least two clique vertices on $C_1$;
+$\Sigma_5=\Sigma_4$ plus two closure rows with parameter $\tau$ (\texttt{hist4j.py});
+$\Sigma_6=\Sigma_5$ plus the rows that the type $\sigma$ of $x^*$ forces (\texttt{hist4k.py});
+$\Sigma_7=\Sigma_4$ plus a lo/hi splitting of the types by adjacency to $u^*$, with parameters $\tau,r,\sigma$ and the block $\pi$ of $u^*$ (\texttt{hist4m.py}).
+They are defined in full in Appendix~\ref{app:sp-systems}. An \emph{admissible chain} for $\kappa$ is a parameter tuple, in the ranges given there, for which $\Sigma_1$ and $\Sigma_2$ are both feasible, or $\Sigma_1,\Sigma_3,\dots,\Sigma_7$ are all feasible (over the reals, $n\ge0$).
+
+\begin{lemma}\label{lem:sp-valid}
+Let $\kappa\ge3$ and let $G$ be a minimal counterexample in $\cS_\kappa$. Then $(k,m)$ satisfies $2\kappa+1\le k\le4\kappa-5$, $\kappa+1\le m\le k-1$, $2k\le3m-3$, and the parameters of $G$ \textup{(}from Lemmas~\ref{lem:sp-cycle} and~\ref{lem:sp-pair}\textup{)} form an admissible chain; a feasible point of each system is given by the numbers of vertices of $I$ of each type.
+\end{lemma}
+
+The proof (Appendix~\ref{app:sp-systems}) is a row-by-row derivation: every constraint of every system is an instance of one of the facts \ref{it:sp-F1}--\ref{it:sp-F18} proved there, and every restriction on the parameters or on the admissible types is a part of Proposition~\ref{prop:sp-range}, Lemma~\ref{lem:sp-cycle} or Lemma~\ref{lem:sp-pair}.
+
+\emph{Certificates.} A system $\{Ax\le b,\ A_{\rm eq}x=b_{\rm eq},\ x\ge0\}$ with integer data is infeasible if there are rational vectors $y\ge0$ and $w$ with $y^{\mathsf T}A+w^{\mathsf T}A_{\rm eq}\ge0$ componentwise and $y^{\mathsf T}b+w^{\mathsf T}b_{\rm eq}<0$: for a feasible $x$ one would have $0\le(y^{\mathsf T}A+w^{\mathsf T}A_{\rm eq})x\le y^{\mathsf T}b+w^{\mathsf T}b_{\rm eq}<0$. Such a pair $(y,w)$ is a \emph{certificate}. The programs \texttt{exactcert.py} and \texttt{exactcert2.py} take floating-point Farkas multipliers from the solver HiGHS (through SciPy), round them to rationals, repair them exactly by adding multiples of the equality rows that count the classes, and accept the system as infeasible only if the three conditions hold in exact rational arithmetic (Python \texttt{Fraction}) on the integer data. Every system is treated by this routine and receives one of three verdicts: \emph{certified} (infeasible with a verified certificate), \emph{LP-feasible} (the solver found a feasible point; the parameter tuple is passed on to the next stage), or \emph{failed}. A run proves something only if no system failed. The certificates are not stored; re-running the driver recomputes and re-checks them. Details are in Appendix~\ref{app:sp-cert}.
+
+\begin{proposition}[computer-assisted]\label{prop:sp-computer}
+For $6\le\kappa\le11$ there is no admissible chain.
+\end{proposition}
+
+This is established by the completed runs listed in Table~\ref{tab:sp-runs}: every stage line in force reports ``failed $0$'' (the one void line is explained in the caption), and nothing is LP-feasible after the last stage. The drivers enumerate all $(k,m)$ in the range of Lemma~\ref{lem:sp-valid}, all parameter values in the ranges of Appendix~\ref{app:sp-systems}, and pass to the next stage exactly the tuples whose system is LP-feasible.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}clll@{}}
+\toprule
+$\kappa$ & driver & log & certificates for $\Sigma_1,\Sigma_2,\Sigma_3,\Sigma_4,\Sigma_5,\Sigma_6,\Sigma_7$\\
+\midrule
+6 & \texttt{full3} & \texttt{exactcert678\_full3\_run\_2026-11-30.log} & 199, 12, 229; nothing after $\Sigma_3$\\
+7 & \texttt{full3} & same file & 384, 44, 551, 38; nothing after $\Sigma_4$\\
+8 & \texttt{full3} & same file & 657, 146, 1245, 265; nothing after $\Sigma_4$\\
+9 & \texttt{full3} & \texttt{exactcert9\_full3\_run.log} & 1032, 304, 2189, 976, 33; nothing after $\Sigma_5$\\
+10 & \texttt{full3} & \texttt{exactcert10\_full3\_run.log} & 1526, 550, 3513, 2894, 290, 4333; nothing after $\Sigma_6$\\
+11 & \texttt{full2}, \texttt{last} & \texttt{exactcert11\_full.log} & 2168, 908, 5236, 7507, 1508, 44\,877, 8861\\
+\bottomrule
+\end{tabular}
+\caption{Completed certified runs; drivers are \texttt{exactcert\_<name>.py} and logs are in \texttt{conj199-tools/}. For $\kappa=11$ the first attempt at $\Sigma_7$ (inside \texttt{exactcert\_full2.py}, with \texttt{exactcert.py}) reported ``failed 8861'' and is void; $\Sigma_7$ was redone for the single tuple $(k,m,q,t,h,\ell,\tau)=(26,20,4,11,1,1,13)$ surviving $\Sigma_6$ by twelve runs of \texttt{exactcert\_last.py} (with \texttt{exactcert2.py}), one for each $r\in\{11,12,13\}$ and each block $\pi$ of $u^*$, which certified all $8861$ systems with no failure and left nothing LP-feasible; $783$ further combinations $(r,\pi,\sigma)$ are excluded without a linear programme because $x^*$ of type $\sigma$ would be adjacent to all of $\pi\ni u^*$. The totals line of that log was added by hand.}\label{tab:sp-runs}
+\end{table}
+
+\emph{Status of the other values of $\kappa$.} For $\kappa=12$ a floating-point run of $\Sigma_1$, $\Sigma_3$ and $\Sigma_5$--$\Sigma_7$, restricted to $m\le2\kappa$ and to $z\in V(C_1)$, leaves no LP-feasible tuple (logs \texttt{float12\_refined\_closure.log} and \texttt{float12\_last\_stage.log}); a certified run is in progress and nothing is claimed for $\kappa=12$. For $\kappa=13$ the floating-point pipeline \texttt{float\_pipeline.py} (same restrictions; not completed for $30\le k\le34$; logs \texttt{k27.log}--\texttt{k47.log} in the directory \texttt{archive\_scratch\_2026-11-30/f13/}) finds that for $(k,m,q,t)=(32,23,2,11)$ and $(34,24,2,11)$ the systems $\Sigma_1$, $\Sigma_3$, $\Sigma_5$, $\Sigma_6$ and $\Sigma_7$ are LP-feasible for suitable values of the remaining parameters. So the method in its present form does not settle $\kappa=13$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:split}]
+Let $G$ be a split graph satisfying the hypothesis with $\kappa=\kappa(G)\le11$. For $\kappa\le2$ apply Theorem~\ref{thm:classes}. Otherwise $G\in\cS_\kappa$ by Lemma~\ref{lem:sp-translate}(c); for $\kappa\in\{3,4,5\}$ apply Proposition~\ref{prop:sp-small}. For $6\le\kappa\le11$, if $\cS_\kappa$ had a non-traceable member, a minimal counterexample would give an admissible chain by Lemma~\ref{lem:sp-valid}, contradicting Proposition~\ref{prop:sp-computer}.
+\end{proof}
+
+\subsection{A barrier for closure arguments}
+
+The systems $\Sigma_5$--$\Sigma_7$ add to the $2$-factor structure the closure facts of \S\ref{ssec:sp-dummy}. The following family shows that the closure facts, together with the class conditions and \ref{it:sp-R1}--\ref{it:sp-R4}, cannot by themselves exclude the parameters $(\kappa,k,m)=(8t,20t,15t)$ for any $t\ge1$.
+
+\begin{proposition}\label{prop:barrier}
+For $t\ge1$ let $G_t$ be the split graph with $K=\binom{[6]}{3}\times[t]$ and $I=\binom{[6]}{2}\times[t]$ in which $(T,i)\in K$ and $(\varepsilon,j)\in I$ are adjacent if and only if $\varepsilon\subseteq T$ or $\varepsilon\cap T=\emptyset$. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $k=20t$, $m=15t$, every row has $6t$ elements, every vertex of $I$ has degree $8t$, any two rows are equal or have symmetric difference of size exactly $8t$; hence $\kappa(G_t)=8t$, $\tree(G_t)=\kappa(G_t)+2$, $G_t\in\cS_{8t}$, and \ref{it:sp-R1}--\ref{it:sp-R4} hold;
+\item in $B_d(G_t)$ every pair of non-adjacent vertices has degree sum exactly $19t+2=n-t+1$, where $n=20t+1$; so the closure is $B_d(G_t)$ itself, not complete, its degree sums stay $t$ below the closure threshold $n+1$, and the conclusions of Lemmas~\ref{lem:sp-pair} and~\ref{lem:sp-count} hold for $G_t$, with $(\tau,r,M)=(9t-1,8t,6t)$, for every non-adjacent pair $(u^*,x^*)$;
+\item $G_t$ is traceable.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The row of $(T,i)$ consists of the copies of the $3$ pairs inside $T$ and the $3$ pairs inside $[6]\setminus T$; a pair $\varepsilon$ lies inside $4$ triples and is disjoint from $4$ triples. Let $T\ne T'$ and $j=|T\cap T'|$. A pair lies in both rows if and only if it lies inside one of the four cells $T\cap T'$, $T\setminus T'$, $T'\setminus T$, $[6]\setminus(T\cup T')$, of sizes $j,3-j,3-j,j$; so the two base rows share $2\binom j2+2\binom{3-j}2$ pairs, which is $6$ for $j=0$ (then $T'=[6]\setminus T$ and the rows coincide) and $2$ for $j\in\{1,2\}$. In $G_t$ rows are unions of whole copy classes, so two rows are equal or meet in $2t$ elements, and the symmetric difference is $0$ or $12t-4t=8t$. As $G_t$ is not complete, Lemma~\ref{lem:sp-translate} gives $\kappa(G_t)=8t$ and $\tree(G_t)=\max\{1+6t,\,2+8t\}=\kappa+2$. For \ref{it:sp-R1}--\ref{it:sp-R4}: $16t+1\le20t\le32t-5$; $8t+2\le15t\le20t-1$; $2\cdot20t\le3\cdot15t-3$; \eqref{eq:sp-S9} with $s=5t$ reads $22.5t+0.5\le26t-\frac14-\frac1{4t}$; rows are non-empty, $8t\le15t-1$, and all degrees in $I$ equal $\kappa$.
+
+(b) In $B_d(G_t)$ the vertex $z$ is adjacent to all of $Y$ and the dummies to all of $X$, so non-adjacent pairs are pairs $u\in K$, $x\in I$ non-adjacent in $G_t$, and $d_{B_d}(u)+d_{B_d}(x)=(6t+k+1-m)+(8t+1)=19t+2$. So no edge is added and $C=B_d$ is not complete. The proofs of Lemmas~\ref{lem:sp-pair} and~\ref{lem:sp-count} use non-traceability only to know that $C$ is not complete, and $G_t$ satisfies the hypothesis; so the conclusions of both lemmas hold for $G_t$, with $\tau=k-(11t+1)=9t-1$, $r=8t$ and $M=m-1-\tau=6t$.
+
+(c) For $t=1$, the sequence
+\begin{center}\small
+123 12 124 14 134 13 135 15 125 25 136 16 126 26 145 23 146 35 235 46 246 24 156 34 234 56 356 36 236 45 245 256 345 346 456
+\end{center}
+(triples are vertices of $K$, pairs vertices of $I$) is a Hamiltonian path of $G_1$, as is checked by inspection of its $34$ consecutive pairs; both ends are in $K$. For $t\ge2$, its copies $P^{(1)},\dots,P^{(t)}$ (with all vertices in copy $i$) are paths of $G_t$, and since their ends lie in the clique $K$, $P^{(1)}P^{(2)}\cdots P^{(t)}$ is a Hamiltonian path of $G_t$.
+\end{proof}
+
+Everything in Proposition~\ref{prop:barrier} is proved above by hand. The path in (c) was found by a search program (\texttt{k6design.py} finds a Hamiltonian path of $G_1$; the one displayed, with both ends in $K$, was found by a depth-first search and checked by an assertion); the program \texttt{verify\_note63.py} (log \texttt{verify\_note63\_run\_2026-11-30.log}) checks (a) and (b) numerically for $t=1,2,5$.
+The graphs $G_t$ are traceable, so they are not counterexamples, and the systems $\Sigma_1$--$\Sigma_4$, which describe a $2$-factor with at least two cycles, do not apply to them. What the proposition shows is that the closure facts, used without the cycle structure, leave the parameter point $(8t,20t,15t)$ open for every $t$, with a closure deficit that grows linearly in $\kappa$.
+
+\subsection{Two lemmas valid for every $\kappa$}
+
+\begin{lemma}[Empty bicliques]\label{lem:sp-eb}
+Let $G\in\cS_\kappa$ and let $\emptyset\ne P\subseteq I$ and $\emptyset\ne Q\subsetneq K$ have no edge between them. Then $|K\setminus Q|\ge\kappa$, and for every $v\in Q$ and $u\in K\setminus Q$,
+\[
+|R_v|\le2\kappa+1-2|R_u\cap P|,\qquad\text{hence}\qquad |R_v|\le2\kappa+1-\frac{2\kappa|P|}{k-|Q|}.
+\]
+\end{lemma}
+\begin{proof}
+A vertex of $P$ has its at least $\kappa$ neighbours in $K\setminus Q$. Let $v\in Q$, $u\in K\setminus Q$. Since $R_v\cap P=\emptyset$, we have $R_u\cap R_v\subseteq R_u\setminus P$, so $|R_v\setminus R_u|\ge|R_v|-|R_u\setminus P|$, and by \ref{it:sp-S3}, \ref{it:sp-S2}
+\[
+\kappa\ge|R_u\symdiff R_v|\ge|R_u\cap P|+|R_v|-|R_u\setminus P|=2|R_u\cap P|+|R_v|-|R_u|\ge2|R_u\cap P|+|R_v|-\kappa-1 .
+\]
+For the second bound choose $u$ with $|R_u\cap P|$ maximum: $\sum_{u\in K\setminus Q}|R_u\cap P|=\sum_{x\in P}d(x)\ge\kappa|P|$.
+\end{proof}
+
+\begin{lemma}[Longest cycles of the dummy graph]\label{lem:sp-longest}
+Let $G\in\cS_\kappa$ be non-traceable with $m\le k$, so that $B_d=B_d(G)$ has sides $X=K\cup\{z\}$, $Y=I\cup D$, $D\ne\emptyset$. Then every longest cycle of $B_d$ contains $z$ and all of $D$.
+\end{lemma}
+The proof (Appendix~\ref{app:sp-longest}) adapts the Chv\'atal--Erd\H{o}s exchange to a longest cycle $Z$ of $B_d$: if $x_0\in X\setminus V(Z)$ and $y_0\in Y\setminus V(Z)$ are adjacent, the successors on $Z$ of the neighbours of $x_0$ and those of the neighbours of $y_0$ span no edge; applied with $x_0=z$ or $y_0$ a dummy, this produces a set $S$ with $c(G-S)\ge|S|+2$, contradicting Theorem~\ref{thm:components}.
+

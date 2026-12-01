@@ -1,0 +1,145 @@
+\section{Triangle-free graphs}\label{sec:trianglefree}
+
+In this section $G$ is triangle-free and satisfies the hypothesis, and $\kappa=\kappa(G)\ge 2$. The bipartite case is settled by Theorem~\ref{thm:classes}, so the interest is in non-bipartite graphs.
+
+\subsection{Basic structure}
+
+\begin{lemma}\label{lem:tf-basic}
+Let $G$ be triangle-free and satisfy the hypothesis, with $\kappa\ge2$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item every vertex has degree $\kappa$ or $\kappa+1$;
+\item \textup{(spider inequality)} if $c\in V(G)$, $L\subseteq N(c)$, and $P$ is an independent set of non-neighbours of $c$, $c\notin P$, each of which has exactly one neighbour in $L$, then $|L|+|P|\le\kappa+1$;
+\item for every edge $uv$ and every independent set $J$ with $u,v\notin J$, $|J\cap N(u)|+|J\cap N(v)|\le\kappa$;
+\item $G$ has diameter at most $3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $G$ is triangle-free, every neighbourhood $N(c)$ is an independent set.
+
+(ii) The set $T=\{c\}\cup L\cup P$ induces a tree: $c$ is adjacent to every vertex of $L$ and to no vertex of $P$; $L\subseteq N(c)$ and $P$ are independent; and every vertex of $P$ has exactly one neighbour in $L$. Thus $G[T]$ is connected and has $|L|+|P|=|T|-1$ edges. Hence $1+|L|+|P|\le\tree(G)\le\kappa+2$.
+
+(i) Every vertex has degree at least $\kappa$ because $G$ is $\kappa$-connected and not complete (a complete triangle-free graph has at most two vertices, and then $\kappa\le1$). Taking $L=N(c)$ and $P=\emptyset$ in (ii) gives $d(c)\le\kappa+1$.
+
+(iii) Put $A=J\cap N(u)$ and $B=J\cap N(v)$. As $G$ is triangle-free and $uv$ is an edge, $A\cap B=\emptyset$, no vertex of $A$ is adjacent to $v$ and no vertex of $B$ is adjacent to $u$. As $J$ is independent, $\{u,v\}\cup A\cup B$ induces a double star, a tree on $|A|+|B|+2$ vertices.
+
+(iv) Suppose two vertices $a,b$ are at distance exactly $4$ (if the diameter exceeds $3$ such a pair exists on a shortest path), and let $a\,x\,m\,y\,b$ be a shortest path. Put $P=N(m)\cap N(a)$ and $Q=N(m)\cap N(b)$, so $x\in P$, $y\in Q$. Because $d(a,b)=4$, the sets $N(a)$ and $N(b)$ are disjoint, there is no edge between them, $m$ is adjacent to neither $a$ nor $b$, no vertex of $N(a)$ is adjacent to $b$ and no vertex of $N(b)$ is adjacent to $a$. Let
+\[
+T=\{a,b,m,x,y\}\cup\bigl(N(a)\setminus P\bigr)\cup\bigl(N(b)\setminus Q\bigr).
+\]
+The edges of $G[T]$ are: $a$ to $x$ and to each vertex of $N(a)\setminus P$; $b$ to $y$ and to each vertex of $N(b)\setminus Q$; $xm$ and $my$. There are no others: $N(a)$ and $N(b)$ are independent with no edges between them, and by the definition of $P$ and $Q$ the vertex $m$ has no neighbour in $(N(a)\setminus P)\cup(N(b)\setminus Q)$. So $G[T]$ is the path $a\,x\,m\,y\,b$ with pendant vertices at $a$ and $b$, a tree on $d(a)+d(b)-|P|-|Q|+5$ vertices. Therefore
+\[
+|P|+|Q|\ \ge\ d(a)+d(b)+3-\kappa\ \ge\ \kappa+3
+\]
+by (i). But $P$ and $Q$ are disjoint subsets of $N(m)$, so $|P|+|Q|\le d(m)\le\kappa+1$, a contradiction.
+\end{proof}
+
+Parts (i) and (iv) were also obtained, and formally verified, in \cite{lts}. Taking $L=N(c)$ in (ii): if $d(c)=\kappa+1$, every vertex at distance $2$ from $c$ has at least two common neighbours with $c$. If $d(c)=\kappa$, call a vertex at distance $2$ from $c$ \emph{exclusive} if it has exactly one common neighbour with $c$; by (ii) any two exclusive vertices are adjacent, so they have different common neighbours with $c$ (two neighbours of the same vertex are non-adjacent), and three pairwise adjacent vertices do not exist. Hence at most two vertices at distance $2$ from $c$ have a single common neighbour with it.
+
+\subsection{Small graphs}
+
+The \emph{Andr\'asfai graph} $\mathrm{And}(k)$, $k\ge1$, is the circulant graph on $\mathbb{Z}_{3k-1}$ with connection set $\{1,4,7,\dots,3k-2\}$; it is $k$-regular and triangle-free, $\mathrm{And}(2)=C_5$ and $\mathrm{And}(3)$ is the Wagner graph. For a graph $H$ and $t\ge1$, $H[t]$ denotes the blow-up in which every vertex is replaced by an independent set of size $t$.
+
+\begin{proposition}[computer-assisted]\label{prop:tf-small}
+Let $G$ be a triangle-free, non-bipartite graph satisfying the hypothesis with $\kappa\ge3$. If $|V(G)|\le15$, or $|V(G)|\in\{16,17\}$ and $\kappa\ge5$, then $G$ is one of
+\[
+\mathrm{And}(3),\quad C_5[2],\quad \mathrm{And}(4),\quad \mathrm{And}(5),\quad C_5[3],\quad \mathrm{And}(3)[2],\quad \mathrm{And}(6),
+\]
+on $8,10,11,14,15,16,17$ vertices respectively. Each of these graphs is $\kappa$-regular with $\alpha=\kappa$ and $\tree=\kappa+2$.
+\end{proposition}
+
+This was obtained by exhaustive enumeration. By Lemma~\ref{lem:tf-basic}(i) the degrees lie in $\{\delta,\delta+1\}$ with $\kappa\le\delta$, and $\delta\le 2n/5$ because a triangle-free graph on $n$ vertices with minimum degree greater than $2n/5$ is bipartite \cite{aes74}. For each $n$ and each admissible $\delta$ all connected triangle-free graphs with degrees in $\{\delta,\delta+1\}$ were generated with \texttt{geng}, and $\kappa$, $\alpha$ and $\tree$ were computed exactly for every graph having no induced tree on $\delta+3$ vertices. The ranges covered are $8\le n\le15$ with all $\delta\ge3$; $n=16$ with $\delta\in\{5,6\}$; and $n=17$ with degrees in $\{5,6\}$ or in $\{6,7\}$ (for instance $452{,}603+30{,}881+97$ graphs for $n=14$ and $2{,}817{,}018+196$ graphs for $n=17$). Independently written programs (among them \texttt{tfree.c} and \texttt{scan.c}) agree on the ranges they share.
+
+In all these graphs $\alpha=\kappa$, so they are Hamiltonian by the Chv\'atal--Erd\H{o}s theorem \cite{ce}. It is verified in Lean in \cite{lts} (pull requests \#49971 and \#74444) that a triangle-free non-bipartite graph satisfying the hypothesis with $\alpha\ge\kappa+2$ cannot have $\kappa\in\{3,4\}$ and cannot have girth at least $5$.
+
+\subsection{The independence number can exceed $\kappa+1$}
+
+\begin{proof}[Proof of Proposition~\ref{prop:c25}]
+Let $G_{25}$ be the circulant graph on $\mathbb{Z}_{25}$ with connection set $S=\{\pm2,\pm3,\pm7,\pm8\}$.
+Every element of $S$ is congruent to $\pm2$ modulo $5$. Writing $V_r=\{x: x\equiv r\pmod 5\}$, every edge therefore joins $V_r$ to $V_{r\pm2}$, so $G_{25}$ is a spanning subgraph of the blow-up $C_5[5]$ of the $5$-cycle $V_0V_2V_4V_1V_3$; in particular it is triangle-free, and $V_0\cup V_1$ is an independent set of size $10$. The $25$ edges of $C_5[5]$ missing from $G_{25}$ are the pairs with difference $\pm12$, which form the Hamiltonian cycle $x\mapsto x+12$ of $C_5[5]$. The graph is not bipartite: $0,2,4,1,3$ is a $5$-cycle. It is Hamiltonian: $x\mapsto x+2$ is a Hamiltonian cycle.
+
+The values $\kappa(G_{25})=8$, $\alpha(G_{25})=10$ and $\tree(G_{25})=10$ were computed exhaustively: none of the $726{,}206$ vertex sets of size at most $7$ separates $G_{25}$; there is no independent set of size $11$; and none of the $4{,}457{,}400$ sets of $11$ vertices induces a tree (an induced tree on more than $11$ vertices would contain one on $11$), while $700$ sets of $10$ vertices do. These computations were carried out with three independently written programs.
+\end{proof}
+
+We have no proof of $\tree(G_{25})\le10$ that avoids the computer.
+Thus $G_{25}$ is $8$-connected, triangle-free and non-bipartite with $\tree=\kappa+2$ and $\alpha=\kappa+2$: the bound $\alpha\le\kappa+1$ fails in this class, and the triangle-free case of Conjecture~199 cannot be obtained from the Chv\'atal--Erd\H{o}s theorem. Table~\ref{tab:tf} lists this and some further examples among circulant graphs $C_n(\pm S)$ on at most $40$ vertices; all are $\kappa$-regular spanning subgraphs of balanced blow-ups of Andr\'asfai graphs, and all are Hamiltonian. The table is a selection: for $n=40$ alone there are $19$ such circulant graphs up to multiplier equivalence.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrrrll}
+\toprule
+$n$ & $\kappa$ & $\alpha$ & $\tree$ & $S$ & description\\
+\midrule
+25 & 8 & 10 & 10 & $2,3,7,8$ & $C_5[5]$ minus a Hamiltonian cycle\\
+30 & 10 & 12 & 12 & $2,3,7,8,12$ & $C_5[6]$ minus a Hamiltonian cycle\\
+35 & 12 & 14 & 14 & $2,3,7,8,12,13$ & $C_5[7]$ minus a Hamiltonian cycle\\
+40 & 12 & 16 & 14 & $2,3,7,8,12,13$ & $C_5[8]$ minus a $4$-factor\\
+40 & 13 & 15 & 15 & $3,4,5,11,12,13,20$ & $\mathrm{And}(3)[5]$ minus a Hamiltonian cycle\\
+40 & 14 & 16 & 16 & $2,3,7,8,12,13,17$ & $C_5[8]$ minus a $2$-factor\\
+\bottomrule
+\end{tabular}
+\caption{Triangle-free non-bipartite circulant graphs satisfying the hypothesis with $\alpha\ge\kappa+2$ (computer-assisted; every row verified by two independently written programs).}\label{tab:tf}
+\end{table}
+
+The row with $\alpha=\kappa+4$ shows that $\alpha-\kappa$ is not bounded by $2$ either. No example with $\kappa\le7$ and $\alpha\ge\kappa+2$ is known: none exists with $\kappa\in\{3,4\}$ by the result of \cite{lts} quoted above, and for $5\le\kappa\le7$ such an example has at least $18$ vertices, by Proposition~\ref{prop:tf-small} and since $\kappa\le\delta\le2n/5$.
+
+\subsection{Blow-ups}
+
+For a graph $B$ and $t\ge1$ recall that $B[t]$ is obtained by replacing every vertex $v$ by an independent set $V_v$ of $t$ \emph{copies} of $v$, two copies being adjacent when the original vertices are. Blow-ups give a simple source of graphs satisfying the hypothesis, because the tree number of a blow-up is governed by the leaves of the induced trees of the base.
+
+\begin{lemma}[Blow-up lemma]\label{lem:tf-blowup}
+Let $B$ be a connected triangle-free graph with at least three vertices and let $t\ge1$. For an induced tree $T$ of $B$ with at least three vertices write $\ell(T)$ for its number of leaves and $i(T)$ for its number of non-leaves. Then
+\[
+\tree(B[t])=\max\Bigl\{\,1+t,\ \max_{T}\bigl(i(T)+t\,\ell(T)\bigr)\Bigr\},
+\]
+the inner maximum being over the induced trees $T$ of $B$ with at least three vertices. Moreover $\alpha(B[t])=t\,\alpha(B)$, and $\kappa(B[t])=t\,\kappa(B)$.
+\end{lemma}
+
+\begin{proof}
+Let $T'$ be an induced tree of $B[t]$ with at least two vertices, and suppose it contains two copies $x,x'$ of the same vertex. They are non-adjacent and have the same neighbours in $T'$; two common neighbours would give a $4$-cycle in $T'$, and each has at least one neighbour in $T'$. So $x$ and $x'$ are leaves of $T'$ attached to the same vertex. Choose one copy of each vertex of $B$ that has a copy in $T'$; the chosen vertices induce a subtree $T''$ of $T'$ (only leaves were deleted), and $T''$ is isomorphic to the subgraph $T$ of $B$ induced by the corresponding vertices. If $|T|=1$ then $|T'|=1$, since copies of one vertex are independent. If $|T|=2$, say $T=uv$, then only one of $u,v$ can have several copies in $T'$ (two copies of each would induce a $4$-cycle), so $|T'|\le 1+t$. If $|T|\ge3$, every vertex with several copies in $T'$ is a leaf of $T''$, hence of $T$, so $|T'|\le i(T)+t\,\ell(T)$. Conversely, $1+t$ is attained by a star $K_{1,t}$ formed by one copy of $u$ and all copies of an adjacent $v$; and if $T$ is an induced tree of $B$ with $|T|\ge3$, then taking one copy of each non-leaf and all $t$ copies of each leaf gives an induced tree of $B[t]$, because distinct leaves of $T$ are non-adjacent and each leaf is adjacent in $T$ only to its neighbour.
+
+An independent set of $B[t]$ projects to an independent set of $B$ and contains at most $t$ copies of each vertex, so $\alpha(B[t])\le t\alpha(B)$, with equality by taking all copies.
+
+Let $S$ be a minimal separating set of $B[t]$. If $x\in S$, then by minimality $x$ has neighbours in two different components of $B[t]-S$; any copy $x'$ of the same vertex has the same neighbours, so $x'\in S$. Hence $S$ is a union of sets $V_v$, $v\in S_0$, and $B[t]-S=(B-S_0)[t]$. This graph is disconnected if and only if $B-S_0$ is disconnected or is a single vertex (when $t\ge2$). In the first case $|S|=t|S_0|\ge t\kappa(B)$. In the second case $|S_0|=|V(B)|-1\ge\kappa(B)$, as $\kappa(B)\le|V(B)|-1$ always. Conversely, $B$ is not complete (it is triangle-free with at least three vertices), so it has a separating set $S_0$ of size $\kappa(B)$, and $\bigcup_{v\in S_0}V_v$ separates $B[t]$. Hence $\kappa(B[t])=t\kappa(B)$.
+\end{proof}
+
+Consequently, if $B$ is $d$-regular with $\kappa(B)=d$, then $B[t]$ satisfies the hypothesis if and only if $i(T)+t\,\ell(T)\le td+2$ for every induced tree $T$ of $B$ with at least three vertices. The condition can be written $i(T)-2\le t\,(d-\ell(T))$. If some induced tree has $\ell(T)>d$ it fails for every $t$; otherwise its right-hand side is non-decreasing in $t$, so if $B[t_0]$ satisfies the hypothesis then so does $B[t]$ for every $t\ge t_0$ (the term $1+t$ never exceeds $td+2$).
+
+\begin{proposition}[computer-assisted]\label{prop:tf-clebsch}
+Let $Q$ be the folded $5$-cube (the $5$-regular Clebsch graph): its vertices are $0,\dots,15$, and $x\sim y$ if and only if $x\oplus y\in\{1,2,4,8,15\}$. Then $Q[t]$ satisfies the hypothesis if and only if $t\ge3$; for instance $Q[3]$ has $48$ vertices, $\kappa=15$, $\tree=17$ and $\alpha=15$. The graphs $Q[t]$ are triangle-free and not $3$-colourable; in particular they are not homomorphic to any Andr\'asfai graph.
+\end{proposition}
+
+\begin{proposition}[computer-assisted]\label{prop:tf-c20}
+Let $B$ be the circulant graph on $\mathbb{Z}_{20}$ with connection set $\{\pm2,\pm3,\pm7\}$. Then $B$ is triangle-free, non-bipartite and $6$-regular with $\kappa(B)=6$ and $\alpha(B)=8$, and $B[t]$ satisfies the hypothesis for every $t\ge2$. Hence $\alpha-\kappa$ is unbounded among triangle-free graphs satisfying the hypothesis: $\alpha(B[t])-\kappa(B[t])=2t$.
+\end{proposition}
+
+\begin{proof}[Proof of Propositions~\ref{prop:tf-clebsch} and~\ref{prop:tf-c20}]
+The graph $Q$ is $5$-regular and triangle-free with $\kappa(Q)=\alpha(Q)=5$, and it is not $3$-colourable (all three facts by direct computation); a blow-up of a graph that is not $3$-colourable is not $3$-colourable, and Andr\'asfai graphs are $3$-colourable. An enumeration of all induced trees of $Q$ shows that the largest value of $i(T)$ among induced trees with $\ell(T)=2,3,4,5$ leaves is $3,4,5,1$ respectively, and that no induced tree has more than $5$ leaves. By Lemma~\ref{lem:tf-blowup} and the remark after it, $Q[t]$ satisfies the hypothesis if and only if $1\le3t$, $2\le2t$, $3\le t$ and $-1\le0$, that is, if and only if $t\ge3$; and $\tree(Q[3])=\max\{4,9,13,17,16\}=17$.
+
+For $B$, the invariants $\kappa(B)=6$ and $\alpha(B)=8$ and the absence of triangles were computed directly, and $B$ is not bipartite because $0,2,4,6,13$ is a closed walk of length $5$. The largest value of $i(T)$ among induced trees with $\ell(T)=2,3,4,5,6$ leaves is $7,5,5,4,2$, and no induced tree has more than $6$ leaves. The conditions read $5\le4t$, $3\le3t$, $3\le2t$, $2\le t$ and $0\le0$, which hold if and only if $t\ge2$.
+All the computations (\texttt{clebcheck.py}, \texttt{c20check.py}) were repeated with independently written programs.
+\end{proof}
+
+These graphs need not be regular, and the ratio $|V(G)|/\kappa$ can exceed $4$: the graph obtained from $Q[4]$ by deleting one vertex has $63$ vertices, $\kappa=19$, minimum degree $19$, maximum degree $20$, $\alpha=20$ and $\tree=21$ (computed directly); and for the $10$-regular circulant graph $B'$ on $\mathbb{Z}_{41}$ with connection set $\{\pm3,\pm7,\pm11,\pm12,\pm13\}$, which has $\kappa(B')=10$, Lemma~\ref{lem:tf-blowup} and an enumeration of the induced trees of $B'$ give $\tree(B'[4])=42=\kappa(B'[4])+2$, so $B'[4]$ satisfies the hypothesis with $164$ vertices and $\kappa=40$.
+
+\subsection{A sufficient condition for Hamiltonicity}
+
+All the examples with $\alpha\ge\kappa+2$ that we know are spanning subgraphs of blow-ups in which every vertex keeps most of its neighbours in each adjacent part. Such graphs are Hamiltonian for a simple reason.
+
+\begin{lemma}\label{lem:tf-H}
+Let $B$ be a graph with a Hamiltonian cycle $a_1a_2\dots a_m$, $m\ge3$, let $t\ge1$, and let $G$ be a spanning subgraph of $B[t]$ with parts $V_i=V_{a_i}$. Suppose that for every $i$ (indices modulo $m$) every vertex of $V_i$ has at least $t/2$ neighbours in $V_{i+1}$ and at least $t/2$ neighbours in $V_{i-1}$, and that moreover every vertex of $V_1$ has at least $t/2+1$ neighbours in $V_2$ and every vertex of $V_2$ has at least $t/2+1$ neighbours in $V_1$. Then $G$ has a Hamiltonian cycle.
+\end{lemma}
+
+The additional condition on one pair of parts cannot be dropped: for $m=3$ and $t=2$ two disjoint triangles satisfy the remaining conditions.
+
+\begin{proof}
+The condition on $V_1,V_2$ forces $t\ge2$. For $i=2,\dots,m$ the bipartite graph $G[V_i,V_{i+1}]$ (with $V_{m+1}=V_1$) has both sides of size $t$ and minimum degree at least $t/2$, so it has a perfect matching $M_i$ by Hall's theorem: a set $X\subseteq V_i$ with fewer than $|X|$ neighbours in $V_{i+1}$ would have $|X|>t/2$, and then every vertex of $V_{i+1}$, having at least $t/2$ neighbours in $V_i$, has a neighbour in $X$, so that $X$ has $t\ge|X|$ neighbours in $V_{i+1}$, a contradiction. Following $M_2,M_3,\dots,M_m$ from a vertex $y\in V_2$ gives a path $R(y)$ through one vertex of each of $V_2,\dots,V_m$ and ending in $V_1$; write $\sigma(y)\in V_1$ for its last vertex. The paths $R(y)$, $y\in V_2$, are pairwise disjoint and cover $V(G)$, and $\sigma\colon V_2\to V_1$ is a bijection.
+
+Define a digraph $D$ on $V_1$ with an arc from $x$ to $\sigma(y)$ whenever $xy\in E(G)$, $x\in V_1$, $y\in V_2$ and $\sigma(y)\ne x$. Since $\sigma$ is a bijection, $D$ has no parallel arcs; the out-degree of $x$ is at least $d_{V_2}(x)-1\ge t/2$ and the in-degree of $z=\sigma(y)$ is at least $d_{V_1}(y)-1\ge t/2$. Such a digraph is strongly connected: if there is no arc from $x$ to $x'\ne x$, the out-neighbours of $x$ and the in-neighbours of $x'$ are two subsets of $V_1\setminus\{x,x'\}$ of size at least $t/2$ each, so they intersect. Hence $D$ has a directed Hamiltonian cycle $x_1\to x_2\to\dots\to x_t\to x_1$, by the theorem of Ghouila-Houri \cite{gh} (a strongly connected digraph on $t$ vertices in which every vertex has in-degree plus out-degree at least $t$ has a directed Hamiltonian cycle). Let $y_j=\sigma^{-1}(x_{j+1})$ (indices modulo $t$), so that $x_jy_j\in E(G)$ and $R(y_j)$ ends at $x_{j+1}$. Then the paths $R(y_1),R(y_2),\dots,R(y_t)$, joined by the edges $x_jy_j$ from the last vertex $x_j$ of $R(y_{j-1})$ to the first vertex $y_j$ of $R(y_j)$, form a cycle through every $R(y)$, hence a Hamiltonian cycle of $G$.
+\end{proof}
+
+The hypothesis of Lemma~\ref{lem:tf-H}, in the stronger form with $t/2+1$ on every pair of adjacent parts, was checked by program for every triangle-free non-bipartite circulant graph on at most $76$ vertices that satisfies the hypothesis and has $\alpha\ge\kappa+2$ (there are $873$ such graphs up to multiplier equivalence, among $399{,}280$ connected non-bipartite triangle-free circulant graphs), and for the $18$ graphs obtained from the examples on $25$ and $30$ vertices by switching pairs of edges; every vertex keeps at least two thirds of its neighbours in each adjacent part. (The range $n\le45$ was re-checked independently.) Every triangle-free non-bipartite graph satisfying the hypothesis that we have found has a Hamiltonian cycle.
+
+\begin{remark}
+We do not know whether every triangle-free graph satisfying the hypothesis is Hamiltonian, or even traceable; see Section~\ref{sec:open}. Lemma~\ref{lem:tf-H} suggests the following question: is every triangle-free non-bipartite graph satisfying the hypothesis with $\alpha\ge\kappa+2$ a spanning subgraph of a (nearly balanced) blow-up of a Hamiltonian graph in which every vertex keeps more than half of its neighbours in each adjacent part? Together with the Chv\'atal--Erd\H{o}s theorem for $\alpha\le\kappa+1$ a positive answer would settle the triangle-free case.
+\end{remark}

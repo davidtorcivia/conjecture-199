@@ -1,0 +1,4 @@
+# Partial run of exactcert_full3.py 9 (30 Nov 2026, about 17:47-17:56), copied from the scratchpad; the process stopped after the hist4c stage. NOT a completed run.
+kappa=9 histlp: certified 1032, LP-feasible 111, failed 0; feasible pairs 26
+hist4z: certified 304, LP-feasible 0, failed 0; alive []
+hist4c: certified 2189, LP-feasible 79, failed 0; alive profiles 79

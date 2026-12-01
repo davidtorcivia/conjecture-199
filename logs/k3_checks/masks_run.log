@@ -1,0 +1,12 @@
+=== 1. Exact max |I cap N_H[T]| for each 5-tree T ===
+  K1,4  : max |I cap N_H[T]| = 6 (sharp ex: I_T=[], I_S=[[1, 2], [0, 1, 2], [0, 1, 2], [3, 4], [0, 3, 4], [0, 3, 4]])
+  D(2,1): max |I cap N_H[T]| = 6 (sharp ex: I_T=[], I_S=[[1, 2], [0, 1, 2], [0, 1, 2], [0, 3], [0, 3], [3, 4]])
+  P5    : max |I cap N_H[T]| = 6 (sharp ex: I_T=[], I_S=[[0, 1], [1, 2], [1, 2], [2, 3], [2, 3], [3, 4]])
+
+=== 2. Non-adjacent surviving masks across distinct petals q1 != q2 != q3 in A_0(T) ===
+  K1,4  : 14 surviving masks; non-adj pairs = [([0, 1, 2], [0, 3, 4]), ([0, 1, 3], [0, 2, 4]), ([0, 2, 3], [0, 1, 4]), ([1, 2, 3], [0, 1, 2, 3]), ([1, 2, 4], [0, 1, 2, 4]), ([1, 3, 4], [0, 1, 3, 4]), ([2, 3, 4], [0, 2, 3, 4])]; valid non-adj triples = 0
+  D(2,1): 10 surviving masks; non-adj pairs = [([0, 1, 2], [0, 3]), ([0, 1, 2, 3, 4], [0, 1, 2, 3, 4])]; valid non-adj triples = 0
+  P5    : 8 surviving masks; non-adj pairs = [([0, 1, 2, 3, 4], [0, 1, 2, 3, 4]), ([1, 2], [2, 3])]; valid non-adj triples = 0
+
+ALL CHECKS PASSED.
+/opt/homebrew/bin/python3.11   0.64s user 0.01s system 99% cpu 0.650 total

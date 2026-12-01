@@ -1,0 +1,131 @@
+RESULT base=A2w6,5,5,5,5 k=8 n=26 force=-1 reg=False: UNSAT(exhausted) after 369 iterations, 6720 tree clauses, 0 solutions (0 TFN members), 173s
+RESULT base=A2w4,5,5,5,5 k=8 n=24 force=-1 reg=False: UNSAT(exhausted) after 15 iterations, 169 tree clauses, 0 solutions (0 TFN members), 0s
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+UNSAT (trivially: base degree 8 < 9 at vertex 13) base=A2w4,4,5,5,5 k=9
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+Traceback (most recent call last):
+  File "<scratch>/tfham_agent/satsub2.py", line 62, in <module>
+    if tm: tm.cancel(); s.clear_interrupt()
+  File "<scratch>/satenv/lib/python3.9/site-packages/pysat/solvers.py", line 2426, in clear_interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+RESULT base=A2w6,6,5,5,5 k=8: TIMEOUT(300s) undecided
+RESULT base=A2w6,5,6,5,5 k=8: TIMEOUT(300s) undecided
+RESULT base=A2w6,5,5,4,5 k=8 n=25 force=-1 reg=False: UNSAT(exhausted) after 9 iterations, 205 tree clauses, 0 solutions (0 TFN members), 0s
+RESULT base=A2w6,4,5,5,5 k=8 n=25 force=-1 reg=False: UNSAT(exhausted) after 44 iterations, 701 tree clauses, 0 solutions (0 TFN members), 1s
+RESULT base=A2w4,4,5,5,5 k=8 n=23 force=-1 reg=False: UNSAT(exhausted) after 2 iterations, 27 tree clauses, 0 solutions (0 TFN members), 0s
+RESULT base=A2w4,5,4,5,5 k=8 n=23 force=-1 reg=False: UNSAT(exhausted) after 17 iterations, 79 tree clauses, 0 solutions (0 TFN members), 0s
+RESULT base=A2w6,6,6,5,5 k=8: TIMEOUT(300s) undecided
+BATCH STOPPED by operator after the k=8 runs listed above (remaining weights 6,6,5,6,5 ... and all k=9 runs: not run)

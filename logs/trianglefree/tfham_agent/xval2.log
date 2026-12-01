@@ -1,0 +1,94 @@
+C20_1_4_6[x1]expect0 n=20 m=60 dmin=6 dmax=6 trifree=1 bip=0 kappa=6 member=0
+C20_2_3_7[x1]expect0 n=20 m=60 dmin=6 dmax=6 trifree=1 bip=0 kappa=6 member=0
+C20_3_7_8[x1]expect0 n=20 m=60 dmin=6 dmax=6 trifree=1 bip=0 kappa=6 member=0
+C24_1_4_7_9[x1]expect0 n=24 m=96 dmin=8 dmax=8 trifree=1 bip=0 kappa=8 member=0
+C33_1_4_7_10_12[x1]expect0 n=33 m=165 dmin=10 dmax=10 trifree=1 bip=0 kappa=10 member=0
+C33_2_3_8_9_13[x1]expect0 n=33 m=165 dmin=10 dmax=10 trifree=1 bip=0 kappa=10 member=0
+C35_1_4_6_9_11[x1]expect0 n=35 m=175 dmin=10 dmax=10 trifree=1 bip=0 kappa=10 member=0
+C35_2_3_7_8_12[x1]expect0 n=35 m=175 dmin=10 dmax=10 trifree=1 bip=0 kappa=10 member=0
+C35_2_3_7_8_13[x1]expect0 n=35 m=175 dmin=10 dmax=10 trifree=1 bip=0 kappa=10 member=0
+C35_2_7_8_12_13[x1]expect0 n=35 m=175 dmin=10 dmax=10 trifree=1 bip=0 kappa=10 member=0
+C20_1_4_6[x2]expect1 n=40 m=240 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=1 tree=14 alpha=16 a-k=4 diam=3 n/k=3.333 hamcycle=yes treenodes=347400
+C20_2_3_7[x2]expect1 n=40 m=240 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=1 tree=14 alpha=16 a-k=4 diam=3 n/k=3.333 hamcycle=yes treenodes=355002
+C20_3_7_8[x2]expect1 n=40 m=240 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=1 tree=14 alpha=16 a-k=4 diam=3 n/k=3.333 hamcycle=yes treenodes=344072
+C40_1_4_7_9_15_17_20[x1]expect0 n=40 m=260 dmin=13 dmax=13 trifree=1 bip=0 kappa=13 member=0
+C40_2_5_6_14_15_18[x1]expect0 n=40 m=240 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=0
+C42_1_4_7_10_13_15_21[x1]expect0 n=42 m=273 dmin=13 dmax=13 trifree=1 bip=0 kappa=13 member=0
+C42_1_4_7_10_13_15[x1]expect0 n=42 m=252 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=0
+C42_2_3_7_11_12_16_17[x1]expect0 n=42 m=294 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C42_2_3_7_11_12_17_21[x1]expect0 n=42 m=273 dmin=13 dmax=13 trifree=1 bip=0 kappa=13 member=0
+C42_2_3_7_11_12_17[x1]expect0 n=42 m=252 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=0
+C44_1_3_8_10_12_14[x1]expect0 n=44 m=264 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=0
+C44_1_4_7_10_12_15[x1]expect0 n=44 m=264 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=0
+C44_1_4_7_10_12_18[x1]expect0 n=44 m=264 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=0
+C44_2_3_8_9_13_14[x1]expect0 n=44 m=264 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=0
+C44_2_5_6_9_13_16[x1]expect0 n=44 m=264 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=0
+C44_2_5_6_9_13_17[x1]expect0 n=44 m=264 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=0
+C44_4_5_6_7_15_16[x1]expect0 n=44 m=264 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=0
+C44_4_5_6_7_15_17[x1]expect0 n=44 m=264 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=0
+C44_4_5_7_15_16_17[x1]expect0 n=44 m=264 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=0
+C44_5_7_15_16_17_18[x1]expect0 n=44 m=264 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=0
+C24_1_4_7_9[x2]expect1 n=48 m=384 dmin=16 dmax=16 trifree=1 bip=0 kappa=16 member=1 tree=18 alpha=18 a-k=2 diam=3 n/k=3.000 hamcycle=yes treenodes=225731
+C48_1_4_7_9_12_15_17[x1]expect0 n=48 m=336 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C48_1_4_7_9_15_17_20[x1]expect0 n=48 m=336 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C48_1_7_9_12_15_17_20[x1]expect0 n=48 m=336 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C48_3_4_5_11_12_13_19[x1]expect0 n=48 m=336 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C48_3_4_5_11_13_19_20[x1]expect0 n=48 m=336 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_1_4_6_9_11_14_16[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_1_4_6_9_11_14_19[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_1_4_6_9_11_16_19[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_1_4_6_9_11_19_21[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_1_4_6_9_14_16_19[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_1_4_6_9_14_16_21[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_1_4_9_11_14_16_21[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_1_6_9_11_14_16_19[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_1_6_9_11_14_16_21[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_1_6_9_11_14_19_21[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_2_3_7_12_13_17_18[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_2_3_7_8_12_13_17[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_2_3_7_8_12_13_18[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_2_3_7_8_12_17_18[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_2_3_7_8_12_18_22[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_2_3_7_8_13_17_18[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_2_3_8_12_13_17_18[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_2_7_8_12_13_17_18[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_2_7_8_12_13_18_22[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_3_7_8_12_13_17_18[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_4_6_9_11_14_16_19[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_4_6_9_11_14_16_21[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_4_6_9_11_14_19_21[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C50_4_6_9_14_16_19_21[x1]expect0 n=50 m=350 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C51_1_4_6_11_13_16_18_21[x1]expect0 n=51 m=408 dmin=16 dmax=16 trifree=1 bip=0 kappa=16 member=0
+C51_1_4_6_11_13_16_21[x1]expect0 n=51 m=357 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C51_1_4_7_10_13_16_18_21[x1]expect0 n=51 m=408 dmin=16 dmax=16 trifree=1 bip=0 kappa=16 member=0
+C51_1_4_7_10_13_16_18[x1]expect0 n=51 m=357 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C51_1_5_12_14_16_18_20_22[x1]expect0 n=51 m=408 dmin=16 dmax=16 trifree=1 bip=0 kappa=16 member=0
+C51_2_3_8_9_14_15_19_20[x1]expect0 n=51 m=408 dmin=16 dmax=16 trifree=1 bip=0 kappa=16 member=0
+C51_2_3_8_9_14_15_19[x1]expect0 n=51 m=357 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C51_2_3_8_9_15_19_20[x1]expect0 n=51 m=357 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C51_3_4_5_12_13_14_20[x1]expect0 n=51 m=357 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+C20_2_5_6[x3]expect0 n=60 m=540 dmin=18 dmax=18 trifree=1 bip=0 kappa=18 member=0
+C33_1_4_7_10_12[x2]expect1 n=66 m=660 dmin=20 dmax=20 trifree=1 bip=0 kappa=20 member=1 tree=22 alpha=24 a-k=4 diam=3 n/k=3.300 hamcycle=yes treenodes=14917988
+C33_2_3_8_9_13[x2]expect1 n=66 m=660 dmin=20 dmax=20 trifree=1 bip=0 kappa=20 member=1 tree=22 alpha=24 a-k=4 diam=3 n/k=3.300 hamcycle=yes treenodes=14906799
+C35_1_4_6_9_11[x2]expect1 n=70 m=700 dmin=20 dmax=20 trifree=1 bip=0 kappa=20 member=1 tree=22 alpha=28 a-k=8 diam=3 n/k=3.500 hamcycle=yes treenodes=167576874
+C35_2_3_7_8_12[x2]expect1 n=70 m=700 dmin=20 dmax=20 trifree=1 bip=0 kappa=20 member=1 tree=22 alpha=28 a-k=8 diam=3 n/k=3.500 hamcycle=yes treenodes=168036378
+C35_2_3_7_8_13[x2]expect1 n=70 m=700 dmin=20 dmax=20 trifree=1 bip=0 kappa=20 member=1 tree=22 alpha=28 a-k=8 diam=3 n/k=3.500 hamcycle=yes treenodes=167541690
+C35_2_7_8_12_13[x2]expect1 n=70 m=700 dmin=20 dmax=20 trifree=1 bip=0 kappa=20 member=1 tree=22 alpha=28 a-k=8 diam=3 n/k=3.500 hamcycle=yes treenodes=164774377
+C36_3_4_5_11_13[x2]expect0 n=72 m=720 dmin=20 dmax=20 trifree=1 bip=0 kappa=20 member=0
+C20_2_5_6[x4]expect1 n=80 m=960 dmin=24 dmax=24 trifree=1 bip=0 kappa=24 member=1 tree=26 alpha=24 a-k=0 diam=2 n/k=3.333 hamcycle=yes treenodes=82387903
+C40_1_4_7_9_15_17_20[x2]expect1 n=80 m=1040 dmin=26 dmax=26 trifree=1 bip=0 kappa=26 member=1 tree=28 alpha=30 a-k=4 diam=3 n/k=3.077 hamcycle=yes treenodes=59701005
+C40_2_5_6_14_15_18[x2]expect1 n=80 m=960 dmin=24 dmax=24 trifree=1 bip=0 kappa=24 member=1 tree=26 alpha=24 a-k=0 diam=2 n/k=3.333 hamcycle=yes treenodes=12639516
+C42_1_4_7_10_13_15_21[x2]expect1 n=84 m=1092 dmin=26 dmax=26 trifree=1 bip=0 kappa=26 member=1 tree=28 alpha=30 a-k=4 diam=3 n/k=3.231 hamcycle=yes treenodes=94102822
+C42_1_4_7_10_13_15[x2]expect1 n=84 m=1008 dmin=24 dmax=24 trifree=1 bip=0 kappa=24 member=1 tree=26 alpha=30 a-k=6 diam=3 n/k=3.500 hamcycle=yes treenodes=672797218
+C42_2_3_7_11_12_16_17[x2]expect1 n=84 m=1176 dmin=28 dmax=28 trifree=1 bip=0 kappa=28 member=1 tree=30 alpha=30 a-k=2 diam=3 n/k=3.000 hamcycle=yes treenodes=8652872
+C42_2_3_7_11_12_17_21[x2]expect1 n=84 m=1092 dmin=26 dmax=26 trifree=1 bip=0 kappa=26 member=1 tree=28 alpha=30 a-k=4 diam=3 n/k=3.231 hamcycle=yes treenodes=90753536
+C42_2_3_7_11_12_17[x2]expect1 n=84 m=1008 dmin=24 dmax=24 trifree=1 bip=0 kappa=24 member=1 tree=26 alpha=30 a-k=6 diam=3 n/k=3.500 hamcycle=yes treenodes=659816692
+C29_2_5_8_9[x3]expect0 n=87 m=1044 dmin=24 dmax=24 trifree=1 bip=0 kappa=24 member=0
+C44_1_3_8_10_12_14[x2]expect1 n=88 m=1056 dmin=24 dmax=24 trifree=1 bip=0 kappa=24 member=1 tree=26 alpha=32 a-k=8 diam=3 n/k=3.667 hamcycle=yes treenodes=5174201768
+C44_1_4_7_10_12_15[x2]expect1 n=88 m=1056 dmin=24 dmax=24 trifree=1 bip=0 kappa=24 member=1 tree=26 alpha=32 a-k=8 diam=3 n/k=3.667 hamcycle=yes treenodes=5205638388
+C44_1_4_7_10_12_18[x2]expect1 n=88 m=1056 dmin=24 dmax=24 trifree=1 bip=0 kappa=24 member=1 tree=26 alpha=32 a-k=8 diam=3 n/k=3.667 hamcycle=yes treenodes=5187314557
+C44_2_3_8_9_13_14[x2]expect1 n=88 m=1056 dmin=24 dmax=24 trifree=1 bip=0 kappa=24 member=1 tree=26 alpha=32 a-k=8 diam=3 n/k=3.667 hamcycle=yes treenodes=5218005846
+C44_2_5_6_9_13_16[x2]expect1 n=88 m=1056 dmin=24 dmax=24 trifree=1 bip=0 kappa=24 member=1 tree=26 alpha=32 a-k=8 diam=3 n/k=3.667 hamcycle=yes treenodes=5234149342
+C44_2_5_6_9_13_17[x2]expect1 n=88 m=1056 dmin=24 dmax=24 trifree=1 bip=0 kappa=24 member=1 tree=26 alpha=32 a-k=8 diam=3 n/k=3.667 hamcycle=yes treenodes=5191814136
+C44_4_5_6_7_15_16[x2]expect1 n=88 m=1056 dmin=24 dmax=24 trifree=1 bip=0 kappa=24 member=1 tree=26 alpha=32 a-k=8 diam=3 n/k=3.667 hamcycle=yes treenodes=5245336858
+C44_4_5_6_7_15_17[x2]expect1 n=88 m=1056 dmin=24 dmax=24 trifree=1 bip=0 kappa=24 member=1 tree=26 alpha=32 a-k=8 diam=3 n/k=3.667 hamcycle=yes treenodes=5207072463

@@ -1,0 +1,179 @@
+# mstar_small_kappa_run.log
+# Run of 2026-11-30 17:13:50 EST; interpreter: Python 3.9.6; exact integer arithmetic.
+# Purpose: confirmation of the hand proof of Lemma lem:nt-small (paper/sec_nottough_a.tex), kappa = 5..11
+#          (range 2..14 printed for information), and cross-check with criterion H1' of MSTAR_PROOF.md.
+# The script that produced the output is reproduced verbatim below (it is not stored elsewhere in the project);
+# it imports conj199-tools/verify_note63.py only for the final cross-check line.
+# sha256 of the script text: 2f0e1b41d75b4ba6ac62afd294e86e97e811f04a6c400aa318145310e448f1a4
+#
+# ======================= BEGIN SCRIPT mstar_small_kappa.py =======================
+#!/usr/bin/env python3
+"""
+Enumeration behind Lemma `lem:nt-small` of paper/sec_nottough_a.tex (Part A of the section
+"Graphs that are not 1-tough"): for kappa <= 11 no parameter tuple of a critical set with
+s >= 2*kappa + 1 survives inequality (W2).
+
+The statement in the paper is proved BY HAND; this run only confirms the hand algebra
+(and, as a cross-check, evaluates criterion H1' of conj199-tools/MSTAR_PROOF.md on the
+same tuples).  Exact integer arithmetic only.
+
+Tuple space for a given kappa (Theorem W of the paper; S a critical set, s = r + q + p):
+    p >= 1,  p <= Delta <= kappa - 2  (and Delta <= kappa - 3 if kappa >= 5),
+    r >= kappa + Delta          (E = r - kappa - Delta >= 0),
+    r + q <= 2*kappa - 2        (Theorem W(2), p >= 1),
+    q + Delta <= kappa - 2      (Theorem W(2), p >= 1),
+    s = r + q + p >= 2*kappa + 1.
+(p = 0 gives s = r + q <= 2*kappa - 1, so no tuple.)  The paper derives p >= 3 from these;
+the enumeration starts at p = 1 and reports the smallest p that occurs.
+
+Criteria (w = r + q, jp = s - 2*kappa - 1 >= 0):
+  F   : f  := kappa*w^2 - (2*kappa^2 - kappa - 2*Delta)*w + 2*(kappa - p)*(p*kappa - Delta) > 0
+        (this is (W2) after  -2*r*kappa >= -2*w*kappa  and  sum_C w_C t_C >= (kappa-p)(p*kappa-Delta);
+         the hand proof in the paper shows f > 0)
+  GA  : gA := kappa*w^2 - (2*kappa^2 - 3*kappa - 2*Delta)*w - 2*r*kappa
+              + 2*(kappa - p)*(p*kappa - Delta) > 0        ((W2) with only the second relaxation)
+  H1' : g  := kappa*w^2 - (2*kappa^2 - 3*kappa - 2*Delta)*w - 2*r*kappa
+              + 2*(kappa - p + 3 + jp)*(p*kappa - Delta) > 0   (MSTAR_PROOF.md, L2; needs L1 of Part B)
+A tuple is "excluded" by a criterion if the displayed quantity is > 0 (then (W2) fails).
+"""
+import sys
+from fractions import Fraction as Fr
+
+
+def tuples(kap):
+    dmax = kap - 3 if kap >= 5 else kap - 2
+    for p in range(1, kap + 1):
+        for Dl in range(p, dmax + 1):
+            for r in range(kap + Dl, 2 * kap - 1):
+                for q in range(0, 2 * kap - 1 - r):
+                    if q + Dl > kap - 2:
+                        continue
+                    if r + q + p < 2 * kap + 1:
+                        continue
+                    yield r, q, p, Dl
+
+
+def crit(kap, r, q, p, Dl):
+    w = r + q
+    s = w + p
+    jp = s - 2 * kap - 1
+    f = kap * w * w - (2 * kap * kap - kap - 2 * Dl) * w + 2 * (kap - p) * (p * kap - Dl)
+    base = kap * w * w - (2 * kap * kap - 3 * kap - 2 * Dl) * w - 2 * r * kap
+    gA = base + 2 * (kap - p) * (p * kap - Dl)
+    g = base + 2 * (kap - p + 3 + jp) * (p * kap - Dl)
+    return f, gA, g
+
+
+def hand_bounds(kap):
+    """The two closed-form lower bounds used in the hand proof, for every integer p in [3, kap-3]."""
+    ok = True
+    vals = []
+    for p in range(3, kap - 2):
+        if 2 * p <= kap:      # case p <= kappa/2: f(w) >= f(2k+1-p) >= kappa*(4k+2-p-p^2) + 2p
+            v = kap * (4 * kap + 2 - p - p * p) + 2 * p
+        else:                 # case p >= (kappa+1)/2: f(w) >= f(k+p) >= g(p) >= g((k+1)/2)
+            v = -kap ** 3 + kap ** 2 + 2 * kap * kap * p + kap * p - (kap - 4) * p * p
+            v_end = Fr(kap * kap * (12 - kap) + 9 * kap + 4, 4)
+            if not (v >= v_end > 0):
+                ok = False
+        vals.append((p, v))
+        if v <= 0:
+            ok = False
+    return ok, vals
+
+
+def main():
+    print("kappa | tuples | min p | not excl. by F | by GA | by H1' | min f | min gA | min g(H1') | hand bounds > 0")
+    all_ok = True
+    for kap in range(2, 15):
+        T = list(tuples(kap))
+        nf = ng = nh = 0
+        mf = mg = mh = None
+        for (r, q, p, Dl) in T:
+            f, gA, g = crit(kap, r, q, p, Dl)
+            assert f <= gA <= g, (kap, r, q, p, Dl)   # the criteria are nested
+            nf += f <= 0
+            ng += gA <= 0
+            nh += g <= 0
+            mf = f if mf is None else min(mf, f)
+            mg = gA if mg is None else min(mg, gA)
+            mh = g if mh is None else min(mh, g)
+        hb, _ = hand_bounds(kap)
+        minp = min((t[2] for t in T), default=None)
+        print(f"{kap:5d} | {len(T):6d} | {str(minp):>5} | {nf:14d} | {ng:5d} | {nh:6d} | {str(mf):>5} | {str(mg):>6} | {str(mh):>10} | {hb}")
+        if 5 <= kap <= 11 and (nf or ng or nh or not hb):
+            all_ok = False
+        if kap <= 11 and nf:
+            all_ok = False
+    print()
+    # The sub-case of Corollary M*-11 (note 57) that the extended reduction makes unnecessary:
+    kap, r, q, p, Dl = 10, 15, 0, 5, 5
+    w = r + q
+    f = kap * w * w - (2 * kap * kap - kap - 2 * Dl) * w + 2 * (kap - p) * (p * kap - Dl)
+    print(f"kappa=10, (r,q,p,Delta)=(15,0,5,5), s=20=2*kappa: f = {f}  (equality case of note 57; s = 2*kappa is covered by the reduction)")
+    # all tuples with s = 2*kappa exactly and f <= 0, kappa <= 11 (information only)
+    for kap in range(4, 12):
+        dmax = kap - 3 if kap >= 5 else kap - 2
+        L = []
+        for p in range(1, kap + 1):
+            for Dl in range(p, dmax + 1):
+                for r in range(kap + Dl, 2 * kap - 1):
+                    for q in range(0, 2 * kap - 1 - r):
+                        if q + Dl > kap - 2 or r + q + p != 2 * kap:
+                            continue
+                        w = r + q
+                        f = kap * w * w - (2 * kap * kap - kap - 2 * Dl) * w + 2 * (kap - p) * (p * kap - Dl)
+                        if f <= 0:
+                            L.append((r, q, p, Dl, f))
+        print(f"kappa={kap}: tuples with s = 2*kappa and f <= 0: {L}")
+    # kappa = 4: the tuple excluded inside the proof of the reduction proposition
+    kap, r, q, p, Dl = 4, 6, 0, 2, 2
+    w = r + q
+    base = kap * w * w - (2 * kap * kap - 3 * kap - 2 * Dl) * w - 2 * r * kap
+    print(f"kappa=4, (r,q,p,Delta)=(6,0,2,2): (W2) reads {base} + 2*sum_C w_C t_C <= 0, and sum_C w_C t_C >= 2*(p*kappa-Delta) = {2*(p*kap-Dl)} > 0")
+    print()
+    # cross-check with the project's implementation (H1' + H2-crit together), kappa = 5..11
+    sys.path.insert(0, "programs")
+    import verify_note63
+    verify_note63.check_mstar_h12(5, 11)
+    print()
+    print("RESULT:", "PASS: for every kappa in 5..11 every tuple with s >= 2*kappa+1 is excluded by F (hence by GA and H1'); "
+          "no tuple exists for kappa <= 5" if all_ok else "FAIL")
+    return 0 if all_ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+# ======================== END SCRIPT mstar_small_kappa.py ========================
+
+# ================================== OUTPUT ======================================
+kappa | tuples | min p | not excl. by F | by GA | by H1' | min f | min gA | min g(H1') | hand bounds > 0
+    2 |      0 |  None |              0 |     0 |      0 |  None |   None |       None | True
+    3 |      0 |  None |              0 |     0 |      0 |  None |   None |       None | True
+    4 |      0 |  None |              0 |     0 |      0 |  None |   None |       None | True
+    5 |      0 |  None |              0 |     0 |      0 |  None |   None |       None | True
+    6 |      2 |     3 |              0 |     0 |      0 |    90 |     90 |        180 | True
+    7 |      8 |     3 |              0 |     0 |      0 |    78 |     78 |        222 | True
+    8 |     20 |     3 |              0 |     0 |      0 |   120 |    120 |        288 | True
+    9 |     41 |     3 |              0 |     0 |      0 |    82 |     82 |        322 | True
+   10 |     74 |     3 |              0 |     0 |      0 |   130 |    130 |        400 | True
+   11 |    123 |     3 |              0 |     0 |      0 |    56 |     56 |        416 | True
+   12 |    192 |     3 |              0 |     0 |      0 |   108 |    108 |        504 | True
+   13 |    286 |     3 |              1 |     1 |      0 |   -12 |    -12 |        492 | False
+   14 |    410 |     3 |              0 |     0 |      0 |    42 |     42 |        588 | False
+
+kappa=10, (r,q,p,Delta)=(15,0,5,5), s=20=2*kappa: f = 0  (equality case of note 57; s = 2*kappa is covered by the reduction)
+kappa=4: tuples with s = 2*kappa and f <= 0: []
+kappa=5: tuples with s = 2*kappa and f <= 0: []
+kappa=6: tuples with s = 2*kappa and f <= 0: []
+kappa=7: tuples with s = 2*kappa and f <= 0: []
+kappa=8: tuples with s = 2*kappa and f <= 0: []
+kappa=9: tuples with s = 2*kappa and f <= 0: []
+kappa=10: tuples with s = 2*kappa and f <= 0: [(15, 0, 5, 5, 0)]
+kappa=11: tuples with s = 2*kappa and f <= 0: []
+kappa=4, (r,q,p,Delta)=(6,0,2,2): (W2) reads 0 + 2*sum_C w_C t_C <= 0, and sum_C w_C t_C >= 2*(p*kappa-Delta) = 12 > 0
+
+[PASS] M* H1' + H2 alone: 0 survivors for all kappa in [5, 11].
+
+RESULT: PASS: for every kappa in 5..11 every tuple with s >= 2*kappa+1 is excluded by F (hence by GA and H1'); no tuple exists for kappa <= 5
+# exit status: 0

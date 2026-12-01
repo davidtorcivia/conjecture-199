@@ -1,0 +1,13 @@
+n=13 d=4 D=5 kappa=4 alpha=6 tree=7 diam=3 bip=0 nbhd=0 L??EE?{}@m\_Fo
+n=13 d=4 D=5 kappa=4 alpha=6 tree=7 diam=3 bip=0 nbhd=0 L??E@sujAw^?|?
+n=13 d=4 D=5 kappa=4 alpha=5 tree=7 diam=3 bip=0 nbhd=0 L?AEFBo^?}Fo}?
+n=13 d=4 D=5 kappa=4 alpha=5 tree=7 diam=2 bip=0 nbhd=1 L?AEFBwFrwFo}?
+n=13 d=4 D=5 kappa=4 alpha=5 tree=7 diam=2 bip=0 nbhd=1 L?AEFBwFrwFo^?
+n=13 d=4 D=5 kappa=4 alpha=5 tree=7 diam=3 bip=0 nbhd=0 L?AEF@s}?}Fo^?
+n=13 d=4 D=5 kappa=4 alpha=5 tree=7 diam=3 bip=0 nbhd=0 L?AEFboJbwFoBw
+n=13 d=4 D=5 kappa=4 alpha=5 tree=7 diam=3 bip=0 nbhd=0 L?AFF@wFo}^?^?
+n=13 d=4 D=5 kappa=4 alpha=5 tree=7 diam=3 bip=0 nbhd=0 L?AFF@[}BwBwFo
+n=13 d=4 D=5 kappa=4 alpha=5 tree=7 diam=2 bip=0 nbhd=1 L?AFF@{}BwBwFo
+n=13 d=4 D=5 kappa=4 alpha=5 tree=7 diam=3 bip=0 nbhd=0 L?BDF?{}FoBwFo
+n=13 d=4 D=5 kappa=4 alpha=5 tree=7 diam=2 bip=0 nbhd=0 L?`DAboU`w@{hS
+n=13 d=4 D=5 kappa=4 alpha=6 tree=7 diam=3 bip=0 nbhd=0 L?`DA_{{?]@y{A

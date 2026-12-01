@@ -1,0 +1,11 @@
+RESULT base=A6x1 k=5 n=17 force=-1 reg=False: UNSAT(exhausted) after 8 iterations, 205 tree clauses, 0 solutions (0 TFN members), 0s
+RESULT base=A2x4 k=7 n=20 force=-1 reg=False: UNSAT(exhausted) after 18 iterations, 49 tree clauses, 0 solutions (0 TFN members), 0s
+RESULT base=A3x3 k=6: KILLED by operator after 2 min 11 s CPU: undecided; last progress: 
+RESULT base=A5x2 k=7: TIMEOUT(300s) undecided; last progress: 
+RESULT base=A10x1 k=7: TIMEOUT(300s) undecided; last progress: 
+RESULT base=A10x1 k=8: TIMEOUT(300s) undecided; last progress: 
+RESULT base=A6x2 k=7: TIMEOUT(300s) undecided; last progress: it 10000 trees 300000 sols 0 121s
+RESULT base=A2x5 k=7: TIMEOUT(300s) undecided; last progress: it 2000 trees 59984 sols 0 140s
+RESULT base=A3x3 k=5: TIMEOUT(300s) undecided; last progress: 
+RESULT base=A5x2 k=6: TIMEOUT(300s) undecided; last progress: it 2000 trees 60000 sols 0 8s
+BATCH STOPPED by operator: runs after the last RESULT line above were not completed (A2x4 k=5 in progress when stopped; A4x2 k=5, A11x1 k=7, A5x2 k=5 not run)

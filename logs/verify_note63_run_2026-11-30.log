@@ -1,0 +1,11 @@
+[PASS] M* H1' + H2 alone: 0 survivors for all kappa in [12, 31].
+[PASS] M* Subcase B (sig=4, G<=17): exact quadratic certificate (c2>0, f'(32)>0, f(32)>0) holds for ALL 442 triples (G, jp, B) => ALL kappa >= 32 (min 2*(RHS-LHS) at kap=32 is 6816).
+[PASS] M* end-to-end exact rational check across kappa in [32..64, 80, 100, 120] (71659 H1'+H2-surviving tuples checked, 0 failures).
+[PASS] (M-MIRACLE) verified on Fable's kappa=6 Fano non-toucher graph: LHS=0 <= RHS=21 (ybar=2, L=6, vW=2, nW=7).
+[PASS] t-blow-up of K_6 design (t=1, 2, 5): kappa=8t, k=20t, m=15t, tree=kappa+2 EXACT, BC closure adds 0 edges & stalls at gap = t-1 below FJP/D+; for t>=2 also violates ABBO (14t <= 15t).
+[PASS] Random Graph Barrier G(4m/3, m, 0.4) Hoeffding certificate at m=40000: P(fail tree<=kap+2 or closure gap < 0.026m) <= 1.9521e-05 < 0.05 (w.h.p. -> 1 as m->inf).
+[PASS] Litmus graph H_0(h=1) (k=9, m=8): 1-tough, non-traceable, G+ has 2-factor, I-hypotraceable (all 8), twin-saturated with Cap_K=empty (all 9), yet E+ has rows of weight 1.
+[PASS] E_int(P) & K-K crossing exchange lemmas verified on 35 non-traceable split graphs (65 E_int vertices, 81 K-K edges, 0 violations).
+
+ALL NOTE 63 CHECKS PASSED.
+ verify_note63.py  5.86s user 0.01s system 99% cpu 5.876 total

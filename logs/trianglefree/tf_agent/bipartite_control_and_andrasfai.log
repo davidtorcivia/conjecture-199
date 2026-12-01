@@ -1,0 +1,13 @@
+bipctl k 2 n 8 alpha 4 tree 7 kappa 2
+bipctl k 3 n 10 alpha 5 tree 7 kappa 3
+bipctl k 4 n 12 alpha 6 tree 7 kappa 4
+bipctl k 5 n 14 alpha 7 tree 7 kappa 5
+bipctl k 6 n 16 alpha 8 tree 7 kappa 6
+bipctl k 7 n 18 alpha 9 tree 8 kappa 7
+bipctl k 8 n 20 alpha 10 tree 9 kappa 8
+And 2 n 5 alpha 2 tree 4 kappa 2
+And 3 n 8 alpha 3 tree 5 kappa 3
+And 4 n 11 alpha 4 tree 6 kappa 4
+And 5 n 14 alpha 5 tree 7 kappa 5
+And 6 n 17 alpha 6 tree 8 kappa 6
+And 7 n 20 alpha 7 tree 9 kappa 7

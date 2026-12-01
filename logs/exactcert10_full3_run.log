@@ -1,0 +1,9 @@
+### 2026-11-30 19:07:18 start: python -u exactcert_full3.py 10
+kappa=10 histlp: certified 1526, LP-feasible 169, failed 0; feasible pairs 34
+hist4z: certified 550, LP-feasible 0, failed 0; alive []
+hist4c: certified 3513, LP-feasible 188, failed 0; alive profiles 188
+hist4h: certified 2894, LP-feasible 41, failed 0; alive sub-cases 41
+hist4j (dummy closure): certified 290, LP-feasible 11, failed 0; alive (sub-case, tau) 11 [(22, 18, 4, 9, 1, 1, 10), (22, 19, 4, 10, 1, 1, 10), (22, 19, 4, 10, 2, 1, 10), (22, 19, 4, 11, 1, 1, 10), (23, 18, 2, 8, 1, 2, 10), (23, 18, 4, 9, 1, 1, 10), (23, 18, 4, 9, 1, 1, 11), (23, 19, 4, 10, 1, 1, 10), (24, 18, 2, 8, 1, 2, 10), (24, 19, 4, 10, 1, 1, 10), (24, 19, 4, 10, 1, 1, 11)]
+hist4k (refined closure): certified 4333, LP-feasible 0, failed 0; alive (sub-case, tau) 0 []
+hist4m (closure partition + layered inequality): certified 0, LP-feasible 0, failed 0; LP-feasible sub-cases at the end: []; COMPLETE: every programme certified infeasible
+### 2026-11-30 19:44:35 end kappa=10 exit 0

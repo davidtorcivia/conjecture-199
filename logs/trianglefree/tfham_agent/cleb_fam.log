@@ -1,0 +1,53 @@
+Clebsch_x1 n=16 m=40 dmin=5 dmax=5 trifree=1 bip=0 kappa=5 member=0
+Clebsch_x2 n=32 m=160 dmin=10 dmax=10 trifree=1 bip=0 kappa=10 member=0
+Clebsch_x3 n=48 m=360 dmin=15 dmax=15 trifree=1 bip=0 kappa=15 member=1 tree=17 alpha=15 a-k=0 diam=2 n/k=3.200 hamcycle=yes treenodes=2052597 cycle: 32 34 30 16 39 8 0 7 40 15 13 20 28 41 27 24 22 26 23 46 35 47 2 45 42 19 21 11 37 44 38 9 6 31 33 10 4 17 3 29 5 43 18 12 1 14 36 25
+Clebsch_x4 n=64 m=640 dmin=20 dmax=20 trifree=1 bip=0 kappa=20 member=1 tree=21 alpha=20 a-k=0 diam=2 n/k=3.200 hamcycle=yes treenodes=17506592 cycle: 24 56 42 34 31 26 9 43 20 16 1 35 40 59 49 33 41 45 63 44 61 47 37 53 62 2 5 22 55 11 54 38 25 57 6 58 51 17 46 36 32 39 7 3 60 28 14 4 13 30 21 52 23 29 27 18 48 15 50 19 0 8 12 10
+Petersen_x1 n=10 m=15 dmin=3 dmax=3 trifree=1 bip=0 kappa=3 member=0
+Petersen_x2 n=20 m=60 dmin=6 dmax=6 trifree=1 bip=0 kappa=6 member=0
+Petersen_x3 n=30 m=135 dmin=9 dmax=9 trifree=1 bip=0 kappa=9 member=0
+Petersen_x4 n=40 m=240 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=0
+K7_3_x1 n=35 m=70 dmin=4 dmax=4 trifree=1 bip=0 kappa=4 member=0
+K7_3_x2 n=70 m=280 dmin=8 dmax=8 trifree=1 bip=0 kappa=8 member=0
+K7_3_x3 n=105 m=630 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=0
+K8_3_x1 n=56 m=280 dmin=10 dmax=10 trifree=1 bip=0 kappa=10 member=0
+K8_3_x2 n=112 m=1120 dmin=20 dmax=20 trifree=1 bip=0 kappa=20 member=0
+Grotzsch_x1 n=11 m=20 dmin=3 dmax=5 trifree=1 bip=0 kappa=3 member=0
+Grotzsch_x2 n=22 m=80 dmin=6 dmax=10 trifree=1 bip=0 kappa=6 member=0
+Grotzsch_x3 n=33 m=180 dmin=9 dmax=15 trifree=1 bip=0 kappa=9 member=0
+Grotzsch_x4 n=44 m=320 dmin=12 dmax=20 trifree=1 bip=0 kappa=12 member=0
+Folded6_x1 n=32 m=96 dmin=6 dmax=6 trifree=1 bip=1 kappa=6 member=0
+Folded6_x2 n=64 m=384 dmin=12 dmax=12 trifree=1 bip=1 kappa=12 member=0
+Folded6_x3 n=96 m=864 dmin=18 dmax=18 trifree=1 bip=1 kappa=18 member=0
+Folded6_x4 n=128 m=1536 dmin=24 dmax=24 trifree=1 bip=1 kappa=24 member=0
+Folded7_x1 n=64 m=224 dmin=7 dmax=7 trifree=1 bip=0 kappa=7 member=0
+Folded7_x2 n=128 m=896 dmin=14 dmax=14 trifree=1 bip=0 kappa=14 member=0
+MobKan_x1 n=16 m=24 dmin=3 dmax=3 trifree=1 bip=1 kappa=3 member=0
+MobKan_x2 n=32 m=96 dmin=6 dmax=6 trifree=1 bip=1 kappa=6 member=0
+MobKan_x3 n=48 m=216 dmin=9 dmax=9 trifree=1 bip=1 kappa=9 member=0
+MobKan_x4 n=64 m=384 dmin=12 dmax=12 trifree=1 bip=1 kappa=12 member=0
+Clebsch_x3-2f n=48 m=312 dmin=13 dmax=13 trifree=1 bip=0 kappa=13 member=0
+Clebsch_x3-2f-v n=47 m=299 dmin=12 dmax=13 trifree=1 bip=0 kappa=12 member=0
+Clebsch_x3-v n=47 m=345 dmin=14 dmax=15 trifree=1 bip=0 kappa=14 member=0
+Clebsch_x3-2v n=46 m=331 dmin=14 dmax=15 trifree=1 bip=0 kappa=14 member=0
+Clebsch_w3+1 n=49 m=375 dmin=15 dmax=16 trifree=1 bip=0 kappa=15 member=0
+Clebsch_x4-2f n=64 m=576 dmin=18 dmax=18 trifree=1 bip=0 kappa=18 member=0
+Clebsch_x4-2f-v n=63 m=558 dmin=17 dmax=18 trifree=1 bip=0 kappa=17 member=0
+Clebsch_x4-4f n=64 m=544 dmin=17 dmax=17 trifree=1 bip=0 kappa=17 member=0
+Clebsch_x4-4f-v n=63 m=527 dmin=16 dmax=17 trifree=1 bip=0 kappa=16 member=0
+Clebsch_x4-v n=63 m=620 dmin=19 dmax=20 trifree=1 bip=0 kappa=19 member=1 tree=21 alpha=20 a-k=1 diam=2 n/k=3.316 hamcycle=yes treenodes=30923249 cycle: 36 31 29 60 30 20 6 11 8 39 32 42 55 50 57 48 18 19 3 38 24 15 45 12 9 1 16 43 14 47 34 27 26 7 51 22 52 10 13 49 53 62 46 61 2 5 21 41 56 4 37 33 0 17 23 28 59 44 40 58 25 35 54
+Clebsch_x4-2v n=62 m=601 dmin=19 dmax=20 trifree=1 bip=0 kappa=19 member=1 tree=21 alpha=20 a-k=1 diam=2 n/k=3.263 hamcycle=yes treenodes=21347777 cycle: 0 30 38 32 46 51 18 50 34 23 56 22 9 39 57 25 26 11 5 55 48 54 58 42 14 1 60 27 12 47 15 2 6 13 28 59 53 7 10 49 16 24 37 45 61 29 31 35 44 36 3 21 52 8 40 43 17 20 4 19 41 33
+Clebsch_w4+1 n=65 m=660 dmin=20 dmax=21 trifree=1 bip=0 kappa=20 member=1 tree=22 alpha=21 a-k=1 diam=2 n/k=3.250 hamcycle=yes treenodes=29638407 cycle: 49 55 9 41 60 62 54 12 27 20 22 31 35 37 56 38 6 59 7 15 47 44 24 30 21 42 33 3 61 1 10 13 29 14 11 28 58 8 57 50 53 51 36 2 19 26 40 48 43 23 5 16 32 25 39 46 64 4 18 0 63 45 17 52 34
+Clebsch_x5-2f n=80 m=920 dmin=23 dmax=23 trifree=1 bip=0 kappa=23 member=0
+Clebsch_x5-2f-v n=79 m=897 dmin=22 dmax=23 trifree=1 bip=0 kappa=22 member=0
+Clebsch_x5-4f n=80 m=880 dmin=22 dmax=22 trifree=1 bip=0 kappa=22 member=0
+Clebsch_x5-4f-v n=79 m=858 dmin=21 dmax=22 trifree=1 bip=0 kappa=21 member=0
+Clebsch_x5-v n=79 m=975 dmin=24 dmax=25 trifree=1 bip=0 kappa=24 member=1 tree=26 alpha=25 a-k=1 diam=2 n/k=3.292 hamcycle=yes treenodes=200759882 cycle: 7 72 61 43 46 64 76 65 77 1 41 37 31 12 53 26 68 75 3 13 0 42 51 10 29 9 16 35 30 71 5 2 22 28 49 39 59 66 11 14 57 15 58 48 4 47 33 20 25 19 62 67 78 73 32 23 60 69 8 44 56 50 24 38 17 34 40 36 27 52 70 63 21 54 74 55 18 6 45
+Clebsch_x5-2v n=78 m=951 dmin=24 dmax=25 trifree=1 bip=0 kappa=24 member=1 tree=26 alpha=25 a-k=1 diam=2 n/k=3.250 hamcycle=yes treenodes=142499828 cycle: 23 33 74 68 59 65 47 4 24 6 25 64 43 7 14 58 19 62 42 45 67 9 17 35 40 49 8 51 39 3 12 0 20 31 69 60 66 73 55 15 57 50 26 37 16 5 72 75 54 48 71 52 53 44 29 11 28 70 32 10 2 77 63 46 38 1 41 61 18 56 76 36 13 34 27 21 30 22
+Clebsch_w5+1 n=81 m=1025 dmin=25 dmax=26 trifree=1 bip=0 kappa=25 member=1 tree=27 alpha=26 a-k=1 diam=2 n/k=3.240 hamcycle=yes treenodes=198840623 cycle: 42 53 15 4 45 47 7 18 9 20 63 66 30 67 80 74 55 75 33 49 60 54 26 68 50 41 1 10 72 32 37 16 62 73 77 71 8 46 44 65 70 76 2 23 31 40 29 52 43 5 79 3 11 34 13 35 36 19 6 28 69 14 51 12 0 24 57 48 56 21 58 78 39 27 38 17 64 25 59 22 61
+Clebsch_x6-2f n=96 m=1344 dmin=28 dmax=28 trifree=1 bip=0 kappa=28 member=1 tree=30 alpha=30 a-k=2 diam=3 n/k=3.429 hamcycle=yes treenodes=2680272729 cycle: 67 19 73 86 60 49 5 52 62 30 43 40 55 41 28 77 29 1 95 84 76 80 58 66 24 71 94 89 90 87 9 20 42 32 63 31 46 93 85 6 57 81 92 88 91 69 27 68 59 11 18 10 23 14 0 8 4 15 79 33 83 12 37 16 38 44 21 45 36 47 22 72 50 74 53 61 34 7 54 70 25 75 82 56 48 65 51 2 17 3 26 39 13 78 35 64
+Clebsch_x6-2f-v n=95 m=1316 dmin=27 dmax=28 trifree=1 bip=0 kappa=27 member=0
+Clebsch_x6-4f n=96 m=1296 dmin=27 dmax=27 trifree=1 bip=0 kappa=27 member=0
+Clebsch_x6-4f-v n=95 m=1269 dmin=26 dmax=27 trifree=1 bip=0 kappa=26 member=0
+Clebsch_x6-v n=95 m=1410 dmin=29 dmax=30 trifree=1 bip=0 kappa=29 member=1 tree=31 alpha=30 a-k=1 diam=2 n/k=3.276 hamcycle=yes treenodes=1137224112 cycle: 84 62 15 78 34 60 69 25 70 53 68 94 2 8 33 63 88 93 85 59 31 26 66 56 7 21 11 81 32 42 19 65 28 74 17 14 4 27 40 41 90 67 58 5 1 24 30 64 16 37 13 79 55 36 46 22 76 49 61 47 75 82 91 83 10 18 73 48 71 80 92 3 12 38 87 39 57 9 20 6 86 72 77 29 23 0 51 44 50 45 35 54 52 43 89
+Clebsch_x6-2v n=94 m=1381 dmin=29 dmax=30 trifree=1 bip=0 kappa=29 member=1 tree=31 alpha=30 a-k=1 diam=2 n/k=3.241 hamcycle=yes treenodes=835459685 cycle: 31 8 86 38 57 46 3 13 18 14 36 44 37 25 0 5 19 73 26 1 90 64 52 39 42 49 4 10 76 92 2 51 58 33 77 54 79 11 34 55 66 17 43 30 81 71 24 29 27 65 59 68 23 32 41 47 60 87 72 84 35 22 75 21 74 50 53 48 63 69 93 45 88 67 89 40 16 15 20 70 78 91 83 9 28 61 12 80 56 6 85 7 82 62
+Clebsch_w6+1 n=97 m=1470 dmin=30 dmax=31 trifree=1 bip=0 kappa=30 member=1 tree=32 alpha=31 a-k=1 diam=2 n/k=3.233 hamcycle=yes treenodes=1227875442 cycle: 17 4 52 77 50 6 93 69 30 76 82 56 80 14 2 95 72 27 38 44 91 87 8 90 61 51 60 49 3 7 58 83 73 86 78 79 32 62 35 43 40 18 42 55 37 28 68 63 16 1 15 24 74 81 94 71 21 75 25 5 10 0 26 41 47 39 59 54 64 67 96 85 92 70 23 12 89 11 36 29 33 48 31 9 88 65 53 57 84 34 66 13 20 46 22 45 19

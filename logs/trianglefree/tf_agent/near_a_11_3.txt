@@ -1,0 +1,6 @@
+n=11 d=4 D=5 kappa=4 alpha=5 tree=7 diam=2 bip=0 nbhd=1 J?BEFo}}@{?
+n=11 d=4 D=5 kappa=4 alpha=5 tree=7 diam=2 bip=0 nbhd=1 J?B@hzI}Fo?
+n=11 d=4 D=4 kappa=4 alpha=5 tree=7 diam=3 bip=0 nbhd=0 J?B@xzoyEo?
+n=11 d=4 D=5 kappa=4 alpha=5 tree=7 diam=3 bip=0 nbhd=0 J?B@xzoyFo?
+n=11 d=4 D=5 kappa=4 alpha=5 tree=7 diam=3 bip=0 nbhd=0 J?B@xzo}Fo?
+n=11 d=4 D=5 kappa=4 alpha=5 tree=7 diam=2 bip=0 nbhd=1 J?B@xzw}Fo?

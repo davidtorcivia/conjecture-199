@@ -1,0 +1,73 @@
+C25_2_3_7_8 n=25 minj=2 fibres=[5, 5, 5, 5, 5] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+cl25_1 n=25 minj=2 fibres=[5, 5, 5, 5, 5] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+cl25_2 n=25 minj=2 fibres=[5, 5, 5, 5, 5] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+cl25_3 n=25 minj=2 fibres=[5, 5, 5, 5, 5] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+cl25_4 n=25 minj=2 fibres=[5, 5, 5, 5, 5] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+cl25_5 n=25 minj=2 fibres=[5, 5, 5, 5, 5] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+cl25_6 n=25 minj=2 fibres=[5, 5, 5, 5, 5] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+C30_2_7_8_12_13 n=30 minj=2 fibres=[6, 6, 6, 6, 6] balanced=True min_pair_density=0.833 LemmaH_hypothesis=True
+C30_2_3_7_8_13 n=30 minj=2 fibres=[6, 6, 6, 6, 6] balanced=True min_pair_density=0.833 LemmaH_hypothesis=True
+C30_2_3_7_8_12 n=30 minj=2 fibres=[6, 6, 6, 6, 6] balanced=True min_pair_density=0.833 LemmaH_hypothesis=True
+C30_1_4_6_9_11 n=30 minj=2 fibres=[6, 6, 6, 6, 6] balanced=True min_pair_density=0.833 LemmaH_hypothesis=True
+cl30_4 n=30 minj=2 fibres=[6, 6, 6, 6, 6] balanced=True min_pair_density=0.833 LemmaH_hypothesis=True
+cl30_5 n=30 minj=2 fibres=[6, 6, 6, 6, 6] balanced=True min_pair_density=0.833 LemmaH_hypothesis=True
+cl30_6 n=30 minj=2 fibres=[6, 6, 6, 6, 6] balanced=True min_pair_density=0.833 LemmaH_hypothesis=True
+cl30_7 n=30 minj=2 fibres=[6, 6, 6, 6, 6] balanced=True min_pair_density=0.833 LemmaH_hypothesis=True
+cl30_8 n=30 minj=2 fibres=[6, 6, 6, 6, 6] balanced=True min_pair_density=0.833 LemmaH_hypothesis=True
+cl30_9 n=30 minj=2 fibres=[6, 6, 6, 6, 6] balanced=True min_pair_density=0.833 LemmaH_hypothesis=True
+cl30_10 n=30 minj=2 fibres=[6, 6, 6, 6, 6] balanced=True min_pair_density=0.833 LemmaH_hypothesis=True
+C25_2_3_7_8 n=25 minj=2 fibres=[5, 5, 5, 5, 5] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+C30_2_7_8_12_13 n=30 minj=2 fibres=[6, 6, 6, 6, 6] balanced=True min_pair_density=0.833 LemmaH_hypothesis=True
+C30_2_3_7_8_13 n=30 minj=2 fibres=[6, 6, 6, 6, 6] balanced=True min_pair_density=0.833 LemmaH_hypothesis=True
+C30_2_3_7_8_12 n=30 minj=2 fibres=[6, 6, 6, 6, 6] balanced=True min_pair_density=0.833 LemmaH_hypothesis=True
+C30_1_4_6_9_11 n=30 minj=2 fibres=[6, 6, 6, 6, 6] balanced=True min_pair_density=0.833 LemmaH_hypothesis=True
+C35_2_3_7_8_12_13 n=35 minj=2 fibres=[7, 7, 7, 7, 7] balanced=True min_pair_density=0.857 LemmaH_hypothesis=True
+C35_1_4_6_9_11_16 n=35 minj=2 fibres=[7, 7, 7, 7, 7] balanced=True min_pair_density=0.857 LemmaH_hypothesis=True
+C40_4_6_9_11_14_16 n=40 minj=2 fibres=[8, 8, 8, 8, 8] balanced=True min_pair_density=0.750 LemmaH_hypothesis=True
+C40_3_7_8_12_13_17 n=40 minj=2 fibres=[8, 8, 8, 8, 8] balanced=True min_pair_density=0.750 LemmaH_hypothesis=True
+C40_3_4_5_11_12_13 n=40 minj=3 fibres=[5, 5, 5, 5, 5, 5, 5, 5] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+C40_3_4_5_11_12_13_20 n=40 minj=3 fibres=[5, 5, 5, 5, 5, 5, 5, 5] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+C40_2_3_7_13_17_18 n=40 minj=2 fibres=[8, 8, 8, 8, 8] balanced=True min_pair_density=0.750 LemmaH_hypothesis=True
+C40_2_3_7_12_13_17 n=40 minj=2 fibres=[8, 8, 8, 8, 8] balanced=True min_pair_density=0.750 LemmaH_hypothesis=True
+C40_2_3_7_12_13_17_18 n=40 minj=2 fibres=[8, 8, 8, 8, 8] balanced=True min_pair_density=0.875 LemmaH_hypothesis=True
+C40_2_3_7_8_13_17 n=40 minj=2 fibres=[8, 8, 8, 8, 8] balanced=True min_pair_density=0.750 LemmaH_hypothesis=True
+C40_2_3_7_8_13_17_18 n=40 minj=2 fibres=[8, 8, 8, 8, 8] balanced=True min_pair_density=0.875 LemmaH_hypothesis=True
+C40_2_3_7_8_12_13 n=40 minj=2 fibres=[8, 8, 8, 8, 8] balanced=True min_pair_density=0.750 LemmaH_hypothesis=True
+C40_2_3_7_8_12_13_17 n=40 minj=2 fibres=[8, 8, 8, 8, 8] balanced=True min_pair_density=0.875 LemmaH_hypothesis=True
+C40_1_6_9_11_14_16 n=40 minj=2 fibres=[8, 8, 8, 8, 8] balanced=True min_pair_density=0.750 LemmaH_hypothesis=True
+C40_1_4_7_9_12_17 n=40 minj=3 fibres=[5, 5, 5, 5, 5, 5, 5, 5] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+C40_1_4_7_9_12_17_20 n=40 minj=3 fibres=[5, 5, 5, 5, 5, 5, 5, 5] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+C40_1_4_6_11_14_16 n=40 minj=2 fibres=[8, 8, 8, 8, 8] balanced=True min_pair_density=0.750 LemmaH_hypothesis=True
+C40_1_4_6_9_14_16 n=40 minj=2 fibres=[8, 8, 8, 8, 8] balanced=True min_pair_density=0.750 LemmaH_hypothesis=True
+C40_1_4_6_9_11_16 n=40 minj=2 fibres=[8, 8, 8, 8, 8] balanced=True min_pair_density=0.750 LemmaH_hypothesis=True
+C40_1_4_6_9_11_14 n=40 minj=2 fibres=[8, 8, 8, 8, 8] balanced=True min_pair_density=0.750 LemmaH_hypothesis=True
+C40_1_4_6_9_11_14_16 n=40 minj=2 fibres=[8, 8, 8, 8, 8] balanced=True min_pair_density=0.875 LemmaH_hypothesis=True
+C44_4_5_7_15_16_17_18 n=44 minj=4 fibres=[4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] balanced=True min_pair_density=0.750 LemmaH_hypothesis=True
+C44_4_5_6_7_15_16_18 n=44 minj=4 fibres=[4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] balanced=True min_pair_density=0.750 LemmaH_hypothesis=True
+C44_2_5_6_9_13_16_17 n=44 minj=4 fibres=[4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] balanced=True min_pair_density=0.750 LemmaH_hypothesis=True
+C45_2_3_7_12_13_17_18 n=45 minj=2 fibres=[9, 9, 9, 9, 9] balanced=True min_pair_density=0.778 LemmaH_hypothesis=True
+C45_2_3_7_8_13_17_18 n=45 minj=2 fibres=[9, 9, 9, 9, 9] balanced=True min_pair_density=0.778 LemmaH_hypothesis=True
+C45_2_3_7_8_12_17_18 n=45 minj=2 fibres=[9, 9, 9, 9, 9] balanced=True min_pair_density=0.778 LemmaH_hypothesis=True
+C45_2_3_7_8_12_13_18 n=45 minj=2 fibres=[9, 9, 9, 9, 9] balanced=True min_pair_density=0.778 LemmaH_hypothesis=True
+C45_2_3_7_8_12_13_17 n=45 minj=2 fibres=[9, 9, 9, 9, 9] balanced=True min_pair_density=0.778 LemmaH_hypothesis=True
+C45_2_3_7_8_12_13_17_18 n=45 minj=2 fibres=[9, 9, 9, 9, 9] balanced=True min_pair_density=0.889 LemmaH_hypothesis=True
+C45_1_4_9_11_14_16_19 n=45 minj=2 fibres=[9, 9, 9, 9, 9] balanced=True min_pair_density=0.778 LemmaH_hypothesis=True
+C45_1_4_6_11_14_16_19 n=45 minj=2 fibres=[9, 9, 9, 9, 9] balanced=True min_pair_density=0.778 LemmaH_hypothesis=True
+C45_1_4_6_11_14_16_19_21 n=45 minj=2 fibres=[9, 9, 9, 9, 9] balanced=True min_pair_density=0.889 LemmaH_hypothesis=True
+C45_1_4_6_9_11_14_16 n=45 minj=2 fibres=[9, 9, 9, 9, 9] balanced=True min_pair_density=0.778 LemmaH_hypothesis=True
+C45_1_4_6_9_11_14_16_19 n=45 minj=2 fibres=[9, 9, 9, 9, 9] balanced=True min_pair_density=0.889 LemmaH_hypothesis=True
+C48_3_4_5_11_13_19_20_21 n=48 minj=3 fibres=[6, 6, 6, 6, 6, 6, 6, 6] balanced=True min_pair_density=0.667 LemmaH_hypothesis=True
+C48_3_4_5_11_12_13_19_21 n=48 minj=3 fibres=[6, 6, 6, 6, 6, 6, 6, 6] balanced=True min_pair_density=0.667 LemmaH_hypothesis=True
+C48_3_4_5_11_12_13_19_20 n=48 minj=3 fibres=[6, 6, 6, 6, 6, 6, 6, 6] balanced=True min_pair_density=0.833 LemmaH_hypothesis=True
+C48_1_4_7_9_12_15_17_20 n=48 minj=3 fibres=[6, 6, 6, 6, 6, 6, 6, 6] balanced=True min_pair_density=0.833 LemmaH_hypothesis=True
+C50_4_6_9_11_14_16_19_21 n=50 minj=2 fibres=[10, 10, 10, 10, 10] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+C50_2_3_8_12_13_17_18_22 n=50 minj=2 fibres=[10, 10, 10, 10, 10] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+C50_2_3_7_8_12_13_18_22 n=50 minj=2 fibres=[10, 10, 10, 10, 10] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+C50_2_3_7_8_12_13_17_18 n=50 minj=2 fibres=[10, 10, 10, 10, 10] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+C50_2_3_7_8_12_13_17_18_22 n=50 minj=2 fibres=[10, 10, 10, 10, 10] balanced=True min_pair_density=0.900 LemmaH_hypothesis=True
+C50_1_4_9_11_14_16_19_21 n=50 minj=2 fibres=[10, 10, 10, 10, 10] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+C50_1_4_6_9_14_16_19_21 n=50 minj=2 fibres=[10, 10, 10, 10, 10] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+C50_1_4_6_9_11_14_19_21 n=50 minj=2 fibres=[10, 10, 10, 10, 10] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+C50_1_4_6_9_11_14_16_21 n=50 minj=2 fibres=[10, 10, 10, 10, 10] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+C50_1_4_6_9_11_14_16_19 n=50 minj=2 fibres=[10, 10, 10, 10, 10] balanced=True min_pair_density=0.800 LemmaH_hypothesis=True
+C50_1_4_6_9_11_14_16_19_21 n=50 minj=2 fibres=[10, 10, 10, 10, 10] balanced=True min_pair_density=0.900 LemmaH_hypothesis=True

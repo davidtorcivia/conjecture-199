@@ -1,0 +1,549 @@
+\section{Split graphs: details}\label{app:split}
+
+\providecommand{\cS}{\mathcal{S}}
+\providecommand{\Sys}{\Sigma}
+
+This appendix contains the proofs for Section~\ref{sec:split}. We use the notation fixed there: a split graph $G$ comes with a partition $V(G)=K\cup I$ into a clique $K$ and an independent set $I$, $k=|K|$, $m=|I|$; $R_u=N(u)\cap I$ is the \emph{row} of $u\in K$, $d(x)=|N(x)|$ is the degree of $x\in I$, and $d_P(x)=|N(x)\cap P|$ for $P\subseteq K$. The class $\cS_\kappa$ is defined by \ref{it:sp-S1}--\ref{it:sp-S3} of Definition~\ref{def:sp-class}. By Lemma~\ref{lem:sp-translate} every member of $\cS_\kappa$ satisfies the hypothesis, so Theorem~\ref{thm:components} applies to it.
+
+\subsection{Elementary tools}\label{app:sp-tools}
+
+\begin{lemma}[Stitching]\label{lem:sp-stitch}
+Let $G$ be a split graph with $k\ge1$, and let $F$ be a spanning subgraph of $G$ such that every edge of $F$ joins $K$ and $I$, every component of $F$ is a path (possibly a single vertex), no component of $F$ has both its ends in $I$ (a one-vertex component counts as having both ends at that vertex), and at most two components have an end in $I$. Then $G$ has a Hamiltonian path. If no component of $F$ has an end in $I$, then $G$ has a Hamiltonian path both of whose ends are in $K$.
+\end{lemma}
+\begin{proof}
+Every component has an end in $K$. List the components as $Q_1,\dots,Q_s$ so that the components with an end in $I$ (at most two) are among $Q_1$ and $Q_s$; traverse $Q_1$ so that it finishes at an end in $K$, traverse $Q_s$ (if $s\ge2$) so that it starts at an end in $K$, and traverse $Q_2,\dots,Q_{s-1}$ in any direction. The last vertex of $Q_i$ and the first vertex of $Q_{i+1}$ are then in $K$, hence adjacent, for $1\le i<s$. The concatenation is a Hamiltonian path of $G$; its two ends are ends of components, and they are in $K$ if no component has an end in $I$.
+\end{proof}
+
+\begin{lemma}[Clique edges of a Hamiltonian path]\label{lem:sp-pathcount}
+Let $G$ be a split graph and let $K'\subseteq K$. If $P$ is a Hamiltonian path of $G[K'\cup I]$ with exactly $\varepsilon\in\{0,1,2\}$ ends in $I$, then $P$ has exactly $|K'|-m-1+\varepsilon$ edges with both ends in $K'$.
+Consequently, if $|K'|\ge m$ and $G[K'\cup I]$ is traceable, then $G$ is traceable.
+\end{lemma}
+\begin{proof}
+$P$ has $|K'|+m-1$ edges. Every edge of $P$ at a vertex of $I$ goes to $K'$, and there are $2m-\varepsilon$ such edges; the remaining $|K'|-m-1+\varepsilon$ edges lie inside $K'$.
+If $|K'|\ge m$, then either $\varepsilon\le1$, and the vertices of $K\setminus K'$ can be appended, one after the other, to an end of $P$ in $K'$; or $\varepsilon=2$, $P$ has an edge $ab$ inside $K'$, and this edge can be replaced by a path from $a$ to $b$ through all vertices of $K\setminus K'$.
+\end{proof}
+
+\begin{lemma}[Double counting of differences]\label{lem:sp-plotkin}
+Let $G$ be a split graph with $|R_u\symdiff R_v|\le\kappa$ for all $u,v\in K$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $P\subseteq K$, $\ \sum_{x\in I}2\,d_P(x)\bigl(|P|-d_P(x)\bigr)\le\kappa\,|P|\,(|P|-1)$.
+\item For disjoint $P,Q\subseteq K$, $\ \sum_{x\in I}\bigl[d_P(x)(|Q|-d_Q(x))+(|P|-d_P(x))\,d_Q(x)\bigr]\le\kappa\,|P|\,|Q|$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Count the triples $(u,v,x)$ with $u,v\in P$, $u\ne v$, $x\in R_u\setminus R_v$ or $x\in R_v\setminus R_u$. For fixed $x$ there are $2d_P(x)(|P|-d_P(x))$ of them; for fixed $(u,v)$ there are $|R_u\symdiff R_v|\le\kappa$. (b) Count in the same way the triples $(u,v,x)$ with $u\in P$, $v\in Q$, $x\in R_u\symdiff R_v$.
+\end{proof}
+
+We refer to (a) and (b) as the \emph{Plotkin inequalities}, by analogy with the Plotkin bound for codes of bounded diameter.
+
+\begin{lemma}\label{lem:sp-closed}
+Let $(G;K,I)\in\cS_\kappa$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $x\in I$ and $m\ge2$, then $G-x\in\cS_\kappa$.
+\item If $u\in K$ and no neighbour of $u$ in $I$ has degree exactly $\kappa$, then $G-u\in\cS_\kappa$.
+\item If $\emptyset\ne X\subseteq I$ and $N(X)\subseteq S\subseteq K$, then $G[S\cup X]\in\cS_\kappa$.
+\end{enumerate}
+In each case the partition is the one induced by $(K,I)$.
+\end{lemma}
+\begin{proof}
+Passing to an induced subgraph does not enlarge rows or their symmetric differences, so \ref{it:sp-S2} and \ref{it:sp-S3} persist. For \ref{it:sp-S1}: in (a) and (c) the remaining vertices of $I$ keep all their neighbours; in (b) a vertex of $I$ loses at most the neighbour $u$, and only if its degree was at least $\kappa+1$.
+\end{proof}
+
+\subsection{The dummy graph and its closure}\label{app:sp-dummy}
+
+Definition~\ref{def:sp-dummy} and Lemma~\ref{lem:sp-dummy} are in \S\ref{ssec:sp-dummy}; their proof uses Lemmas~\ref{lem:sp-stitch} and~\ref{lem:sp-pathcount}.
+
+A \emph{closure} of $B_d$ is a graph $C$ obtained from $B_d$ by repeatedly adding an edge between non-adjacent vertices $x\in X$, $y\in Y$ whose degrees in the current graph have sum at least $n+1$, until no such pair remains. By the closure step in the proof of Lemma~\ref{lem:nt-chvatal} (the argument of Bondy and Chv\'atal \cite{bondychvatal}), $C$ has a Hamiltonian cycle if and only if $B_d$ has one.
+
+\begin{lemma}[Closure pair]\label{lem:sp-pair}
+Let $G$ be a split graph with $k\ge1$, $1\le m\le k+1$, that is not traceable, and let $C$ be a closure of $B_d(G)$. Then $C$ is not complete bipartite. Let $u^*\in X$, $x^*\in Y$ be non-adjacent in $C$ with $d_C(u^*)+d_C(x^*)$ maximum, and put
+\[
+\tau=k-d_C(u^*),\quad r=d_C(x^*)-1,\quad M=m-1-\tau,
+\]
+\[
+I_{\rm lo}=Y\setminus N_C(u^*),\quad K_{\rm lo}=X\setminus N_C(x^*),\quad K_{\rm hi}=K\setminus K_{\rm lo}.
+\]
+Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{it:sp-pair-a} $u^*\in K_{\rm lo}\subseteq K$ and $x^*\in I_{\rm lo}\subseteq I$; $|I_{\rm lo}|=\tau+1$, $|K_{\rm lo}|=k-r$, $|K_{\rm hi}|=r$;
+\item\label{it:sp-pair-b} $d(x^*)\le r\le\tau\le m-1$;
+\item\label{it:sp-pair-c} $d(y)\le r$ for every $y\in I_{\rm lo}$, and $R_{u^*}\cap I_{\rm lo}=\emptyset$;
+\item\label{it:sp-pair-d} $|R_v|\le M$ for every $v\in K_{\rm lo}$;
+\item\label{it:sp-pair-e} at most $r-d(x^*)$ vertices of $K\setminus N_G(x^*)$ lie outside $K_{\rm lo}$;
+\item\label{it:sp-pair-f} for every $y\in I_{\rm lo}$, at most $r-d(y)$ of the vertices $v\in K$ with $|R_v|>M+r-d(y)$ are non-adjacent to $y$ in $G$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $C=K_{n,n}$, then $C$ has a Hamiltonian cycle (as $n\ge2$), hence so has $B_d$, and $G$ is traceable by Lemma~\ref{lem:sp-dummy}(a). So non-adjacent pairs exist, and for each of them the degree sum is at most $n$ by the definition of a closure.
+
+\ref{it:sp-pair-a} Since $z$ is adjacent to all of $Y$ and every dummy to all of $X$ already in $B_d$, we have $u^*\neq z$, $x^*\notin D$, $I_{\rm lo}\subseteq I$ and $K_{\rm lo}\subseteq K$. Further $|I_{\rm lo}|=n-d_C(u^*)=\tau+1$ and $|K_{\rm lo}|=n-d_C(x^*)=k-r$, and $K_{\rm hi}=N_C(x^*)\setminus\{z\}$ has $r$ elements.
+
+\ref{it:sp-pair-b} $N_C(x^*)\supseteq N_G(x^*)\cup\{z\}$ gives $r\ge d(x^*)$. From $d_C(u^*)+d_C(x^*)\le n$ we get $(k-\tau)+(r+1)\le k+1$, that is, $r\le\tau$. And $\tau+1=|I_{\rm lo}|\le m$.
+
+\ref{it:sp-pair-c} Let $y\in I_{\rm lo}$. The pair $(u^*,y)$ is non-adjacent in $C$, so $d_C(y)\le d_C(x^*)=r+1$ by the choice of the pair, and $d(y)\le d_C(y)-1\le r$ because $z\in N_C(y)\setminus N_G(y)$. Non-adjacency in $C$ implies non-adjacency in $G$.
+
+\ref{it:sp-pair-d} Let $v\in K_{\rm lo}$. The pair $(v,x^*)$ is non-adjacent in $C$, so $d_C(v)\le d_C(u^*)=k-\tau$. Since $d_C(v)\ge d_{B_d}(v)=|R_v|+k+1-m$, we get $|R_v|\le m-1-\tau$.
+
+\ref{it:sp-pair-e} $N_C(x^*)$ consists of $z$, the $d(x^*)$ neighbours of $x^*$ in $G$, and $r+1-1-d(x^*)$ further vertices of $K$.
+
+\ref{it:sp-pair-f} Put $c=r-d(y)\ge0$ and let $e_y=d_C(y)-1-d(y)$ be the number of vertices of $K$ adjacent to $y$ in $C$ but not in $G$; then $0\le e_y\le c$ by \ref{it:sp-pair-c}. Let $v\in K$ with $|R_v|\ge M+c+1$ and suppose that $v$ and $y$ are non-adjacent in $C$. By the choice of $(u^*,x^*)$,
+\[
+d_C(v)+d_C(y)\le d_C(u^*)+d_C(x^*)=k-\tau+r+1 .
+\]
+On the other hand $d_C(v)\ge|R_v|+k+1-m\ge M+c+k+2-m=k+1-\tau+c$ and $d_C(y)=d(y)+1+e_y\ge r-c+1$, so $d_C(v)+d_C(y)\ge k-\tau+r+2$, a contradiction. Hence every such $v$ is adjacent to $y$ in $C$, and at most $e_y\le c$ of them are non-adjacent to $y$ in $G$.
+\end{proof}
+
+Parts \ref{it:sp-pair-a}--\ref{it:sp-pair-d} say in particular: \emph{there is $\tau$ with at least $\tau+1$ vertices of $I$ of degree at most $\tau$ and at least $k-\tau$ vertices of $K$ with at most $m-1-\tau$ neighbours in $I$}; this is the bipartite degree criterion of Lemma~\ref{lem:nt-chvatal} read on $B_d$. No assumption on induced trees has been used so far.
+
+\begin{lemma}[Consequences in the class]\label{lem:sp-count}
+Let $(G;K,I)\in\cS_\kappa$ with $\kappa\ge1$ and $m\le k+1$ be non-traceable, and let $C,u^*,x^*,\tau,r,M,I_{\rm lo},K_{\rm lo},K_{\rm hi}$ be as in Lemma~\ref{lem:sp-pair}. Let $U$ be the set of vertices of $K$ that are adjacent in $C$ to all of $Y$, $q_U=|U|$ and $L=\max\{\kappa,q_U\}$. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{it:sp-count-a} $|R_v\cap I_{\rm lo}|\le\kappa$ for every $v\in K$;
+\item\label{it:sp-count-b} $M\ge1$; hence $\kappa\le r\le\tau\le m-2$ and $1\le M\le m-1-\kappa$;
+\item\label{it:sp-count-c} $U\subseteq K_{\rm hi}$, $L\le r$ and $q_U\le r-1$;
+\item\label{it:sp-count-d} $|R_v|\le m-1-L$ for every $v\in K_{\rm hi}\setminus U$, and $M\le m-1-L$;
+\item\label{it:sp-count-e} with $M'=\min\{M,\kappa+1\}$,
+\[
+\kappa m\ \le\ \sum_{v\in K}|R_v|\ \le\ \Phi(M,q_U):=(k-\tau)M'+q_U(\kappa+1)+(\tau-q_U)\min\{\kappa+1,\,m-1-L\};
+\]
+\item\label{it:sp-count-f} $f(M):=M^2+(k-m-\kappa)M+(m-1-\kappa)\ge0$;
+\item\label{it:sp-count-g} \textup{(layered closure inequality)} if $H$ denotes the set of $v\in K$ with $|R_v|>M'+r-\kappa$, then $H\subseteq K_{\rm hi}$ and
+\[
+|H|\,(\tau+1-\kappa)\ \le\ r(\tau+1)-\sum_{y\in I_{\rm lo}}d(y).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\ref{it:sp-count-a} By Lemma~\ref{lem:sp-pair}\ref{it:sp-pair-c}, $R_v\cap I_{\rm lo}\subseteq R_v\setminus R_{u^*}$, which has at most $\kappa$ elements by \ref{it:sp-S3}.
+
+\ref{it:sp-count-b} Suppose $M=0$. Then the $k-r$ vertices of $K_{\rm lo}$ have empty rows, among them $u^*$, so $|R_v|=|R_v\symdiff R_{u^*}|\le\kappa$ for all $v\in K$, and $\kappa m\le\sum_{x\in I}d(x)=\sum_{v\in K}|R_v|\le\kappa r\le\kappa\tau=\kappa(m-1)$, a contradiction. So $M\ge1$, i.e.\ $\tau\le m-2$; and $r\ge d(x^*)\ge\kappa$ by \ref{it:sp-S1}.
+
+\ref{it:sp-count-c} A vertex of $U$ is adjacent to $x^*$ in $C$, so $U\subseteq K_{\rm hi}$ and $q_U\le r$. Every $y\in I$ is adjacent in $C$ to $z$, to its at least $\kappa$ neighbours in $G$, and to all of $U$; hence $d_C(y)\ge L+1$, and for $y=x^*$ this gives $r\ge L$.
+Suppose $q_U=r$. Then $K_{\rm hi}=U$ and $N_C(x^*)=U\cup\{z\}$. For $y\in I_{\rm lo}$ we have $d_C(y)\le r+1=q_U+1$ and $N_C(y)\supseteq U\cup\{z\}$, so $N_G(y)\subseteq U$. Thus in $G-U$ the $\tau+1$ vertices of $I_{\rm lo}$ are isolated, and there is at least one further component, since $u^*\in K\setminus U$. Hence $c(G-U)\ge\tau+2\ge r+2=|U|+2$, contradicting Theorem~\ref{thm:components}.
+
+\ref{it:sp-count-d} A vertex $v\in K_{\rm hi}\setminus U$ is non-adjacent in $C$ to some $y\in Y$; $y\in I$ because the dummies are adjacent to all of $X$. So $d_C(v)+d_C(y)\le n$, i.e.\ $(|R_v|+k+1-m)+(L+1)\le k+1$. The second claim is $\tau\ge r\ge L$.
+
+\ref{it:sp-count-e} The lower bound is \ref{it:sp-S1}. The rows of the $k-r$ vertices of $K_{\rm lo}$ have at most $M'$ elements (Lemma~\ref{lem:sp-pair}\ref{it:sp-pair-d} and \ref{it:sp-S2}), those of the $q_U$ vertices of $U$ at most $\kappa+1$, and those of the $r-q_U$ vertices of $K_{\rm hi}\setminus U$ at most $b:=\min\{\kappa+1,m-1-L\}$. So $\sum_v|R_v|\le(k-r)M'+q_U(\kappa+1)+(r-q_U)b$. Since $M'\le b$ by \ref{it:sp-count-d}, the right-hand side does not decrease when $r$ is replaced by $\tau\ge r$.
+
+\ref{it:sp-count-f} In the same way, $\kappa m\le(k-r)M'+r(\kappa+1)\le(k-\tau)M+\tau(\kappa+1)$, and with $\tau=m-1-M$ the right-hand side equals $\kappa m+f(M)$.
+
+\ref{it:sp-count-g} A vertex of $K_{\rm lo}$ has a row of at most $M'\le M'+r-\kappa$ elements, so $H\subseteq K_{\rm hi}$. Count the pairs $(v,y)$ with $v\in H$, $y\in I_{\rm lo}$, $v\nsim y$ in $G$. By \ref{it:sp-count-a} each $v\in H$ is in at least $\tau+1-\kappa$ such pairs. Let $y\in I_{\rm lo}$. If $M\le\kappa+1$ then $M'=M$ and every $v\in H$ satisfies $|R_v|>M+r-\kappa\ge M+r-d(y)$, so by Lemma~\ref{lem:sp-pair}\ref{it:sp-pair-f} $y$ is in at most $r-d(y)$ pairs; if $M>\kappa+1$ then $M'+r-\kappa\ge\kappa+1$ and $H=\emptyset$ by \ref{it:sp-S2}. Summing over $y$ gives the inequality.
+\end{proof}
+
+\subsection{The strict Hall lemma}\label{app:sp-hall}
+
+\begin{lemma}[Strict Hall lemma]\label{lem:sp-hall}
+Let $(G;K,I)\in\cS_\kappa$ with $\kappa\ge2$, let $\emptyset\neq A\subsetneq K$ and $X(A)=\{x\in I:N(x)\subseteq A\}$. Then $|X(A)|\le|A|$, and if $|X(A)|=|A|$ then $G$ is traceable.
+Consequently, if $G$ is not traceable, then $|N(X)|\ge|X|+1$ for every non-empty $X\subseteq I$ with $N(X)\neq K$.
+\end{lemma}
+\begin{proof}
+Write $X=X(A)$ and fix $w\in K\setminus A$. Then $R_w\cap X=\emptyset$, so for $u\in A$ we have $R_u\cap X\subseteq R_u\setminus R_w$ and $|R_u\cap X|\le|R_u\symdiff R_w|\le\kappa$. Counting the edges between $X$ and $A$,
+\begin{equation}\label{eq:sp-hall}
+\kappa|X|\le\sum_{x\in X}d(x)=\sum_{u\in A}|R_u\cap X|\le\kappa|A| ,
+\end{equation}
+so $|X|\le|A|$. Assume now $|X|=|A|=:a$; then $a\ge1$ and equality holds throughout \eqref{eq:sp-hall}. Hence $d(x)=\kappa$ for all $x\in X$, and for all $u\in A$, $w\in K\setminus A$ we have $|R_u\cap X|=\kappa=|R_u\symdiff R_w|$. As $R_u\symdiff R_w$ is the disjoint union of $R_u\cap X$, $R_u\setminus(X\cup R_w)$ and $R_w\setminus R_u$, the last two sets are empty: $R_w=R_u\setminus X$. So all rows $R_w$, $w\in K\setminus A$, are equal to one set $Z$, every $u\in A$ has $R_u=(R_u\cap X)\cup Z$, and $|Z|\le(\kappa+1)-\kappa=1$ by \ref{it:sp-S2}. A vertex of $I\setminus X$ has a neighbour outside $A$, so it lies in $Z$. Thus $I=X\cup Z$ with $|Z|\le1$, and the vertex $y_0$ of $Z$, if it exists, is adjacent to all of $K$.
+
+Let $B_0$ be the bipartite graph between $A$ and $X$. It is $\kappa$-regular, with sides of size $a\ge\kappa\ge2$. For $u,u'\in A$ we have $(R_u\cap X)\symdiff(R_{u'}\cap X)=R_u\symdiff R_{u'}$, so Lemma~\ref{lem:sp-plotkin}(a) applied to $P=A$ gives $2a\kappa(a-\kappa)\le\kappa a(a-1)$, that is, $a\le2\kappa-1$. Hence non-adjacent vertices on different sides of $B_0$ have degree sum $2\kappa\ge a+1$, and $B_0$ has a Hamiltonian cycle by Lemma~\ref{lem:cl-moonmoser}. Deleting an edge of it gives a Hamiltonian path of $G[A\cup X]$ ending at some $u_1\in A$. Let $w_1,\dots,w_s$ ($s\ge1$) be the vertices of $K\setminus A$. Continue the path by $w_1,\dots,w_s$ if $Z=\emptyset$; by $w_1,y_0,w_2,\dots,w_s$ if $Z=\{y_0\}$ and $s\ge2$; and by $y_0,w_1$ if $Z=\{y_0\}$ and $s=1$. This is a Hamiltonian path of $G$.
+
+For the last statement apply the first part to $A=N(X)$, noting $X\subseteq X(A)$.
+\end{proof}
+
+\subsection{A forest lemma}\label{app:sp-forest}
+
+\begin{lemma}[$\tfrac32$-expansion]\label{lem:sp-forest}
+Let $G$ be a split graph with $m\ge1$, and let $J\subseteq I$ with $|J|\le2$. Suppose that
+\begin{equation}\label{eq:sp-32}
+2\,|N(Y)|\ \ge\ 3\,|Y|-|Y\cap J|\qquad\text{for every } Y\subseteq I .
+\end{equation}
+Then $G$ has a Hamiltonian path; if $J=\emptyset$, it has a Hamiltonian path with both ends in $K$.
+\end{lemma}
+\begin{proof}
+Let $B$ be the bipartite graph between $K$ and $I$. Replace every $x\in I\setminus J$ by three copies, every $x\in J$ by two copies and every $u\in K$ by two copies, a copy of $x$ being adjacent to a copy of $u$ if $xu\in E(B)$. A set of copies of vertices of $I$ whose originals form the set $Y$ has at most $3|Y|-|Y\cap J|$ elements and exactly $2|N(Y)|$ neighbours, so by \eqref{eq:sp-32} and Hall's theorem there is a matching covering all copies of vertices of $I$. Let $w(x,u)\in\{0,1,2\}$ be the number of matching edges between copies of $x$ and copies of $u$. Then $w(x,u)>0$ only if $xu\in E(B)$, $\sum_uw(x,u)=3$ for $x\in I\setminus J$, $\sum_uw(x,u)=2$ for $x\in J$, and $\sum_xw(x,u)\le2$ for $u\in K$. Accordingly every $x\in I$ is of one of four kinds:
+\[
+I_3:\ w=(1,1,1);\qquad I_1:\ w=(2,1);\qquad J_B:\ w=(1,1);\qquad J_A:\ w=(2),
+\]
+where $I_3\cup I_1=I\setminus J$ and $J_A\cup J_B=J$. Call an edge $xu$ \emph{heavy} if $w(x,u)=2$ and \emph{light} if $w(x,u)=1$. If $xu$ is heavy then $u$ is in no other edge of positive weight.
+
+Let $\mathcal H$ be the multigraph on $I$ with one edge $e_u=xy$ for every $u\in K$ that lies in two light edges $xu$, $yu$ ($x\neq y$). A vertex of $\mathcal H$ has degree at most $3,1,2,0$ if it is in $I_3,I_1,J_B,J_A$, respectively. Let $\mathcal T$ be a maximal spanning forest of $\mathcal H$ and $\mathcal D=\mathcal H-E(\mathcal T)$. Every non-isolated vertex of $\mathcal H$ has positive degree in $\mathcal T$, so in $\mathcal D$ the degrees are at most $2,0,1,0$ on $I_3,I_1,J_B,J_A$. Hence every component of $\mathcal D$ is a path or a cycle (possibly of length $2$), vertices of $J_B$ occur only as ends of paths, and all other vertices of positive degree in $\mathcal D$ are in $I_3$. Orient every cycle of $\mathcal D$ cyclically and every path from one end to the other, in such a way that an end in $J_B$ is the last vertex whenever the other end is not in $J_B$. Then every vertex has out-degree at most $1$, and a vertex of $J_B$ has out-degree $1$ only if it is the first vertex of a path of $\mathcal D$ whose two ends are the two elements of $J_B=J$; so at most one vertex of $J$ has out-degree $1$, and none if $J_A\neq\emptyset$.
+
+Let $F$ be the spanning subgraph of $B$ formed by all heavy and light edges, except that, for every $x\in I_3\cup J_B$ of out-degree $1$ with outgoing edge $e_u$, the edge $xu$ is removed, and for every $x\in I_3$ of out-degree $0$ one arbitrary light edge at $x$ is removed. Then $d_F(u)\le2$ for $u\in K$; $d_F(x)=2$ for $x\in I_3\cup I_1$ and for $x\in J_B$ of out-degree $0$; and $d_F(x)=1$ for $x\in J_A$ and for $x\in J_B$ of out-degree $1$.
+
+\emph{$F$ has no cycle.} Let $Z$ be a cycle of $F$. A heavy edge $xu$ is not on $Z$, since $d_F(u)=1$. So $Z$ consists of light edges; write $Z=x_1u_1x_2u_2\cdots x_pu_px_1$ with $p\ge2$. Each $u_i$ lies in the two light edges $x_iu_i$, $x_{i+1}u_i$, both present in $F$, so $e_{u_i}=x_ix_{i+1}$ is an edge of $\mathcal H$ at neither end of which the corresponding light edge was removed; therefore $e_{u_i}\notin E(\mathcal D)$ (for an edge of $\mathcal D$ the light edge at its tail is removed). So $e_{u_1},\dots,e_{u_p}$ are $p$ distinct edges of the forest $\mathcal T$ forming a cycle $x_1x_2\cdots x_px_1$ in $\mathcal H$, a contradiction.
+
+Thus $F$ is a spanning subgraph of $G$ with all edges between $K$ and $I$ whose components are paths, and no vertex of $I$ is isolated in $F$. The vertices of $I$ of degree $1$ in $F$ are the elements of $J_A$, each of which forms a component of $F$ together with the other end of its heavy edge, and at most one vertex of $J_B$, which exists only if $J_A=\emptyset$. So at most two components have an end in $I$, no component has both ends in $I$, and if $J=\emptyset$ no component has an end in $I$. Since $I\neq\emptyset$ and \eqref{eq:sp-32} holds for one-element sets, $k\ge1$. Lemma~\ref{lem:sp-stitch} completes the proof.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:sp-range}}\label{app:sp-range}
+
+Let $\kappa\ge2$ and let $(G;K,I)$ be a non-traceable member of $\cS_\kappa$ with the fewest vertices. We prove a sequence of claims. Statement \ref{it:sp-R1} is Claims~\ref{cl:sp-2} and~\ref{cl:sp-10}; \ref{it:sp-R2} is Claims~\ref{cl:sp-4}, \ref{cl:sp-6} and~\ref{cl:sp-9}; \ref{it:sp-R3} is Claims~\ref{cl:sp-3} and~\ref{cl:sp-5}; \ref{it:sp-R4} is Claim~\ref{cl:sp-7}; and \ref{it:sp-R5} is Claim~\ref{cl:sp-1}. The assumption $\kappa\ge3$ is used only in Claim~\ref{cl:sp-10}.
+
+\begin{claim}\label{cl:sp-1}
+$2\le m\le k+1$; $G-x$ is traceable for every $x\in I$; and $|N(X)|\ge|X|+1$ for every non-empty $X\subseteq I$ with $N(X)\ne K$.
+\end{claim}
+\begin{proof}
+If $m=1$, a Hamiltonian path of the clique $K$ ending at a neighbour of the vertex of $I$ extends to $G$. If $m\ge2$, then $G-K$ has $m$ components, so $m\le k+1$ by Theorem~\ref{thm:components}. $G-x\in\cS_\kappa$ by Lemma~\ref{lem:sp-closed}(a), and it has fewer vertices than $G$. The last statement is Lemma~\ref{lem:sp-hall}.
+\end{proof}
+
+\begin{claim}\label{cl:sp-2}
+$m\le k$ and $k\ge2\kappa+1$.
+\end{claim}
+\begin{proof}
+We use Lemma~\ref{lem:sp-count} with its notation. By \ref{it:sp-count-b} and \ref{it:sp-count-f}, $f(M)\ge0$ for some integer $M$ with $1\le M\le m-1-\kappa$, where $f(M)=M^2+(k-m-\kappa)M+(m-1-\kappa)$ is convex in $M$ and
+\begin{equation}\label{eq:sp-f}
+f(1)=k-2\kappa,\qquad f(m-1-\kappa)=(m-1-\kappa)(k-2\kappa).
+\end{equation}
+Hence $k\ge2\kappa$.
+
+Suppose $m=k+1$. For real $c\in[\kappa,k]$ the concave function $g(c)=c/k+c(k-c)/(\kappa k)$ satisfies $g(\kappa)=g(k)=1$, so $g\ge1$ on $[\kappa,k]$. Summing $g(d(x))\ge1$ over $x\in I$ and using $\sum_xd(x)=\sum_u|R_u|\le(\kappa+1)k$ and Lemma~\ref{lem:sp-plotkin}(a) for $P=K$,
+\[
+k+1=m\le\frac{(\kappa+1)k}{k}+\frac{\kappa k(k-1)}{2\kappa k}=\kappa+1+\frac{k-1}2 ,
+\]
+so $k\le2\kappa-1$, a contradiction. Hence $m\le k$.
+
+Suppose $k=2\kappa$. Then $m\le2\kappa$, so $m-1-L\le\kappa-1$, and $M'=M$ because $M\le m-1-\kappa\le\kappa-1$. By Lemma~\ref{lem:sp-count}\ref{it:sp-count-c},\ref{it:sp-count-d} the $r-q_U\ge1$ vertices of $K_{\rm hi}\setminus U$ have rows of at most $\kappa-1$ elements, so, as in the proof of \ref{it:sp-count-e},
+\[
+\kappa m\le(k-r)M+r(\kappa+1)-2(r-q_U)\le(k-\tau)M+\tau(\kappa+1)-2=\kappa m+f(M)-2 .
+\]
+But $f(M)\le0$ by \eqref{eq:sp-f} and convexity. This contradiction shows $k\ge2\kappa+1$.
+\end{proof}
+
+\begin{claim}\label{cl:sp-3}
+$R_u\neq\emptyset$ for every $u\in K$.
+\end{claim}
+\begin{proof}
+Suppose $R_u=\emptyset$. Then $G-u\in\cS_\kappa$ (Lemma~\ref{lem:sp-closed}(b)), so $G-u$ is traceable. If $m\le k-1$, then $G$ is traceable by Lemma~\ref{lem:sp-pathcount} with $K'=K\setminus\{u\}$. If $m=k$, then $G-(K\setminus\{u\})$ consists of the $k+1$ isolated vertices of $I\cup\{u\}$, contradicting Theorem~\ref{thm:components}.
+\end{proof}
+
+\begin{claim}\label{cl:sp-5}
+$d(y)\le m-1$ for every $y\in I$.
+\end{claim}
+\begin{proof}
+Suppose $d(y)\ge m$. Let $P'$ be a Hamiltonian path of $G-y$ (Claim~\ref{cl:sp-1}) and let $F$ be obtained from $P'$ by deleting its edges inside $K$; put $I'=I\setminus\{y\}$. The components of $F$ are paths alternating between $K$ and $I'$. An end of a component of $F$ is an end of $P'$ or an end of a deleted edge, and the latter lie in $K$. So a component with both ends in $I'$ (in particular a one-vertex component in $I'$) would have both ends of $P'$ as its ends, hence be all of $P'$; then $P'$ alternates between $I'$ and $K$ and $|I'|=k+1$, contradicting $m\le k$. So every component is a single vertex of $K$, a path with both ends in $K$, or a path with one end in $K$ and one in $I'$; the last kind occurs $\varepsilon\le2$ times. Let $c\ge1$ be the number of components that contain a vertex of $I'$, and $K_2$ the set of vertices of $K$ of degree $2$ in $F$. A component containing $j\ge1$ vertices of $I'$ contains exactly $j-1$ vertices of $K_2$, so $|K_2|=m-1-c$, and $y$ has at least $m-(m-1-c)=c+1$ neighbours in $K\setminus K_2$. We add $y$ to $F$:
+\begin{itemize}
+\item $\varepsilon=0$: add an edge $ya$ with $a\in N(y)\setminus K_2$.
+\item $\varepsilon=1$: the component $Q_1$ with an end in $I'$ has exactly one vertex in $K\setminus K_2$, and $y$ has at least two neighbours in $K\setminus K_2$; add an edge $yb$ with $b\in N(y)\setminus K_2$, $b\notin Q_1$.
+\item $\varepsilon=2$: then $c\ge2$ and $y$ has three neighbours in $K\setminus K_2$. The two components with an end in $I'$ contain only two vertices of $K\setminus K_2$, so some neighbour $b_1\in N(y)\setminus K_2$ lies in a component $Q$ with no end in $I'$. $Q$ contains at most two vertices of $K\setminus K_2$, so some $b_2\in N(y)\setminus K_2$ lies in a component $Q'\neq Q$. Add the edges $b_1y$ and $yb_2$.
+\end{itemize}
+In each case the added edges are at vertices of degree at most $1$ in $F$ lying in different components (or at one such vertex), so the result is again a disjoint union of paths; it spans $G$; in the first two cases $y$ becomes an end and exactly $\varepsilon+1\le2$ components have an end in $I$, each with its other end in $K$; in the third case $Q$ and $Q'$ are merged into a path whose ends are the ends of $Q$ and $Q'$ other than $b_1$ and $b_2$ (for a one-vertex component, the vertex itself), at least one of them (that of $Q$) in $K$, and the number of ends in $I$ is still two. Lemma~\ref{lem:sp-stitch} shows that $G$ is traceable, a contradiction.
+\end{proof}
+
+\begin{claim}\label{cl:sp-6}
+$m\le k-1$.
+\end{claim}
+\begin{proof}
+Suppose $m=k$. By Claim~\ref{cl:sp-5}, $\kappa\le d(x)\le k-1$ for $x\in I$. The concave function $Q(d)=(\kappa-1)d+d(k-d)$ has $Q(\kappa)=Q(k-1)=\kappa(k-1)$, so $Q(d(x))\ge\kappa(k-1)$. Summing over $I$, with $\sum_xd(x)\le(\kappa+1)k$ and Lemma~\ref{lem:sp-plotkin}(a),
+\[
+k\,\kappa(k-1)\le(\kappa-1)(\kappa+1)k+\tfrac12\kappa k(k-1),
+\]
+that is, $k-1\le2\kappa-2/\kappa<2\kappa$, contradicting Claim~\ref{cl:sp-2}.
+\end{proof}
+
+\begin{claim}\label{cl:sp-7}
+Every $u\in K$ has a neighbour $x\in I$ with $d(x)=\kappa$.
+\end{claim}
+\begin{proof}
+Otherwise $G-u\in\cS_\kappa$ by Lemma~\ref{lem:sp-closed}(b), so $G-u$ is traceable, and $G$ is traceable by Claim~\ref{cl:sp-6} and Lemma~\ref{lem:sp-pathcount}.
+\end{proof}
+
+\begin{claim}\label{cl:sp-4}
+Collecting: $2\kappa+1\le k$, $\ \kappa+2\le m\le k-1$, and $\kappa\le d(x)\le m-1$ for all $x\in I$.
+\end{claim}
+\begin{proof}
+Claims~\ref{cl:sp-2}, \ref{cl:sp-5}, \ref{cl:sp-6}; $m\ge\kappa+2$ is Lemma~\ref{lem:sp-count}\ref{it:sp-count-b}.
+\end{proof}
+
+\begin{claim}\label{cl:sp-8}
+For every $X\subsetneq I$, $\ 3|X|-2|N(X)|\le3m-2k-1$. In particular $3m\ge2k+1$.
+\end{claim}
+\begin{proof}
+Put $\varphi(X)=3|X|-2|N(X)|$ and suppose the claim fails. Among the proper subsets of $I$ choose $X^*$ with $\varphi(X^*)$ maximum and, subject to this, $|X^*|$ maximum; so $\varphi(X^*)\ge3m-2k$. Let $S^*=N(X^*)$, $K_2=K\setminus S^*$, $I_2=I\setminus X^*\neq\emptyset$. If $S^*=K$ then $3|X^*|-2k\ge3m-2k$, impossible. So $K_2\neq\emptyset$.
+
+Consider $G_2=G[K_2\cup I_2]$. For $\emptyset\neq W\subsetneq I_2$ the set $X^*\cup W$ is a proper subset of $I$ larger than $X^*$, so $\varphi(X^*\cup W)\le\varphi(X^*)-1$; as $N(X^*\cup W)$ is the disjoint union of $S^*$ and $N(W)\cap K_2$, this reads $2|N(W)\cap K_2|\ge3|W|+1$. For $W=I_2$: every $u\in K_2$ has a non-empty row (Claim~\ref{cl:sp-3}) disjoint from $X^*$, so $N(I_2)\cap K_2=K_2$ and $2|K_2|-3|I_2|=\varphi(X^*)-(3m-2k)\ge0$. Thus $G_2$ satisfies \eqref{eq:sp-32} with $J=\emptyset$, and by Lemma~\ref{lem:sp-forest} it has a Hamiltonian path $P_2$ with ends $u_1,u_2\in K_2$; here $u_1\neq u_2$, because $2|K_2|\ge3|I_2|\ge3$.
+
+If $X^*=\emptyset$ then $G_2=G$ is traceable. Otherwise $G_1=G[S^*\cup X^*]\in\cS_\kappa$ by Lemma~\ref{lem:sp-closed}(c); it has fewer vertices than $G$, so it has a Hamiltonian path $P_1$. By Claim~\ref{cl:sp-1}, $|S^*|\ge|X^*|+1$. If $P_1$ has an end $a\in S^*$, then $P_1$, the edge $au_1$ and $P_2$ form a Hamiltonian path of $G$. Otherwise both ends of $P_1$ are in $X^*$ and by Lemma~\ref{lem:sp-pathcount} $P_1$ has $|S^*|-|X^*|+1\ge2$ edges inside $S^*$; replacing one of them, $ab$, by $a\,u_1P_2u_2\,b$ gives a Hamiltonian path of $G$. In all cases we have a contradiction. The last statement is the case $X=\emptyset$.
+\end{proof}
+
+\begin{claim}\label{cl:sp-9}
+$2k\le3m-3$.
+\end{claim}
+\begin{proof}
+Let $\varphi$ be as before; $\varphi(I)=3m-2k\ge1$ since $N(I)=K$ by Claim~\ref{cl:sp-3}, and $\varphi(Y)\le\varphi(I)-1$ for every $Y\subsetneq I$ by Claim~\ref{cl:sp-8}. Suppose $\varphi(I)\in\{1,2\}$. We find distinct $x_1,x_2\in I$ such that \eqref{eq:sp-32} holds with $J=\{x_1,x_2\}$, i.e.\ $\varphi(Y)\le|Y\cap J|$ for all $Y\subseteq I$; then $G$ is traceable by Lemma~\ref{lem:sp-forest}, a contradiction. For $Y=I$ the condition holds because $\varphi(I)\le2$.
+
+If $\varphi(I)=1$, or if $\varphi(I)=2$ and no proper subset has $\varphi=1$, then $\varphi(Y)\le0$ for all proper $Y$ and any two distinct vertices will do. Otherwise let $A\subsetneq I$ be inclusion-minimal with $\varphi(A)=1$; $A\neq\emptyset$ as $\varphi(\emptyset)=0$. Choose $x_1\in A$ and $x_2\in I\setminus A$. Let $Y\subsetneq I$ with $\varphi(Y)=1$ and $x_1\notin Y$. Then $Y\cap A\subsetneq A$, so $\varphi(Y\cap A)\le0$. Since $|N(Y\cup A)|+|N(Y\cap A)|\le|N(Y)|+|N(A)|$, we have $\varphi(Y\cup A)\ge\varphi(Y)+\varphi(A)-\varphi(Y\cap A)\ge2$, so $Y\cup A$ is not a proper subset, i.e.\ $Y\cup A=I$ and $x_2\in Y$. Hence $|Y\cap J|\ge1=\varphi(Y)$ in every case.
+\end{proof}
+
+\begin{claim}\label{cl:sp-10}
+If $\kappa\ge3$, then $k\le4\kappa-5$. More precisely, if $m\ge k-\kappa+2$ and $s=k-m$, then
+\begin{equation}\label{eq:sp-S9}
+k+\frac{2s(s+1)}k\ \le\ 2\kappa+1-\frac2\kappa+\Bigl(2-\frac2\kappa\Bigr)s .
+\end{equation}
+\end{claim}
+\begin{proof}
+We use Claim~\ref{cl:sp-4}, $3m\ge2k+1$, $\sum_xd(x)\le(\kappa+1)k$ and $\sum_xd(x)(k-d(x))\le\frac12\kappa k(k-1)$.
+
+\emph{Case $m\le k-\kappa+1$.} Then $d(x)\in[\kappa,k-\kappa]$, so $d(x)(k-d(x))\ge\kappa(k-\kappa)$, and $2m(k-\kappa)\le k(k-1)$. With $3m\ge2k+1$ this gives $2(2k+1)(k-\kappa)\le3k(k-1)$, i.e.\ $k\bigl(k-(4\kappa-5)\bigr)\le2\kappa$. For $k\ge4\kappa-4$ the left-hand side is at least $4\kappa-4>2\kappa$.
+
+\emph{Case $m\ge k-\kappa+2$.} Then $1\le s\le\kappa-2$; put $\lambda=\kappa-1-s\ge1$. The concave function $Q(d)=\lambda d+d(k-d)$ satisfies $Q(\kappa)=\kappa(k-1-s)=\kappa(m-1)$ and $Q(m-1)=(m-1)(\lambda+s+1)=\kappa(m-1)$, so $Q(d(x))\ge\kappa(m-1)$ for all $x$, and summing,
+\[
+\kappa(k-s)(k-s-1)\le\lambda(\kappa+1)k+\tfrac12\kappa k(k-1).
+\]
+Since $2(k-s)(k-s-1)-k(k-1)=k^2-(4s+1)k+2s(s+1)$, division by $\kappa k/2$ gives $k-(4s+1)+2s(s+1)/k\le2(\kappa-1-s)(\kappa+1)/\kappa$, which is \eqref{eq:sp-S9}. Its right-hand side is largest for $s=\kappa-2$, where it equals $4\kappa-5+2/\kappa$; so $k<4\kappa-5+2/\kappa<4\kappa-4$.
+\end{proof}
+
+This completes the proof of Proposition~\ref{prop:sp-range}. \qed
+
+\subsection{Proof of Proposition~\ref{prop:sp-small}}\label{app:sp-small}
+
+Let $\kappa\in\{3,4,5\}$ and suppose that $\cS_\kappa$ has a non-traceable member; let $G$ be one with the fewest vertices. By Proposition~\ref{prop:sp-range} the pair $(k,m)$ is one of those listed in Table~\ref{tab:sp-small}. Put $E=\sum_{x\in I}d(x)=\sum_{u\in K}|R_u|$. We have two bounds for $E$.
+
+\emph{Upper bound.} By Lemma~\ref{lem:sp-count}\ref{it:sp-count-b}--\ref{it:sp-count-e} there are integers $M,q_U$ with $1\le M\le m-1-\kappa$, $\tau=m-1-M$, $0\le q_U\le\tau-1$, $L=\max\{\kappa,q_U\}\le\tau$, and
+\begin{equation}\label{eq:sp-Phi}
+\kappa m\le E\le\Phi(M,q_U)=(k-\tau)\min\{M,\kappa+1\}+q_U(\kappa+1)+(\tau-q_U)\min\{\kappa+1,m-1-L\}.
+\end{equation}
+Let $\Phi_{\max}$ be the maximum of $\Phi$ over the admissible $(M,q_U)$; it is given in the table.
+
+\emph{Lower bound.} For an integer $\lambda\ge0$ let $c_\lambda=\min\{\lambda d+d(k-d):\kappa\le d\le m-1\}$; by concavity the minimum is attained at $d=\kappa$ or $d=m-1$. By Claim~\ref{cl:sp-4} and Lemma~\ref{lem:sp-plotkin}(a),
+\begin{equation}\label{eq:sp-Qlambda}
+m\,c_\lambda\ \le\ \lambda E+\tfrac12\kappa k(k-1).
+\end{equation}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+$\kappa$ & $(k,m)$ & $\Phi_{\max}$ & $\lambda$ & $c_\lambda$ & consequence of \eqref{eq:sp-Qlambda}\\
+\midrule
+3 & $(7,6)$ & 18 & 1 & 15 & $E\ge27$\\
+\midrule
+4 & $(9,7)$ & 27 & & & $\Phi_{\max}<\kappa m=28$\\
+4 & $(9,8)$ & 33 & 2 & 28 & $2E\ge80$\\
+4 & $(10,8)$ & 36 & 1 & 28 & $E\ge44$\\
+\midrule
+5 & $(11,9)$ & 45 & & & see text\\
+5 & $(11,10)$ & 52 & 3 & 45 & $3E\ge175$\\
+5 & $(12,9)$ & 48 & & & see text\\
+5 & $(12,10)$ & 56 & 2 & 45 & $2E\ge120$\\
+5 & $(13,10)$ & 60 & 1 & 45 & $E\ge60$; see text\\
+5 & $(15,11)$ & & 0 & 50 & $550>525$\\
+\bottomrule
+\end{tabular}
+\caption{The pairs $(k,m)$ allowed by Proposition~\ref{prop:sp-range} (that is, by \ref{it:sp-R1}, including \eqref{eq:sp-S9}, and \ref{it:sp-R2}) for $\kappa=3,4,5$. In every row except those marked ``see text'' the lower bound for $E$ exceeds $\Phi_{\max}$, or \eqref{eq:sp-Phi} fails outright, or (for $\lambda=0$) inequality \eqref{eq:sp-Qlambda} itself fails.}\label{tab:sp-small}
+\end{table}
+
+The entries of the table are obtained by direct evaluation. For instance, for $\kappa=4$, $(k,m)=(9,7)$: $M\in\{1,2\}$; for $M=1$, $\tau=5$, $\Phi=4+5q_U+(5-q_U)\min\{5,6-\max\{4,q_U\}\}$, which is $14+3q_U\le26$ for $q_U\le4$; for $M=2$, $\tau=4$, $q_U\le3$ and $\Phi=10+5q_U+2(4-q_U)\le27$. So $\Phi_{\max}=27<28=\kappa m$ and \eqref{eq:sp-Phi} cannot hold. As a second example, for $\kappa=5$, $(k,m)=(11,10)$: $c_3=\min\{3\cdot5+5\cdot6,\,3\cdot9+9\cdot2\}=45$, and \eqref{eq:sp-Qlambda} reads $450\le3E+275$, so $E\ge59>52$. The other rows are checked in the same way. (For instance $(10,9)$, $(11,9)$, $(11,10)$ for $\kappa=4$ and $(12,11)$, $(13,11)$, $(14,11)$, $(15,12)$ for $\kappa=5$ satisfy \ref{it:sp-R2} but violate \eqref{eq:sp-S9}.)
+
+It remains to treat three pairs with $\kappa=5$.
+
+\emph{$(k,m)=(13,10)$.} Here $\Phi_{\max}=60$ and \eqref{eq:sp-Qlambda} with $\lambda=1$ gives $E\ge450-390=60$. So $E=60$ and equality holds in \eqref{eq:sp-Qlambda}, which forces $d(x)+d(x)(13-d(x))=45$, i.e.\ $d(x)\in\{5,9\}$, for every $x$. But $5a+9b=60$, $a+b=10$ has no integral solution.
+
+\emph{$(k,m)=(11,9)$ and $(12,9)$.} Here $m-1-\kappa=3$, so $M\in\{1,2,3\}$, and \eqref{eq:sp-Phi} reads, for $q_U\le5$ (so $L=5$ and $m-1-L=3$),
+\[
+\Phi(M,q_U)=(k-8+M)M+6q_U+3(8-M-q_U),\qquad q_U\le7-M ,
+\]
+while for $M=1$, $q_U=6$ we get $\Phi=(k-7)+36+2$. Evaluating, $\Phi\ge45=\kappa m$ holds only for $(M,q_U)=(3,4)$ if $k=11$, and only for $(M,q_U)\in\{(2,5),(3,3),(3,4)\}$ if $k=12$. In each of these cases the proof of Lemma~\ref{lem:sp-count}\ref{it:sp-count-e} shows that $K$ is the union of $q_U$ vertices whose rows have at most $6$ elements and $k-q_U$ vertices whose rows have at most $3$ elements; moreover, in the case $(M,q_U)=(2,5)$, $k=12$, we have $r=\tau=6$ (as $q_U\le r-1$), so six of the latter have rows of at most $2$ elements. Since $E\ge45$ and $3(k-q_U)+5q_U<45$ in the cases with $M=3$, and $6\cdot2+3+5\cdot5<45$ in the remaining case, some $u_0\in K$ has $|R_{u_0}|=6$. Let $I'=I\setminus R_{u_0}$; then $|I'|=3$, and since $u_0$ has no neighbour in $I'$,
+\[
+\sum_{v\in K\setminus\{u_0\}}|R_v\cap I'|=\sum_{x\in I'}d(x)\ge15 .
+\]
+For $v\ne u_0$ put $b_v=|R_v\cap I'|$; then $5\ge|R_v\symdiff R_{u_0}|=6-(|R_v|-b_v)+b_v$, so $b_v\le\lfloor(|R_v|-1)/2\rfloor$: at most $2$, $1$, $0$ according as $|R_v|\le6$, $\le3$, $\le2$. Hence the left-hand side is at most $2(q_U-1)+(k-q_U)$ in the cases with $M=3$, that is, $13$, $13$, $14$ for $(k;M,q_U)=(11;3,4),(12;3,3),(12;3,4)$, and at most $2\cdot4+1+0=9$ in the case $(12;2,5)$. This contradicts the lower bound $15$.
+
+Hence $\cS_\kappa$ has no non-traceable member for $\kappa\in\{3,4,5\}$. \qed
+
+\subsection{The cycle structure: proof of Lemma~\ref{lem:sp-cycle}}\label{app:sp-cycle}
+
+Throughout this and the next subsection, $\kappa\ge3$, $G$ is a minimal counterexample in $\cS_\kappa$, and $G^+$, $F$, $C_1$, $I_1$, $I_{\rm alt}$, $K_{\rm alt}$, $E^\pm$, $T^*$, $T^*_z$, $q$, $t$, $e$ are as in \S\ref{ssec:sp-cycle}. By Proposition~\ref{prop:sp-range}, $m\le k-1$, so $e=k+1-m\ge2$. We write $K_{\rm alt}^+=K^+\setminus V(C_1)$; it equals $K_{\rm alt}$ if $z\in V(C_1)$ and $K_{\rm alt}\cup\{z\}$ otherwise, and $|K_{\rm alt}^+|=q$ because every cycle other than $C_1$ alternates. An \emph{exchange} replaces two edges $ab$ of a cycle $C$ and $a'b'$ of a different cycle $C'$ of $F$ by two edges $aa'$, $bb'$ (or $ab'$, $ba'$) of $G^+$; since $C-ab$ and $C'-a'b'$ are paths with ends $a,b$ and $a',b'$, the result is a $2$-factor with one cycle fewer, which contradicts the choice of $F$. So \emph{no exchange is possible}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:sp-cycle}]
+\ref{it:sp-cyc-a} $F$ has $|V(G^+)|=k+1+m$ edges. Each $x\in I$ has two $F$-edges, both going to $K^+$; the remaining $k+1+m-2m=e$ edges lie inside $K^+$. If two distinct cycles contained edges $ab$, $a'b'$ inside $K^+$, the exchange to $aa'$, $bb'$ (edges of the clique $K^+$) would be possible. A cycle with no edge inside $K^+$ alternates, as $I$ is independent.
+
+\ref{it:sp-cyc-b} Let $w\in E^+\cup E^-$ and let $ww'$ be an edge of $C_1$ inside $K^+$. Let $x\in I_{\rm alt}$ lie on the cycle $C$ and let $x'$ be a neighbour of $x$ on $C$; then $x'\in K^+$. If $w\sim x$, the exchange of $ww'$, $xx'$ for $wx$, $w'x'$ is possible. Since $G$ is not traceable, $G^+$ is not Hamiltonian and $F$ has a second cycle, so $I_{\rm alt}\ne\emptyset$ and $z$, which is adjacent to all of $I$, is not in $E^+\cup E^-$. Hence every edge of $C_1$ inside $K^+$ joins two vertices of $K$; its head lies in $E^+$ and its tail in $E^-$, and each vertex is the head (tail) of at most one edge of $C_1$, so $|E^\pm|=e$ and $E^\pm\subseteq K$. By definition $T^*\cap(E^+\cup E^-)=\emptyset$. Finally, a vertex $w\in T^*_z$ is not in $E^+\cup E^-$, so $w^-,w^+\notin K^+$, that is, $w^-,w^+\in I_1$.
+
+\ref{it:sp-cyc-c} Let $x$ lie on the cycle $C\ne C_1$, $y\in\{v^-,v^+\}$, $u\in\{x^-,x^+\}$. If $y\sim u$, the exchange of $vy$, $xu$ for $vx$, $yu$ is possible.
+
+\ref{it:sp-cyc-d} Let $w\in T^*_z$, let $y\in I_{\rm alt}$ be a neighbour of $w$ (for $w=z$ any $y\in I_{\rm alt}$), let $C$ be the cycle of $y$ and $u=y^+\in K^+$. Let $b\in E^+$, so that $b^-b$ is an edge of $C_1$ inside $K^+$, and suppose $b\sim w^+$. The edges $b^-b$ and $ww^+$ of $C_1$ are distinct (the first lies inside $K^+$, the second does not), so $C_1=b^-\,b\,P\,w\,w^+\,Q\,b^-$ with paths $P$ (from $b$ to $w$) and $Q$ (from $w^+$ to $b^-$). Then
+\[
+b^-\ u\ (C-yu)\ y\ w\ \overleftarrow{P}\ b\ w^+\ Q\ b^-
+\]
+is a single cycle through $V(C_1)\cup V(C)$, using the edges $b^-u$ (inside $K^+$), $yw$ and $bw^+$; together with the other cycles of $F$ it is a $2$-factor with fewer cycles. The second statement follows by reversing the orientation of every cycle, which exchanges $E^+$ with $E^-$ and $w^+$ with $w^-$.
+
+\ref{it:sp-cyc-e} $q\ge2$ because an alternating cycle has at least two vertices in $I$. Suppose $T^*=\emptyset$. Then $N(I_{\rm alt})\subseteq K_{\rm alt}$, and $K_{\rm alt}\ne K$ because $E^+\subseteq K\cap V(C_1)$ is not empty. By \ref{it:sp-R5}, $|N(I_{\rm alt})|\ge q+1>|K_{\rm alt}^+|\ge|K_{\rm alt}|$, a contradiction. For $x\in I_{\rm alt}$, all neighbours of $x$ in $K\cap V(C_1)$ lie in $T^*$, so $\kappa\le d(x)\le|K_{\rm alt}|+t\le q+t$. For the last inequality note that $(T^*)^+\subseteq I_1$ by \ref{it:sp-cyc-b}, so $I_{\rm alt}$ and $(T^*)^+$ are disjoint and their union has $q+t$ elements; we exhibit a vertex of $I$ outside it. Let $b$ be the last vertex of a maximal subpath of $C_1$ with at least two vertices, all in $K^+$ (such a subpath exists as $e\ge1$, and it is not all of $C_1$ because $(T^*)^+\ne\emptyset$ lies in $I_1$). Then $b\in E^+$ and $b^+\in I_1$; and $b^+\notin(T^*)^+$, since $b\notin T^*$ and the successor map is injective. So $q+t\le m-1$.
+
+\ref{it:sp-cyc-f} Let $z$ lie on the alternating cycle $C_z$, let $I_z=I\cap V(C_z)$, $s=|I_z|$, $K_z=K\cap V(C_z)$, so $|K_z|=s-1$. Let $H$ be the bipartite graph with sides $K_z$ and $I_z$ and the edges of $G$ between them, and let $\mathcal R$ be the set of vertices of $I_z$ that are an end of a Hamiltonian path of $H$ (both ends of such a path lie in $I_z$, as $|I_z|=|K_z|+1$).
+
+(i) \emph{If $y\in\mathcal R$, then $N(y)\subseteq K_z$.} Closing a Hamiltonian path of $H$ with end $y$ through $z$ gives a cycle $C'_z$ on $V(C_z)$ in which $y$ is adjacent to $z$; replacing $C_z$ by $C'_z$ gives a $2$-factor $F'$ with the same number of cycles and the same $C_1$, $I_{\rm alt}$, $E^\pm$. Let $w\in K\setminus K_z$. If $w\in E^+\cup E^-$, then $w\nsim y$ by \ref{it:sp-cyc-b} applied to $F'$. Otherwise $w$ lies on a cycle $C_w\ne C'_z$ of $F'$ and is on no edge inside $K^+$, so $w^+\in I$; if $w\sim y$, the exchange of $ww^+$, $yz$ for $wy$, $zw^+$ (an edge, as $z$ is universal) is possible in $F'$, a contradiction.
+
+(ii) \emph{$|\mathcal R|\ge\kappa+1$.} The path $P=C_z-z$ is a Hamiltonian path of $H$ with ends $z^+$ and $z^-$; orient it from $z^+$ to $z^-$, so $z^-\in\mathcal R$ and $N(z^-)\subseteq K_z$ by (i). For $u\in N(z^-)$ let $u'$ be the successor of $u$ on $P$. If $u'\ne z^-$, then $P$ from $z^+$ to $u$, the edge $uz^-$, and $P$ backwards from $z^-$ to $u'$ form a Hamiltonian path of $H$ with ends $z^+$ and $u'$; so $u'\in\mathcal R$ in all cases. The map $u\mapsto u'$ is injective and never takes the value $z^+\in\mathcal R$. Hence $|\mathcal R|\ge d(z^-)+1\ge\kappa+1$.
+
+(iii) Let $w\in E^+$; it has no neighbour in $I_{\rm alt}\supseteq I_z$ by \ref{it:sp-cyc-b}, so every $u\in K_z$ satisfies $|R_u\cap I_z|\le|R_u\symdiff R_w|\le\kappa$, and $e_G(K_z,I_z)\le\kappa(s-1)$. On the other hand every $y\in\mathcal R$ has all its at least $\kappa$ neighbours in $K_z$, and every $y\in I_z\setminus\mathcal R$ is neither $z^-$ nor $z^+$, so its two neighbours on $C_z$ lie in $K_z$. With $s'=s-|\mathcal R|$ we get $\kappa(s-s')+2s'\le\kappa(s-1)$, i.e.\ $\kappa\le(\kappa-2)s'$, which fails for $s'\in\{0,1\}$. So $s'\ge2$ and $s\ge|\mathcal R|+2\ge\kappa+3$.
+\end{proof}
+
+Only the minimality of the number of cycles of $F$ has been used.
+
+\begin{lemma}[Runs]\label{lem:sp-runs}
+Call a maximal subpath of $C_1$ with at least two vertices, all in $K^+$, a \emph{run}, and let $\ell$ be the number of runs. Then $1\le\ell\le e$; all vertices of runs are in $K$; $E^-\setminus E^+$ is the set of first vertices of runs, $E^+\setminus E^-$ the set of last vertices, and $|E^+\setminus E^-|=|E^-\setminus E^+|=\ell$, $|E^+\cap E^-|=e-\ell$. Let $R=(K\cap V(C_1))\setminus(T^*\cup E^+)$ and $\rho=|R|$. Then $R$ consists of the $\ell$ first vertices of runs and of vertices $u$ with $u^-,u^+\in I_1$; in particular $\ell\le\rho$. Finally, if $z\in V(C_1)$ then $\rho=m-1-q-t$, and if $z\notin V(C_1)$ then $\rho=m-q-t$.
+\end{lemma}
+\begin{proof}
+The $e\ge1$ edges of $C_1$ inside $K^+$ form the runs, and $C_1$ is not a single run because $I_1\supseteq(T^*)^+\ne\emptyset$. A run with $j$ vertices has $j-1\ge1$ edges, so $1\le\ell\le e$; its vertices are in $E^+\cup E^-$, hence in $K$ (Lemma~\ref{lem:sp-cycle}\ref{it:sp-cyc-b}). Its first vertex is in $E^-\setminus E^+$, its last in $E^+\setminus E^-$, its other vertices in $E^+\cap E^-$, and every vertex of $E^+\cup E^-$ is on a run. A vertex of $R$ is not in $E^+$; if it is in $E^-$ it is a first vertex of a run, and otherwise both its neighbours on $C_1$ are outside $K^+$. Conversely first vertices of runs are in $K\setminus(E^+\cup T^*)$. For the sizes: $|K\cap V(C_1)|=k-q$ if $z\in V(C_1)$ and $k-q+1$ otherwise, and $K\cap V(C_1)$ is the disjoint union of $T^*$, $E^+$ and $R$.
+\end{proof}
+
+The four \emph{blocks} are $A=K_{\rm alt}$, $T=T^*$, $R$, $E=E^+$; they partition $K$, and $|A|=q$ or $q-1$ according as $z\in V(C_1)$ or not. The vertex $z$ is in no block.
+
+\subsection{The linear systems: definition and validity}\label{app:sp-systems}
+
+\subsubsection*{The facts}
+We collect the facts from which every constraint is derived. For $x\in I$ write $\deg(x)=d(x)=d_A(x)+d_T(x)+d_R(x)+d_E(x)$. Let $R_2=I_{\rm alt}\cup(T^*)^+$ and, for $v\in T^*$, $a_v=|N(v)\cap I_{\rm alt}|\ge1$. For an integer $a\ge1$ put
+\[
+\mathrm{cyc}_q(a)=\min\{a+1,q\}\ \ (q\le3),\qquad \mathrm{cyc}_q(1)=2,\ \ \mathrm{cyc}_q(a)=a\ \ (a\ge2)\ \ (q\ge4).
+\]
+
+\begin{lemma}\label{lem:sp-facts}
+In the situation of Lemma~\ref{lem:sp-cycle}:
+\begin{enumerate}[label=\textup{(F\arabic*)},leftmargin=*]
+\item\label{it:sp-F1} $\kappa\le d(x)\le m-1$ for all $x\in I$.
+\item\label{it:sp-F2} $\sum_{x\in I}d_P(x)\le(\kappa+1)|P|$ for every $P\subseteq K$.
+\item\label{it:sp-F3} The Plotkin inequalities of Lemma~\ref{lem:sp-plotkin} hold for the blocks and pairs of blocks.
+\item\label{it:sp-F4} $|R_u\cap R_2|\le\kappa$ for every $u\in K$; hence $\sum_{x\in R_2}d_P(x)\le\kappa|P|$ for every $P\subseteq K$.
+\item\label{it:sp-F5} No vertex of $R_2$ has a neighbour in $E^+$; no vertex of $(T^*)^-$ has a neighbour in $E^-$.
+\item\label{it:sp-F6} Every $x\in I_{\rm alt}$ has $d_R(x)=d_E(x)=0$, and $d_A(x)\ge2$ if $z\in V(C_1)$, $d_A(x)\ge1$ if $z\notin V(C_1)$.
+\item\label{it:sp-F7} $\sum_{x\in I_{\rm alt}}d_T(x)=\sum_{v\in T^*}a_v\ge t$.
+\item\label{it:sp-F8} Let $y=v^+$ or $y=v^-$ with $v\in T^*$. Then $d_T(y)\ge1$. If $z\notin V(C_1)$, then $d_A(y)\le|A|-1$. If $z\in V(C_1)$, then $d_A(y)\le q-\mathrm{cyc}_q(a_v)\le q-2$.
+\item\label{it:sp-F9} $\sum_{v\in T^*}\bigl(d_A(v^+)+a_v\bigr)\le tq$ and $\sum_{v\in T^*}\bigl(d_A(v^-)+a_v\bigr)\le tq$.
+\item\label{it:sp-F10} $\sum_{x\in I\setminus R_2}d_E(x)\ge e$.
+\item\label{it:sp-F11} If $z\in V(C_1)$, then $z^-$ and $z^+$ are two distinct vertices of $I_1$ with no neighbour in $A$.
+\item\label{it:sp-F12} For $v\in T^*$, $v^-$ and $v^+$ are distinct vertices of $I_1$ adjacent to $v$; hence $\sum_{x\in I_1}d_T(x)\ge2t$.
+\item\label{it:sp-F13} $\sum_{x\in I_1}d_R(x)\ge2(\rho-\ell)+\ell$.
+\item\label{it:sp-F14} The last vertices $b$ of the $\ell$ runs have distinct successors $b^+\in I_1\setminus(T^*)^+$, each with $d_E(b^+)\ge1$.
+\item\label{it:sp-F15} With $h=|(T^*)^-\setminus(T^*)^+|$: $|(T^*)^+\setminus(T^*)^-|=h$, $|(T^*)^+\cap(T^*)^-|=t-h$, and $1\le h\le\min\{t,m-q-t\}$.
+\item\label{it:sp-F16} Every $y\in(T^*)^-$ has $d_E(y)\le\ell$ and $d_R(y)\le\rho-\ell$.
+\item\label{it:sp-F17} $\sum_{x\in I,\ d(x)=\kappa}d_P(x)\ge|P|$ for every $P\subseteq K$.
+\item\label{it:sp-F18} The conclusions of Lemmas~\ref{lem:sp-pair} and~\ref{lem:sp-count} hold for a closure of $B_d(G)$ and a pair $(u^*,x^*)$ chosen there.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\ref{it:sp-F1} is \ref{it:sp-R3}; \ref{it:sp-F2} is \ref{it:sp-S2} summed over $P$; \ref{it:sp-F3} is Lemma~\ref{lem:sp-plotkin}; \ref{it:sp-F17} follows from \ref{it:sp-R4} by counting the pairs $(u,x)$ with $u\in P$, $x\sim u$, $d(x)=\kappa$; \ref{it:sp-F18} holds because $G$ is non-traceable and $m\le k+1$.
+
+\ref{it:sp-F5} is Lemma~\ref{lem:sp-cycle}\ref{it:sp-cyc-b},\ref{it:sp-cyc-d}. \ref{it:sp-F4}: take $w\in E^+$; by \ref{it:sp-F5}, $R_w\cap R_2=\emptyset$, so $|R_u\cap R_2|\le|R_u\setminus R_w|\le\kappa$ by \ref{it:sp-S3}.
+
+\ref{it:sp-F6} The neighbours of $x$ in $K\cap V(C_1)$ lie in $T^*$ by definition. The two neighbours of $x$ on its cycle are distinct vertices of $K^+_{\rm alt}$, at most one of which is $z$.
+
+\ref{it:sp-F7} Double counting, and $a_v\ge1$ for $v\in T^*$.
+
+\ref{it:sp-F8} $y\sim v$ as $vy$ is an edge of $C_1$. Let $S=N(v)\cap I_{\rm alt}$, $|S|=a_v\ge1$; by Lemma~\ref{lem:sp-cycle}\ref{it:sp-cyc-c}, $y$ is adjacent to no vertex of $S^\pm=\{x^-,x^+:x\in S\}\subseteq K^+_{\rm alt}$. If $z\notin V(C_1)$, then $S^\pm$ contains at least one vertex of $K$ (for $x\in S$, $x^-\ne x^+$ and at most one is $z$), so $d_A(y)\le|A|-1$. If $z\in V(C_1)$ then $S^\pm\subseteq A$ and we show $|S^\pm|\ge\mathrm{cyc}_q(a_v)$. The map $x\mapsto x^+$ is injective, so $|S^\pm|\ge a_v$, and for $a_v=1$, $|S^\pm|=2$. If $q\le3$, then $F$ has exactly one alternating cycle $C$ (each has at least two vertices in $I$), and $I_{\rm alt}=I\cap V(C)$; if $|S^\pm|=a_v$ then $S^-=S^+$, i.e.\ $S$ is invariant under $x\mapsto x^{++}$, which permutes $I\cap V(C)$ cyclically, so $S=I_{\rm alt}$ and $a_v=q$. Hence $|S^\pm|\ge\min\{a_v+1,q\}$. Finally $\mathrm{cyc}_q(a)\ge2$ for all $a\ge1$ (as $q\ge2$).
+
+\ref{it:sp-F9} For $v\in T^*$, $v^+$ is not adjacent to $x^+$ for $x\in N(v)\cap I_{\rm alt}$ (Lemma~\ref{lem:sp-cycle}\ref{it:sp-cyc-c}), and $x\mapsto x^+$ maps $I_{\rm alt}$ injectively into $K^+_{\rm alt}$, which has $q$ elements; so $d_A(v^+)\le|N(v^+)\cap K^+_{\rm alt}|\le q-a_v$. Sum over $v$. The same with $x^-$ and $v^-$.
+
+\ref{it:sp-F10} Each $w\in E^+$ has a non-empty row (\ref{it:sp-R3}) disjoint from $R_2$ (\ref{it:sp-F5}).
+
+\ref{it:sp-F11} By Lemma~\ref{lem:sp-cycle}\ref{it:sp-cyc-b}, $z^\pm\in I_1$; they are distinct since $C_1$ contains $z$ and at least two edges inside $K$, so it has length at least $4$. Apply Lemma~\ref{lem:sp-cycle}\ref{it:sp-cyc-c} to $v=z$ and every $x\in I_{\rm alt}$: as $x$ runs through $I_{\rm alt}$, $x^+$ runs through $K^+_{\rm alt}=A$.
+
+\ref{it:sp-F12} Lemma~\ref{lem:sp-cycle}\ref{it:sp-cyc-b}, and $C_1$ has length at least $4$; the pairs $(v,v^\pm)$ are distinct.
+
+\ref{it:sp-F13} By Lemma~\ref{lem:sp-runs}, the $\ell$ first vertices $u$ of runs give the pairs $(u,u^-)$ with $u^-\in I_1$, and each of the other $\rho-\ell$ vertices $u$ of $R$ gives two pairs $(u,u^-)$, $(u,u^+)$ with $u^\pm\in I_1$; all these pairs are edges and distinct.
+
+\ref{it:sp-F14} $b\in E^+\setminus E^-$, so $b^+\in I_1$; $b\notin T^*$ and the successor map is injective, so $b^+\notin(T^*)^+$; distinct runs have distinct last vertices; and $b\sim b^+$ with $b\in E$.
+
+\ref{it:sp-F15} $(T^*)^+$ and $(T^*)^-$ both have $t$ elements, which gives the first two equalities and $h\le t$. Further $(T^*)^-\setminus(T^*)^+\subseteq I_1\setminus(T^*)^+$, which has $m-q-t$ elements. Suppose $h=0$, i.e.\ $(T^*)^-\subseteq(T^*)^+$. Then for every $v\in T^*$ we have $v^-=v'^+$ for some $v'\in T^*$, i.e.\ $v^{--}\in T^*$. Hence, starting from some $v\in T^*$, all the vertices $v^{-2j}$ ($j\ge0$) lie in $T^*$ and all the vertices $v^{-2j-1}$ lie in $(T^*)^-\subseteq I_1$; together these are all the vertices of $C_1$. So every vertex of $C_1$ is in $T^*\cup I_1$ and they alternate along $C_1$; thus $C_1$ has no edge inside $K^+$, contradicting $e\ge2$.
+
+\ref{it:sp-F16} By \ref{it:sp-F5}, $y$ has no neighbour in $E^-$, which contains the $e-\ell$ vertices of $E^+\cap E^-$ (in $E$) and the $\ell$ first vertices of runs (in $R$).
+\end{proof}
+
+\subsubsection*{Parameters and types}
+The parameters of a minimal counterexample are $k,m$; $p=|R_2|=q+t$; $q,t$; $h$ as in \ref{it:sp-F15}; $\ell$; and, from a closure of $B_d(G)$ and a pair $(u^*,x^*)$ as in Lemma~\ref{lem:sp-pair}, $\tau$, $r$, the type $\sigma$ of $x^*$ and the block $\pi$ containing $u^*$. All sums below are over types $c$ with the variable $n_c$; ``$\#X$'' stands for $\sum_{c\in X}n_c$, and $d_P(c)$, $\deg(c)$ are the block degrees and the degree of type $c$. Every type $c$ satisfies $\kappa\le\deg(c)\le m-1$ \ref{it:sp-F1}, and $0\le d_P(c)\le|P|$. Put $M'=\min\{m-1-\tau,\kappa+1\}$.
+
+\subsubsection*{$\Sigma_1(\kappa,k,m,p)$ \textup{(\texttt{histlp.py})}}
+Two blocks $A'=E^+$ (size $e$) and $B'=K\setminus E^+$ (size $m-1$). Types: $(R_2;b)$ with $b=d_{B'}\in[\kappa,m-1]$ (and $d_{A'}=0$ by \ref{it:sp-F5}); $(\mathrm{rest};a,b)$ with $a=d_{A'}\in[0,e]$, $b=d_{B'}\in[0,m-1]$, $\kappa\le a+b\le m-1$. Constraints: $\#R_2=p$, $\#\mathrm{rest}=m-p$; and
+(1) $\sum b\,n\le(\kappa+1)(m-1)$ \ref{it:sp-F2};
+(2) $\sum_{\rm rest}a\,n\le e\min\{\kappa+1,\ 2\kappa+1-2\lceil\kappa p/(m-1)\rceil\}$;
+(3) $\sum_{R_2}b\,n\le\kappa(m-1)$ \ref{it:sp-F4};
+(4)--(6) the Plotkin inequalities across $(A',B')$, within $B'$ and within $A'$ \ref{it:sp-F3}.
+\emph{Derivation of (2).} The left-hand side is $\sum_{w\in E^+}|R_w|$. Apply Lemma~\ref{lem:sp-eb} with $P=R_2$ and $Q=E^+$ (no edges between them by \ref{it:sp-F5}; $Q\ne K$). Since $\sum_{u\in B'}|R_u\cap R_2|=\sum_{y\in R_2}d(y)\ge\kappa p$, some $u\in B'$ has $|R_u\cap R_2|\ge\lceil\kappa p/(m-1)\rceil$, and every $w\in E^+$ has $|R_w|\le2\kappa+1-2|R_u\cap R_2|$; also $|R_w|\le\kappa+1$.
+\emph{Range:} $\kappa\le p\le m-1$ by Lemma~\ref{lem:sp-cycle}\ref{it:sp-cyc-e}.
+
+\subsubsection*{$\Sigma_3(\kappa,k,m,q,t)$, case $z\in V(C_1)$ \textup{(\texttt{hist4c.py})}}
+Blocks $A,T,R,E$ of sizes $q,t,\rho=m-1-q-t,e$. Classes $\mathrm{IA}=I_{\rm alt}$, $\mathrm{TP}=(T^*)^+$, $\mathrm{IR}=I_1\setminus(T^*)^+$; a type is a class and $(d_A,d_T,d_R,d_E)$. Admissible: IA with $2\le d_A$, $d_R=d_E=0$ \ref{it:sp-F6}; TP with $d_A\le q-2$, $d_T\ge1$, $d_E=0$ (\ref{it:sp-F8}, \ref{it:sp-F5}); IR arbitrary. Constraints:
+$\#\mathrm{IA}=q$, $\#\mathrm{TP}=t$, $\#\mathrm{IR}=m-q-t$;
+for each block $P\ne\emptyset$: $\sum d_P\,n\le(\kappa+1)|P|$ \ref{it:sp-F2}, and, if $P\ne E$, $\sum_{\mathrm{IA}\cup\mathrm{TP}}d_P\,n\le\kappa|P|$ \ref{it:sp-F4};
+Plotkin within each block and across each pair of blocks \ref{it:sp-F3};
+$\sum_{\mathrm{IA}}d_T\,n\ge t$ \ref{it:sp-F7};
+$\sum_{\mathrm{TP}}d_A\,n+\sum_{\mathrm{IA}}d_T\,n\le tq$ \ref{it:sp-F9};
+$\sum_{\mathrm{IR}}d_E\,n\ge e$ \ref{it:sp-F10};
+$\#\{c\in\mathrm{TP}\cup\mathrm{IR}:d_A(c)=0\}\ge1$ (the vertex $z^+$, \ref{it:sp-F11}).
+\emph{Range:} $q\ge2$, $t\ge1$, $\kappa\le q+t\le m-1$ (Lemma~\ref{lem:sp-cycle}\ref{it:sp-cyc-e}).
+
+\subsubsection*{$\Sigma_2(\kappa,k,m,q,t)$, case $z\notin V(C_1)$ \textup{(\texttt{hist4z.py})}}
+As $\Sigma_3$, with $|A|=q-1$ and $\rho=m-q-t$; IA types have $d_A\ge1$, TP types $d_A\le q-2=|A|-1$ (\ref{it:sp-F6}, \ref{it:sp-F8}); the right-hand side of the \ref{it:sp-F9} row is $tq=t|A|+t$; there is no row for $z^+$. \emph{Range:} $q\ge\kappa+3$ (Lemma~\ref{lem:sp-cycle}\ref{it:sp-cyc-f}), $t\ge1$, $\kappa\le q-1+t$, $q+t\le m-1$.
+
+\subsubsection*{$\Sigma_4(\kappa,k,m,q,t,h,\ell)$, case $z\in V(C_1)$ \textup{(\texttt{hist4h.py})}}
+Blocks as in $\Sigma_3$. Classes $\mathrm{IA}=I_{\rm alt}$, $\mathrm{TPd}=(T^*)^+\cap(T^*)^-$, $\mathrm{TPs}=(T^*)^+\setminus(T^*)^-$, $\mathrm{PM}=(T^*)^-\setminus(T^*)^+$, $\mathrm{IR}=I_1\setminus((T^*)^+\cup(T^*)^-)$; a vertex $y=v^+\in\mathrm{TPd}\cup\mathrm{TPs}$ carries the label $\mathrm{pa}=a_v$, and a vertex $y=v'^-\in\mathrm{TPd}\cup\mathrm{PM}$ the label $\mathrm{sa}=a_{v'}$, both in $[1,q]$. Admissible types (\ref{it:sp-F5}, \ref{it:sp-F6}, \ref{it:sp-F8}, \ref{it:sp-F12}, \ref{it:sp-F16}):
+IA: $d_A\ge2$, $d_R=d_E=0$;
+TPd: $d_A\le q-\max\{\mathrm{cyc}_q(\mathrm{pa}),\mathrm{cyc}_q(\mathrm{sa})\}$, $d_T\ge2$ ($y$ is adjacent to the two distinct vertices $v,v'$), $d_R\le\rho-\ell$, $d_E=0$;
+TPs: $d_A\le q-\mathrm{cyc}_q(\mathrm{pa})$, $d_T\ge1$, $d_E=0$;
+PM: $d_A\le q-\mathrm{cyc}_q(\mathrm{sa})$, $d_T\ge1$, $d_R\le\rho-\ell$, $d_E\le\ell$;
+IR: arbitrary.
+Constraints:
+$\#\mathrm{IA}=q$, $\#\mathrm{TPd}=t-h$, $\#\mathrm{TPs}=h$, $\#\mathrm{PM}=h$, $\#\mathrm{IR}=m-q-t-h$ \ref{it:sp-F15};
+the rows of \ref{it:sp-F2}, \ref{it:sp-F3}, and \ref{it:sp-F4} (with $R_2=\mathrm{IA}\cup\mathrm{TPd}\cup\mathrm{TPs}$, for $P\ne E$);
+$\sum_{\mathrm{IA}}d_T\,n\ge t$ \ref{it:sp-F7};
+$\sum_{\mathrm{IA}}d_T\,n=\sum_{\mathrm{TPd}\cup\mathrm{TPs}}\mathrm{pa}\,n=\sum_{\mathrm{TPd}\cup\mathrm{PM}}\mathrm{sa}\,n$ (all three equal $\sum_{v\in T^*}a_v$);
+$\sum_{\mathrm{TPd}\cup\mathrm{TPs}}d_A\,n+\sum_{\mathrm{IA}}d_T\,n\le tq$ and $\sum_{\mathrm{TPd}\cup\mathrm{PM}}d_A\,n+\sum_{\mathrm{IA}}d_T\,n\le tq$ \ref{it:sp-F9};
+$\sum_{\mathrm{PM}\cup\mathrm{IR}}d_E\,n\ge e$ \ref{it:sp-F10};
+$\#\{c\in I_1\text{-classes}:d_A(c)=0\}\ge2$ \ref{it:sp-F11};
+$\sum_{I_1\text{-classes}}d_T\,n\ge2t$ \ref{it:sp-F12};
+if $\rho>0$: $\sum_{I_1\text{-classes}}d_R\,n\ge2(\rho-\ell)+\ell$ \ref{it:sp-F13};
+$\#\{c\in\mathrm{PM}\cup\mathrm{IR}:d_E(c)\ge1\}\ge\ell$ \ref{it:sp-F14};
+for each block $P\ne\emptyset$: $\sum_{\deg(c)=\kappa}d_P\,n\ge|P|$ \ref{it:sp-F17}.
+Here the $I_1$-classes are TPd, TPs, PM, IR. \emph{Range:} $1\le h\le\min\{t,m-q-t\}$ \ref{it:sp-F15}, $1\le\ell\le\min\{e,\rho\}$ (Lemma~\ref{lem:sp-runs}).
+
+\subsubsection*{$\Sigma_5$, $\Sigma_6$, $\Sigma_7$: the closure stages}
+Let $C$, $u^*$, $x^*$, $\tau$, $r$, $M$, $I_{\rm lo}$, $K_{\rm lo}$, $K_{\rm hi}$ be as in Lemma~\ref{lem:sp-pair}; by Lemma~\ref{lem:sp-count}\ref{it:sp-count-b}, $\kappa\le r\le\tau\le m-2$, and $M'=\min\{M,\kappa+1\}$ bounds the rows of $K_{\rm lo}$ (Lemma~\ref{lem:sp-pair}\ref{it:sp-pair-d} and \ref{it:sp-S2}).
+
+$\Sigma_5(\ldots,\tau)$ (\texttt{hist4j.py}) is $\Sigma_4$ with the two rows
+$\#\{c:\deg(c)\le\tau\}\ge\tau+1$ and $\sum\deg(c)\,n_c\le(k-\tau)M'+\tau(\kappa+1)$.
+The first holds because the $\tau+1$ vertices of $I_{\rm lo}$ have degree at most $r\le\tau$ (Lemma~\ref{lem:sp-pair}\ref{it:sp-pair-a},\ref{it:sp-pair-c}). For the second, $\sum_x d(x)=\sum_v|R_v|\le(k-r)M'+r(\kappa+1)\le(k-\tau)M'+\tau(\kappa+1)$, since $|K_{\rm lo}|=k-r$, $M'\le\kappa+1$ and $r\le\tau$. \emph{Range:} $\kappa\le\tau\le m-2$.
+
+$\Sigma_6(\ldots,\tau,\sigma)$ (\texttt{hist4k.py}) is $\Sigma_5$ with $n_\sigma\ge1$ and, for each block $P\ne\emptyset$,
+\[
+\textstyle\sum d_P\,n\le(|P|-\lambda_P)(\kappa+1)+\lambda_PM',\qquad\lambda_P=\max\{0,\ |P|-d_P(\sigma)-(\tau-\deg\sigma)\}.
+\]
+Here $\sigma$ is the type of $x^*$, so $\deg\sigma=d(x^*)\le\tau$. Of the $|P|-d_P(x^*)$ non-neighbours of $x^*$ in $P$, at most $r-d(x^*)\le\tau-d(x^*)$ lie outside $K_{\rm lo}$ (Lemma~\ref{lem:sp-pair}\ref{it:sp-pair-e}); the others have rows of at most $M'$ elements, the rest at most $\kappa+1$. \emph{Range:} all admissible types $\sigma$ of $\Sigma_4$ with $\deg\sigma\le\tau$.
+
+$\Sigma_7(\ldots,\tau,r,\sigma,\pi)$ (\texttt{hist4m.py}). Every admissible type $c$ of $\Sigma_4$ is split into $(c,0)$ and, if $\deg(c)\le r$, $(c,1)$; the second coordinate records whether $x\in I_{\rm lo}$ (Lemma~\ref{lem:sp-pair}\ref{it:sp-pair-c}). All constraints of $\Sigma_4$ are kept (summing over both copies of each type), and the following are added:
+$\#\{(c,1)\}=\tau+1$;
+$n_{(\sigma,1)}\ge1$;
+$\sum\deg(c)\,n\le r(\kappa+1)+(k-r)M'$;
+for each block $P\ne\emptyset$, $\sum d_P\,n\le(|P|-\lambda'_P)(\kappa+1)+\lambda'_PM'$ with $\lambda'_P=\max\{0,|P|-d_P(\sigma)-(r-\deg\sigma)\}$;
+for each block $P\ne\emptyset$, $\sum_{(c,1)}d_P\,n\le\kappa|P|-\kappa\,[P=\pi]$;
+and the layered row
+\begin{multline*}
+(\tau+1-\kappa)\sum\deg(c)\,n+(\kappa+1-W)\sum_{(c,1)}\deg(c)\,n\\ \le\ (\tau+1-\kappa)\bigl(rW+(k-r)M'\bigr)+(\kappa+1-W)\,r(\tau+1),
+\end{multline*}
+where $W=\min\{M'+r-\kappa,\kappa+1\}$.
+\emph{Derivation.} The first three rows are Lemma~\ref{lem:sp-pair}\ref{it:sp-pair-a},\ref{it:sp-pair-c},\ref{it:sp-pair-d}; the fourth is the argument of $\Sigma_6$ with $r$ in place of $\tau$. The fifth: $|R_v\cap I_{\rm lo}|\le\kappa$ for all $v$ (Lemma~\ref{lem:sp-count}\ref{it:sp-count-a}) and $R_{u^*}\cap I_{\rm lo}=\emptyset$ (Lemma~\ref{lem:sp-pair}\ref{it:sp-pair-c}). For the layered row let $H=\{v\in K:|R_v|>M'+r-\kappa\}$. By Lemma~\ref{lem:sp-count}\ref{it:sp-count-g}, $H\subseteq K_{\rm hi}$ and $|H|(\tau+1-\kappa)\le r(\tau+1)-\sum_{y\in I_{\rm lo}}d(y)$. Rows of $H$ have at most $\kappa+1$ elements, rows of $K_{\rm hi}\setminus H$ at most $W$, rows of $K_{\rm lo}$ at most $M'\le W$; as $|K_{\rm hi}|=r$, $\sum_x d(x)\le rW+(k-r)M'+(\kappa+1-W)|H|$. Multiply by $\tau+1-\kappa>0$ and use the bound for $|H|$ and $\kappa+1-W\ge0$.
+\emph{Range:} $\kappa\le r\le\tau$; $\sigma$ with $\deg\sigma\le r$; $\pi\in\{A,T,R,E\}$ with $|\pi|\ge1$ and $d_\pi(\sigma)<|\pi|$ (as $u^*\in\pi$ is not adjacent to $x^*$). The parameter $\tau$ runs over $[\kappa,m-2]$ as before.
+
+\begin{proof}[Proof of Lemma~\ref{lem:sp-valid}]
+The range of $(k,m)$ is Proposition~\ref{prop:sp-range}. Fix $F$ as in \S\ref{ssec:sp-cycle} and a closure with a pair $(u^*,x^*)$ as in Lemma~\ref{lem:sp-pair}. For each system, set $n_c$ equal to the number of vertices of $I$ of type $c$ (for $\Sigma_7$, with the lo-coordinate $[x\in I_{\rm lo}]$). The derivations above show that each type that occurs is admissible, that each constraint holds, and that the parameters lie in the stated ranges; if $z\notin V(C_1)$ the systems $\Sigma_1,\Sigma_2$ apply, otherwise $\Sigma_1,\Sigma_3,\dots,\Sigma_7$.
+\end{proof}
+
+\subsection{Certificates and runs}\label{app:sp-cert}
+
+\emph{The certifying routine.} The function \texttt{exact\_linprog}, in the two versions \texttt{exactcert.py} and \texttt{exactcert2.py}, replaces the linear programming call in the modules above. It first checks that all data are integers. It then calls the solver HiGHS through \texttt{scipy.optimize.linprog}; if a feasible point is found, the verdict is LP-feasible. Otherwise it solves an elastic version of the system (one slack variable added to all inequality rows, minimised) and takes the dual values, or, as a second route, solves the normalised Farkas dual $\min\{y^{\mathsf T}b+w^{\mathsf T}b_{\rm eq}: y^{\mathsf T}A+w^{\mathsf T}A_{\rm eq}\ge0,\ 0\le y\le1,\ -1\le w\le1\}$. The multipliers are rounded to rationals with denominators at most $10^3,\dots,10^{10}$; then, for each equality row with $0/1$ coefficients in a family of such rows whose supports partition the variables (the class-counting rows), its multiplier is increased so that every reduced coefficient in its support becomes non-negative. The result is accepted only if $y\ge0$, $y^{\mathsf T}A+w^{\mathsf T}A_{\rm eq}\ge0$ and $y^{\mathsf T}b+w^{\mathsf T}b_{\rm eq}<0$ hold in exact rational arithmetic. A system whose equality rows alone are inconsistent with $x\ge0$ in the trivial way (an equality row with all coefficients $0$ and positive right-hand side, or all coefficients $\ge0$ and negative right-hand side) is also accepted. In all other cases the verdict is ``failed''. The floating-point solver is thus used only to propose multipliers; an LP-feasible verdict is never used to exclude anything.
+
+\emph{The two versions.} \texttt{exactcert.py} (used for $\kappa=10$ and for $\Sigma_1$--$\Sigma_6$ at $\kappa=11$) checks integrality of the data with tolerance $10^{-9}$ and requires all $0/1$ equality rows to partition the variables; \texttt{exactcert2.py} (used by \texttt{exactcert\_full3.py} and \texttt{exactcert\_last.py}) checks integrality exactly and chooses a partitioning subfamily greedily. The tolerance is harmless: the data are computed in integer arithmetic (the only non-integer intermediate, $\lceil\kappa p/(m-1)\rceil$ in $\Sigma_1$, is the ceiling of a floating-point quotient of two small integers, which is exact), and the certificate is checked against the data rounded to integers.
+
+\emph{The drivers.} \texttt{exactcert\_full.py} ($\Sigma_1$--$\Sigma_6$), \texttt{exactcert\_full2.py} and \texttt{exactcert\_full3.py} ($\Sigma_1$--$\Sigma_7$) loop over $2\kappa+1\le k\le4\kappa-5$, $\kappa+1\le m\le k-1$ with $2k\le3m-3$; then over $p\in[\kappa,m-1]$ for $\Sigma_1$; for the pairs $(k,m)$ with some LP-feasible $p$, over $q\in[2,m-1]$, $t\in[1,m-1]$ for $\Sigma_2$ and $\Sigma_3$ (the modules return ``impossible'' outside the ranges stated in \S\ref{app:sp-systems}); over $h,\ell$ for the LP-feasible tuples of $\Sigma_3$; over $\tau$ for those of $\Sigma_4$; over all $\sigma$ for those of $\Sigma_5$; and over $r$, $\pi$, $\sigma$ for those of $\Sigma_6$. A system with verdict ``failed'' is treated by the drivers like an infeasible one, so a run proves Proposition~\ref{prop:sp-computer} for its $\kappa$ only if every stage reports ``failed 0''; \texttt{exactcert\_full3.py} also accumulates the failures of all stages in its last line. A tuple is excluded at a stage only if its system was certified infeasible, so a run in which every stage reports ``failed 0'' and nothing is LP-feasible at the end shows that there is no admissible chain.
+
+\emph{The runs.} For $\kappa=6,7,8$, \texttt{exactcert\_full3.py} was run on 30 November 2026; the log \texttt{exactcert678\_full3\_run\_2026-11-30.log} records, for each $\kappa$, the counts of Table~\ref{tab:sp-runs}, ``failed 0'' at every stage, and the final verdict ``COMPLETE: every programme certified infeasible''; the three runs take about two minutes together. For $\kappa=10$, \texttt{exactcert10\_full.log} (driver \texttt{exactcert\_full.py}) records ``failed 0'' at every stage and nothing LP-feasible after $\Sigma_6$. For $\kappa=11$, \texttt{exactcert11\_full.log} records $\Sigma_1$--$\Sigma_6$ with ``failed 0'' (driver \texttt{exactcert\_full2.py}) and one surviving tuple after $\Sigma_6$; its $\Sigma_7$ line from that driver (``failed 8861'') is void, and the twelve lines that follow are the runs of \texttt{exactcert\_last.py} for that tuple, each with ``failed 0'' and nothing LP-feasible. No independent program re-reads the certificates; they are recomputed and re-checked by re-running the drivers.
+
+\subsection{Proof of Lemma~\ref{lem:sp-longest}}\label{app:sp-longest}
+
+\begin{proof}[Proof of Lemma~\ref{lem:sp-longest}]
+$B_d$ has a cycle ($z,x,u,d$ with $x\in I$, $u\in N(x)$, $d\in D$), and no Hamiltonian cycle (Lemma~\ref{lem:sp-dummy}). Let $Z$ be a longest cycle, oriented, and $s\ge1$ the number of vertices of $X$ (equivalently of $Y$) not on $Z$.
+
+\emph{Claim.} If $x_0\in X\setminus V(Z)$ and $y_0\in Y\setminus V(Z)$ are adjacent, then no vertex of $\{a^+:a\in N_Z(x_0)\}$ is adjacent to a vertex of $\{b^+:b\in N_Z(y_0)\}$. Indeed, if $a\in N_Z(x_0)$, $b\in N_Z(y_0)$ and $a^+b^+$ is an edge, then $x_0\,a\,\overleftarrow{Z}\,b^+\,a^+\,\overrightarrow{Z}\,b\,y_0\,x_0$ (from $a$ backwards along $Z$ to $b^+$, then to $a^+$ and forwards along $Z$ to $b$) is a cycle containing $V(Z)\cup\{x_0,y_0\}$; this includes the cases $a^+=b$ and $b^+=a$, in which one of the two segments of $Z$ is a single vertex.
+
+A vertex of $Z$ has its two neighbours on $Z$, so the claim gives: if one of the two sets in it is all of $X\cap V(Z)$ or all of $Y\cap V(Z)$, the other is empty.
+
+Suppose $z\notin V(Z)$. Let $y_0\in Y\setminus V(Z)$; it is adjacent to $z$. Since $z$ is adjacent to all of $Y$, $N_Z(z)=Y\cap V(Z)$ and $\{a^+:a\in N_Z(z)\}=X\cap V(Z)$; by the claim (with $x_0=z$), $N_Z(y_0)=\emptyset$. So no vertex of $Y\setminus V(Z)$ has a neighbour on $Z$. A dummy is adjacent to all of $X$, in particular to $X\cap V(Z)\ne\emptyset$; hence $D\subseteq V(Z)$, and the $s$ vertices of $Y\setminus V(Z)$ lie in $I$ and have all their neighbours in $S=X\setminus(V(Z)\cup\{z\})\subseteq K$, a set of size $s-1$. In $G-S$ these $s$ vertices are isolated, and $X\cap V(Z)\subseteq K$ is non-empty and lies in a further component; so $c(G-S)\ge s+1=|S|+2$, contradicting Theorem~\ref{thm:components}. Hence $z\in V(Z)$.
+
+Suppose some $d\in D$ is not on $Z$. Let $x_0\in X\setminus V(Z)$; then $x_0\in K$, and $x_0$ is adjacent to $d$. Since $N_Z(d)=X\cap V(Z)$ and $\{b^+:b\in N_Z(d)\}=Y\cap V(Z)$, the claim (with $y_0=d$) gives $N_Z(x_0)=\emptyset$. So no vertex of $X\setminus V(Z)$ has a neighbour on $Z$; as every dummy is adjacent to $x_0$, no dummy lies on $Z$. Thus $Y\cap V(Z)\subseteq I$ has $n-s=k+1-s$ elements, and $X\cap V(Z)=\{z\}\cup S$ with $S=K\cap V(Z)$, $|S|=k-s$. A vertex of $I\cap V(Z)$ has no neighbour in $X\setminus V(Z)$, so all its neighbours in $G$ lie in $S$. In $G-S$ the $k+1-s$ vertices of $I\cap V(Z)$ are isolated and the non-empty set $X\setminus V(Z)\subseteq K$ forms a further component; so $c(G-S)\ge k-s+2=|S|+2$, contradicting Theorem~\ref{thm:components}.
+\end{proof}

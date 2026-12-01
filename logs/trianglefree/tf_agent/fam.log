@@ -1,0 +1,8 @@
+circ_25_2_3_7_8 n 25 k 8 trianglefree True bip False kappa 8 alpha 10 alpha-kappa 2
+circ_30_2_3_7_8_12 n 30 k 10 trianglefree True bip False kappa 10 alpha 12 alpha-kappa 2
+circ_30_1_4_6_9_11 n 30 k 10 trianglefree True bip False kappa 10 alpha 12 alpha-kappa 2
+circ_35_2_3_7_8_12_13 n 35 k 12 trianglefree True bip False kappa 12 alpha 14 alpha-kappa 2
+circ_40_2_3_7_8_12_13 n 40 k 12 trianglefree True bip False kappa 12 alpha 16 alpha-kappa 4
+circ_40_3_4_5_11_12_13_20 n 40 k 13 trianglefree True bip False kappa 13 alpha 15 alpha-kappa 2
+circ_40_2_3_7_8_12_13_17 n 40 k 14 trianglefree True bip False kappa 14 alpha 16 alpha-kappa 2
+circ_44_2_5_6_9_13_16_17 n 44 k 14 trianglefree True bip False kappa 14 alpha 16 alpha-kappa 2

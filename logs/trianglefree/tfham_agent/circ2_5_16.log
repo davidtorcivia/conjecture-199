@@ -1,0 +1,6 @@
+C8_1_4 n=8 k=3 kappa=3 tree=5 alpha=3 a-k=0 n/k=2.667
+C10_2_3 n=10 k=4 kappa=4 tree=6 alpha=4 a-k=0 n/k=2.500
+C11_1_3 n=11 k=4 kappa=4 tree=6 alpha=4 a-k=0 n/k=2.750
+C14_2_3_7 n=14 k=5 kappa=5 tree=7 alpha=5 a-k=0 n/k=2.800
+C15_1_4_6 n=15 k=6 kappa=6 tree=8 alpha=6 a-k=0 n/k=2.500
+C16_3_4_5 n=16 k=6 kappa=6 tree=8 alpha=6 a-k=0 n/k=2.667

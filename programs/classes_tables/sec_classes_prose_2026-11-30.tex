@@ -1,0 +1,893 @@
+\section{Small connectivity, bipartite graphs and classical classes}\label{sec:classes}
+
+% Local notation of this section (configurations on five vertices; see Subsection~\ref{sec:cl-prelim}).
+\providecommand{\clP}[5]{\mathsf{P}[#1,#2,#3,#4,#5]}
+\providecommand{\clCh}[5]{\mathsf{Ch}[#1;\,#2,#3;\,#4,#5]}
+\providecommand{\clK}[5]{\mathsf{K}[#1;\,#2,#3,#4,#5]}
+\providecommand{\clne}[1]{{\small(non-edges: #1)}}
+
+In this section we prove Theorem~\ref{thm:classes}.
+The cases $\kappa\le 1$ are elementary and are treated in Subsection~\ref{sec:cl-kappa1}, where the graphs with $\tree(G)\le 3$ are determined.
+The case $\kappa=2$ (Theorem~\ref{lem:cl-kappa2}) is the long part: Subsections~\ref{sec:cl-prelim}--\ref{sec:cl-proofA}.
+Bipartite graphs are treated in Subsection~\ref{sec:cl-bip}, using Theorem~\ref{thm:components}.
+Claw-free graphs (Subsection~\ref{sec:cl-claw}) and interval graphs (Subsection~\ref{sec:cl-interval}) are handled by theorems from the literature, in the interval case together with Theorem~\ref{thm:components}.
+The proof of Theorem~\ref{thm:classes} is assembled in Subsection~\ref{sec:cl-assembly}.
+
+Throughout the section, $x\sim y$ means that $x$ and $y$ are adjacent and $x\nsim y$ that they are distinct and non-adjacent;
+$N(x)$ is the neighbourhood of $x$, $N[x]=N(x)\cup\{x\}$, and for a vertex set $S$ we write $N_S(x)=N(x)\cap S$ and $d_S(x)=|N_S(x)|$.
+For disjoint vertex sets $X,Y$ we say that $X$ is \emph{complete} to $Y$ if every vertex of $X$ is adjacent to every vertex of $Y$, and \emph{anticomplete} to $Y$ if there is no edge between $X$ and $Y$; for a single vertex $x$ we say the same of $\{x\}$.
+We write $P_k$ for the path on $k$ vertices, $C_k$ for the cycle on $k$ vertices, $F_1+F_2$ for the disjoint union and $F_1\vee F_2$ for the join of two graphs (the disjoint union together with all edges between $V(F_1)$ and $V(F_2)$), and $\overline{G}$ for the complement of $G$.
+We use the following remark several times: \emph{an induced tree on more than $k$ vertices contains an induced tree on exactly $k$ vertices}, since deleting a leaf of a tree leaves a tree. Hence $\tree(G)\le k-1$ if and only if no $k$ vertices of $G$ induce a tree.
+
+\subsection{Graphs with \texorpdfstring{$\tree(G)\le 3$}{tree(G) <= 3} and the cases \texorpdfstring{$\kappa\le 1$}{kappa <= 1}}\label{sec:cl-kappa1}
+
+The trees on four vertices are the path $P_4$ and the star $K_{1,3}$ (the \emph{claw}). By the remark above, $\tree(G)\le 3$ if and only if $G$ has no induced $P_4$ and no induced $K_{1,3}$.
+
+\begin{lemma}\label{lem:cl-kappa1}
+Let $G$ be a connected graph with $\tree(G)\le 3$. Then
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item any two non-adjacent vertices of $G$ have a common neighbour;
+\item $\alpha(G)\le 2$;
+\item $G$ is traceable.
+\end{enumerate}
+No assumption on $\kappa(G)$ is made.
+\end{lemma}
+
+\begin{proof}
+(i) Let $a\nsim b$ and let $Q$ be a shortest path from $a$ to $b$. A shortest path is an induced path. If $Q$ had at least four vertices, its first four vertices would induce a $P_4$, an induced tree on four vertices. Hence $Q$ has exactly three vertices, and its middle vertex is a common neighbour of $a$ and $b$.
+
+(ii) Suppose that $\{a,b,c\}$ is an independent set of three vertices. By (i), $a$ and $b$ have a common neighbour $x$.
+If $c\sim x$, then $\{x,a,b,c\}$ induces a $K_{1,3}$: $x$ is adjacent to $a,b,c$, and $a,b,c$ are pairwise non-adjacent. So $c\nsim x$, and by (i) there is a common neighbour $y$ of $c$ and $x$; here $y\notin\{a,b\}$ because $y\sim c$, and $y\notin\{c,x\}$.
+Consider $\{c,y,x,a\}$: we have $c\sim y$, $y\sim x$, $x\sim a$, and $c\nsim x$, $c\nsim a$. If $y\nsim a$, these four vertices induce the path $c\,y\,x\,a$; hence $y\sim a$. The same argument with $b$ in place of $a$ gives $y\sim b$.
+Now $y$ is adjacent to $a,b,c$, which are pairwise non-adjacent, so $\{y,a,b,c\}$ induces a $K_{1,3}$, a contradiction.
+
+(iii) Let $v_1v_2\cdots v_k$ be a longest path of $G$ and suppose $k<|V(G)|$. Since $G$ is connected, some vertex $w$ outside the path is adjacent to some $v_i$.
+We have $w\nsim v_1$ and $w\nsim v_k$, since otherwise $w$ could be added at an end of the path; in particular $1<i<k$, so $k\ge 3$ and $v_1\ne v_k$.
+Also $v_1\nsim v_k$: otherwise $w\,v_i\,v_{i+1}\cdots v_k\,v_1\,v_2\cdots v_{i-1}$ would be a path on $k+1$ vertices.
+Thus $\{w,v_1,v_k\}$ is an independent set of three vertices, contradicting (ii). Hence $k=|V(G)|$.
+\end{proof}
+
+Part (iii) is the case of connectivity one of the Chv\'atal--Erd\H{o}s theorem \cite{ce}; we have included the short proof to keep this subsection self-contained.
+The structure of the graphs in Lemma~\ref{lem:cl-kappa1} can be described completely.
+
+\begin{proposition}\label{lem:cl-structure}
+For a graph $G$ on $n\ge 2$ vertices the following are equivalent.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $G$ is connected and $\tree(G)\le 3$.
+\item $\overline{G}$ is disconnected, and every component of $\overline{G}$ is either a single vertex or a complete bipartite graph $K_{a,b}$ with $a,b\ge 1$.
+\item $G=G_1\vee G_2\vee\dots\vee G_t$ with $t\ge 2$, where each $G_i$ is either a single vertex or the disjoint union $K_a+K_b$ of two complete graphs \textup{(}$a,b\ge 1$\textup{)}.
+\end{enumerate}
+Moreover, a graph $G$ satisfies \textup{(a)} and $\kappa(G)=1$ if and only if $G=K_2$ or $G=K_1\vee(K_a+K_b)$ with $a,b\ge 1$, that is, $G$ consists of two complete graphs, on $a+1\ge 2$ and $b+1\ge 2$ vertices, which have exactly one vertex in common.
+\end{proposition}
+
+\begin{proof}
+(b)$\Leftrightarrow$(c): the complement of a join is the disjoint union of the complements, and the complement of $K_a+K_b$ is $K_{a,b}$.
+
+(a)$\Rightarrow$(b). By Lemma~\ref{lem:cl-kappa1}(ii), $\overline{G}$ has no triangle. Since the complement of $P_4$ is $P_4$, four vertices induce a $P_4$ in $\overline{G}$ if and only if they induce a $P_4$ in $G$; so $\overline{G}$ has no induced $P_4$.
+Let $D$ be a component of $\overline{G}$ with at least two vertices. A shortest odd cycle of $D$ would be an induced cycle; it is not a triangle, and an induced cycle on at least five vertices contains an induced $P_4$. So $D$ is bipartite, with sides $X,Y$, both non-empty since $D$ is connected.
+If $x\in X$ and $y\in Y$ were non-adjacent in $D$, a shortest path from $x$ to $y$ in $D$ would be an induced path of odd length at least three, which contains an induced $P_4$. Hence $D$ is complete bipartite.
+Finally, if $\overline{G}$ were connected, then $\overline{G}=K_{a,b}$ and $G=K_a+K_b$ would be disconnected. So $\overline{G}$ is disconnected.
+
+(b)$\Rightarrow$(a). Two vertices in different components of $\overline{G}$ are adjacent in $G$, and two vertices in the same component of $\overline{G}$ have a common neighbour in $G$, namely any vertex of another component; so $G$ is connected.
+If four vertices induced a $P_4$ in $G$, they would induce a $P_4$ in $\overline{G}$, hence lie in one component $K_{a,b}$ of $\overline{G}$; but every induced subgraph of $K_{a,b}$ is complete bipartite or edgeless, and $P_4$ is neither.
+If four vertices induced a $K_{1,3}$ in $G$, its three leaves would form a triangle of $\overline{G}$, but the components of $\overline{G}$ are bipartite. Hence $\tree(G)\le 3$.
+
+For the last statement, let $G=G_1\vee\dots\vee G_t$ be as in (c). If $G$ is complete, then $\kappa(G)=n-1$, which is $1$ exactly for $G=K_2=K_1\vee K_1$.
+Let $G$ be not complete; then $\kappa(G)=1$ if and only if $G$ has a cut vertex $v$. If $G-v$ contains vertices of two different graphs $G_i$, then $G-v$ is a join of at least two non-empty graphs and is connected.
+So if $v$ is a cut vertex, then $t=2$ and, say, $V(G_1)=\{v\}$, and $G-v=G_2$ is disconnected, that is, $G_2=K_a+K_b$. Conversely $K_1\vee(K_a+K_b)$ is of the form (c), is not complete, and has a cut vertex.
+\end{proof}
+
+\begin{corollary}\label{lem:cl-k01}
+Conjecture~199 holds for all graphs $G$ with $\kappa(G)\le 1$. More precisely, the graphs satisfying the hypothesis with $\kappa(G)=0$ and $\kappa(G)=1$ are, respectively, $K_1$, and $K_2$ together with the graphs consisting of two complete graphs with exactly one common vertex.
+\end{corollary}
+
+\begin{proof}
+A connected graph with $\kappa(G)=0$ is $K_1$, which is traceable.
+If $\kappa(G)=1$, the hypothesis says that $G$ is connected with $\tree(G)\le 3$, so $G$ is traceable by Lemma~\ref{lem:cl-kappa1}(iii) and has the stated form by Proposition~\ref{lem:cl-structure}.
+\end{proof}
+
+\status{Lemma~\ref{lem:cl-kappa1} and Proposition~\ref{lem:cl-structure} are proved by hand. As a control, both (including the equivalence \textup{(a)}$\Leftrightarrow$\textup{(b)} and the description for $\kappa=1$) were confirmed by computer for all $12{,}113$ connected graphs on at most $8$ vertices, with $\tree(G)$ computed by enumeration of all vertex subsets (program \texttt{check\_kappa1.py}).}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{The case \texorpdfstring{$\kappa=2$}{kappa = 2}: statement and preliminaries}\label{sec:cl-prelim}
+
+\begin{theorem}\label{lem:cl-kappa2}
+Every graph $G$ with $\kappa(G)\ge 2$ and $\tree(G)\le 4$ is traceable. In particular Conjecture~199 holds for graphs with $\kappa(G)=2$.
+\end{theorem}
+
+The proof is by a minimal counterexample and has the following steps: in a minimal counterexample every proper module is a clique (Claim~\ref{lem:cl-A1} in Subsection~\ref{sec:cl-proofA}); the quotient by the maximal proper modules is a prime graph;
+a prime connected graph with $\tree\le 4$ and $\alpha\ge 4$ is a split graph (Proposition~\ref{lem:cl-primesplit}); hence the counterexample is itself a split graph, with an independent side of exactly four vertices, and such a graph is traceable by inspection.
+The proof of Proposition~\ref{lem:cl-primesplit} uses four lemmas on induced $5$-cycles, proved in Subsection~\ref{sec:cl-c5}.
+
+\subsubsection*{Modules and co-connected sets}
+A \emph{module} of a graph $G$ is a set $M\subseteq V(G)$ such that every vertex outside $M$ is either complete or anticomplete to $M$. Single vertices, $\emptyset$ and $V(G)$ are modules. A module $M$ is \emph{proper} if $M\ne V(G)$.
+The graph $G$ is \emph{prime} if it has no module $M$ with $2\le|M|<|V(G)|$.
+
+A set $M\subseteq V(G)$ is \emph{co-connected} if $\overline{G}[M]$ is connected. For $W\subseteq V(G)$, the \emph{co-components} of $W$ are the vertex sets of the components of $\overline{G}[W]$. We shall use two obvious facts:
+\begin{itemize}
+\item[(Co1)] two vertices in different co-components of $W$ are adjacent in $G$;
+\item[(Co2)] if $M$ is co-connected and a vertex $t\notin M$ has both a neighbour and a non-neighbour in $M$, then there are $p,q\in M$ with $p\nsim q$, $t\sim p$ and $t\nsim q$ (some edge of the connected graph $\overline{G}[M]$ joins $M\cap N(t)$ to $M\setminus N(t)$).
+\end{itemize}
+
+\subsubsection*{The three trees on five vertices}
+The trees on five vertices are the path $P_5$, the star $K_{1,4}$, and the \emph{chair}, obtained from $K_{1,3}$ by subdividing one edge. Thus $\tree(G)\le 4$ if and only if no five vertices of $G$ induce one of these three trees.
+For five distinct vertices we write
+\begin{itemize}
+\item $\clP{a}{b}{c}{d}{e}$ for the assertion that they induce the path $a\,b\,c\,d\,e$: the edges are $ab$, $bc$, $cd$, $de$, and the pairs $ac$, $ad$, $ae$, $bd$, $be$, $ce$ are non-adjacent;
+\item $\clCh{c}{a}{b}{d}{e}$ for the assertion that they induce a chair in which $c$ is adjacent to $a$, $b$, $d$ and $d$ is adjacent to $e$: the edges are $ca$, $cb$, $cd$, $de$, and the pairs $ab$, $ad$, $ae$, $bd$, $be$, $ce$ are non-adjacent;
+\item $\clK{c}{a}{b}{d}{e}$ for the assertion that they induce a star with centre $c$: the edges are $ca$, $cb$, $cd$, $ce$, and the six pairs among $a,b,d,e$ are non-adjacent.
+\end{itemize}
+In a graph with $\tree\le 4$ each such assertion is a contradiction. Whenever we make one, the four edges are those displayed by the notation and are immediate from the context (we indicate the reason where it is not);
+the six non-adjacent pairs are listed after the assertion together with the reasons. This makes the many small verifications in Subsections~\ref{sec:cl-c5}--\ref{sec:cl-proofA} mechanical.
+
+\subsubsection*{Two reduction lemmas}
+
+\begin{lemma}[Closure for paths]\label{lem:cl-closure}
+Let $F$ be a graph on $n$ vertices and let $a\nsim b$ be vertices with $d(a)+d(b)\ge n-1$. If $F+ab$ is traceable, then $F$ is traceable.
+\end{lemma}
+
+This is the path version of the closure lemma of Bondy and Chv\'atal \cite{bondychvatal}; we include the proof.
+
+\begin{proof}
+Let $F^{*}$ be obtained from $F$ by adding a new vertex $s$ adjacent to all vertices of $F$. A Hamiltonian path of $F+ab$ together with $s$ forms a Hamiltonian cycle $D$ of $F^{*}+ab$. If $D$ does not contain $ab$, it is a Hamiltonian cycle of $F^{*}$.
+Otherwise $D-ab$ is a Hamiltonian path $a=y_1,y_2,\dots,y_{N}=b$ of $F^{*}$, where $N=n+1$. Let
+\[
+I_a=\{\,i\in\{2,\dots,N\} : a\sim y_i\,\},\qquad I_b=\{\,i\in\{2,\dots,N\} : b\sim y_{i-1}\,\},
+\]
+adjacency being in $F^{*}$. Then $|I_a|=d_{F^{*}}(a)=d(a)+1$ and $|I_b|=d_{F^{*}}(b)=d(b)+1$, so $|I_a|+|I_b|\ge n+1>N-1$, and there is an index $i\in I_a\cap I_b$.
+Since $a\nsim b$ we have $i\ne 2$ and $i\ne N$, and $y_1\,y_2\cdots y_{i-1}\,y_N\,y_{N-1}\cdots y_i\,y_1$ is a Hamiltonian cycle of $F^{*}$.
+In both cases $F^{*}$ has a Hamiltonian cycle, and deleting $s$ from it leaves a Hamiltonian path of $F$.
+\end{proof}
+
+\begin{lemma}[Deleting a twin]\label{lem:cl-twin}
+Let $G$ be a graph with at least four vertices and $\kappa(G)\ge 2$. Let $Q\subseteq V(G)$ be a clique with $|Q|\ge 2$, let $N(Q)$ be the set of vertices outside $Q$ that have a neighbour in $Q$, and suppose that
+every vertex of $N(Q)$ is complete to $Q$, and that $N(Q)$ is contained in one component of $G-Q$.
+Then for every $x'\in Q$ we have $\kappa(G-x')\ge 2$, and if $G-x'$ is traceable then $G$ is traceable.
+\end{lemma}
+
+\begin{proof}
+By the assumptions, $N[q]=Q\cup N(Q)$ for every $q\in Q$. Let $G'=G-x'$; it has at least three vertices, so $\kappa(G')\ge 2$ means that $G'-A$ is connected for every $A\subseteq V(G')$ with $|A|\le 1$.
+Suppose that $G'-A$ is disconnected for such an $A$.
+
+If there is a vertex $q\in Q\setminus(\{x'\}\cup A)$, then every neighbour of $x'$ in $G-A$ lies in $N[q]$, hence is $q$ or a neighbour of $q$, and so lies in the component of $G'-A$ that contains $q$.
+Thus $G-A$, which is obtained from $G'-A$ by adding $x'$, has the same number of components as $G'-A$ and is disconnected, contradicting $\kappa(G)\ge 2$.
+
+Otherwise $Q\setminus\{x'\}\subseteq A$, so $Q=\{x,x'\}$ and $A=\{x\}$ for some $x$, and $G'-A=G-Q$. By assumption $N(Q)$ lies in one component of $G-Q$; every other component of $G-Q$ has no neighbour in $Q$ and is therefore a component of $G$. So $G$ is disconnected, a contradiction.
+Hence $\kappa(G')\ge 2$.
+
+Now let $P'$ be a Hamiltonian path of $G'$ and let $x\in Q\setminus\{x'\}$. Since $P'$ has at least two vertices, $x$ has a neighbour $z$ on $P'$ which is consecutive to $x$ on $P'$.
+As $z\in N[x]\setminus\{x,x'\}\subseteq N(x')$ and $x\sim x'$, replacing the edge $xz$ of $P'$ by the path $x\,x'\,z$ gives a Hamiltonian path of $G$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Induced \texorpdfstring{$5$}{5}-cycles in graphs with \texorpdfstring{$\tree\le 4$}{tree <= 4}}\label{sec:cl-c5}
+
+In this subsection $G$ is a graph with $\tree(G)\le 4$ and $C$ is an induced $5$-cycle of $G$ with vertices $v_0,v_1,v_2,v_3,v_4$ in cyclic order; indices are taken modulo $5$, so $v_i\sim v_{i\pm1}$ and $v_i\nsim v_{i\pm2}$.
+We write $N(C)$ for the set of vertices outside $C$ that have a neighbour on $C$, $N_C(x)=N(x)\cap V(C)$, and
+\[
+R(C)=V(G)\setminus\bigl(V(C)\cup N(C)\bigr)
+\]
+for the set of vertices outside $C$ with no neighbour on $C$. The rotations and reflections of $C$ allow us to normalise the position of a subset of $V(C)$.
+No connectivity assumption is made.
+
+\begin{lemma}\label{lem:cl-c5-three}
+Every $x\in N(C)$ has at least three neighbours on $C$.
+\end{lemma}
+
+\begin{proof}
+Suppose $1\le|N_C(x)|\le 2$. Two distinct vertices of $C$ are either consecutive or at cyclic distance two, so up to symmetry $N_C(x)$ is $\{v_0\}$, $\{v_0,v_1\}$ or $\{v_0,v_2\}$.
+
+If $N_C(x)=\{v_0\}$: $\clP{x}{v_0}{v_1}{v_2}{v_3}$ \clne{$xv_1$, $xv_2$, $xv_3$ as $N_C(x)=\{v_0\}$; $v_0v_2$, $v_0v_3$, $v_1v_3$ as $C$ is induced}.
+
+If $N_C(x)=\{v_0,v_1\}$: $\clP{x}{v_1}{v_2}{v_3}{v_4}$ \clne{$xv_2$, $xv_3$, $xv_4$ as $N_C(x)=\{v_0,v_1\}$; $v_1v_3$, $v_1v_4$, $v_2v_4$ as $C$ is induced}.
+
+If $N_C(x)=\{v_0,v_2\}$: $\clCh{v_0}{x}{v_1}{v_4}{v_3}$ \clne{$xv_1$, $xv_4$, $xv_3$ as $N_C(x)=\{v_0,v_2\}$; $v_1v_4$, $v_1v_3$, $v_0v_3$ as $C$ is induced}.
+\end{proof}
+
+\begin{lemma}\label{lem:cl-c5-far}
+If $u\in N(C)$ has a neighbour $y\in R(C)$, then $u$ is adjacent to all five vertices of $C$.
+\end{lemma}
+
+\begin{proof}
+Recall that $y$ has no neighbour on $C$. By Lemma~\ref{lem:cl-c5-three}, $|N_C(u)|\ge 3$. Suppose $|N_C(u)|\le 4$. A set of three vertices of $C$ consists either of three consecutive vertices or of two consecutive vertices and the vertex opposite to them, and a set of four vertices is the complement of one vertex;
+so up to symmetry $N_C(u)$ is $\{v_0,v_1,v_2\}$, $\{v_0,v_1,v_3\}$ or $\{v_0,v_1,v_2,v_3\}$.
+
+If $N_C(u)=\{v_0,v_1,v_2\}$: $\clP{y}{u}{v_0}{v_4}{v_3}$ \clne{$yv_0$, $yv_4$, $yv_3$ as $y\in R(C)$; $uv_4$, $uv_3$ by the form of $N_C(u)$; $v_0v_3$ as $C$ is induced}.
+
+If $N_C(u)=\{v_0,v_1,v_3\}$: $\clCh{v_3}{v_2}{v_4}{u}{y}$ \clne{$v_2v_4$ as $C$ is induced; $v_2u$, $v_4u$ by the form of $N_C(u)$; $v_2y$, $v_4y$, $v_3y$ as $y\in R(C)$}.
+
+If $N_C(u)=\{v_0,v_1,v_2,v_3\}$: $\clCh{u}{y}{v_1}{v_3}{v_4}$ \clne{$yv_1$, $yv_3$, $yv_4$ as $y\in R(C)$; $v_1v_3$, $v_1v_4$ as $C$ is induced; $uv_4$ by the form of $N_C(u)$}.
+\end{proof}
+
+\begin{lemma}\label{lem:cl-c5-join}
+Let $u\in N(C)$ have a neighbour in $R(C)$, and let $x\in N(C)$ be a vertex that is not adjacent to all vertices of $C$. Then $u\sim x$.
+\end{lemma}
+
+\begin{proof}
+Let $y\in R(C)$ with $u\sim y$. By Lemma~\ref{lem:cl-c5-far}, $u$ is complete to $V(C)$; in particular $x\ne u$. Also $x\nsim y$, since otherwise Lemma~\ref{lem:cl-c5-far}, applied to $x$, would make $x$ complete to $V(C)$.
+Let $v_i$ be a vertex of $C$ with $x\nsim v_i$. By Lemma~\ref{lem:cl-c5-three}, $x$ has at most two non-neighbours on $C$, so $x$ is adjacent to $v_{i+2}$ or to $v_{i+3}$; by the reflection of $C$ fixing $v_i$ we may assume $x\sim v_{i+2}$.
+If $u\nsim x$, then $\clCh{u}{y}{v_i}{v_{i+2}}{x}$ \clne{$yv_i$, $yv_{i+2}$ as $y\in R(C)$; $yx$ shown above; $v_iv_{i+2}$ as $C$ is induced; $v_ix$ by the choice of $v_i$; $ux$ by assumption}.
+\end{proof}
+
+\begin{lemma}\label{lem:cl-c5-dom}
+If every vertex of $G$ lies on $C$ or has a neighbour on $C$ \textup{(}that is, $R(C)=\emptyset$\textup{)}, then $\alpha(G)\le 3$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $G$ has an independent set of four vertices, and among all such sets choose $I$ with $|I\cap V(C)|$ maximum. Since $\alpha(C)=2$, $|I\cap V(C)|\le 2$.
+By the assumption and Lemma~\ref{lem:cl-c5-three}, every vertex of $I\setminus V(C)$ has at least three neighbours on $C$.
+
+\emph{Case $|I\cap V(C)|=2$.} We may assume $I\cap V(C)=\{v_0,v_2\}$; let $I\setminus V(C)=\{x,y\}$. Both $x$ and $y$ are non-adjacent to $v_0,v_2$ and have at least three neighbours on $C$, so $N_C(x)=N_C(y)=\{v_1,v_3,v_4\}$.
+Then $\clK{v_1}{v_0}{v_2}{x}{y}$ \clne{$v_0v_2$, $v_0x$, $v_0y$, $v_2x$, $v_2y$, $xy$ as $I$ is independent}.
+
+\emph{Case $|I\cap V(C)|=1$.} We may assume $I\cap V(C)=\{v_0\}$; let $I\setminus V(C)=\{x_1,x_2,x_3\}$. Each $x_r$ is non-adjacent to $v_0$ and has at least three neighbours on $C$, so it has at most one non-neighbour among $v_1,v_2,v_3,v_4$.
+If $v_1$ were adjacent to $x_1,x_2,x_3$, then $\clK{v_1}{v_0}{x_1}{x_2}{x_3}$ \clne{$v_0x_1$, $v_0x_2$, $v_0x_3$, $x_1x_2$, $x_1x_3$, $x_2x_3$ as $I$ is independent}. So $v_1$ is non-adjacent to some $x_r$, say to $x_1$; then $N_C(x_1)=\{v_2,v_3,v_4\}$.
+In the same way $v_4$ is non-adjacent to some $x_s$; here $s\ne 1$ because $x_1\sim v_4$, say $s=2$, and then $N_C(x_2)=\{v_1,v_2,v_3\}$.
+Now $\clP{x_1}{v_4}{v_0}{v_1}{x_2}$ \clne{$x_1v_0$, $x_1x_2$, $v_0x_2$ as $I$ is independent; $x_1v_1$ and $v_4x_2$ by the form of $N_C(x_1)$, $N_C(x_2)$; $v_4v_1$ as $C$ is induced}.
+
+\emph{Case $I\cap V(C)=\emptyset$.} For $i\in\mathbb{Z}_5$ let $M_i=I\setminus N(v_i)$.
+We have $|M_i|\ge 1$: otherwise $v_i$ is adjacent to the four vertices of $I$, which are pairwise non-adjacent, and $\{v_i\}\cup I$ induces a $K_{1,4}$.
+We have $|M_i|\le 2$: otherwise $v_i$ together with three vertices of $M_i$ is an independent set of four vertices that meets $V(C)$, contradicting the choice of $I$.
+Each $x\in I$ has at most two non-neighbours on $C$, so it lies in at most two of the sets $M_0,\dots,M_4$; hence $\sum_i|M_i|\le 8<10$ and some $M_i$ is a singleton. We may assume $M_0=\{x_1\}$.
+
+We claim $x_1\in M_2$. Since $|M_0\cup M_2|\le 3<|I|$, there is $x_c\in I$ adjacent to both $v_0$ and $v_2$; in particular $x_c\ne x_1$. Suppose $x_1\notin M_2$, i.e.\ $x_1\sim v_2$, and pick $x_b\in M_2$. Then $x_b\ne x_1$, hence $x_b\notin M_0$ and $x_b\sim v_0$; and $x_b\ne x_c$ because $x_c\sim v_2$.
+So $\clP{x_1}{v_2}{x_c}{v_0}{x_b}$ \clne{$x_1x_c$, $x_1x_b$, $x_cx_b$ as $I$ is independent; $x_1v_0$ as $x_1\in M_0$; $v_2v_0$ as $C$ is induced; $v_2x_b$ as $x_b\in M_2$}. This proves the claim.
+By the reflection of $C$ fixing $v_0$, which exchanges $v_2$ and $v_3$, also $x_1\in M_3$. Thus $x_1$ is non-adjacent to $v_0,v_2,v_3$, contradicting $|N_C(x_1)|\ge 3$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Prime graphs with \texorpdfstring{$\tree\le 4$}{tree <= 4} and \texorpdfstring{$\alpha\ge 4$}{alpha >= 4} are split}\label{sec:cl-primesplit}
+
+\begin{proposition}\label{lem:cl-primesplit}
+Let $G$ be a prime connected graph with $\tree(G)\le 4$ and $\alpha(G)\ge 4$. Then $G$ has no induced $5$-cycle, and $G$ is a split graph.
+More precisely, if $I$ is a maximum independent set of $G$ chosen so that $G-I$ has as many edges as possible, then $V(G)\setminus I$ is a clique.
+\end{proposition}
+
+The rest of this subsection is the proof. Throughout, $G$ is as in the proposition; no assumption on $\kappa(G)$ is made.
+
+\subsubsection*{Step 1: $G$ has no induced $5$-cycle}
+Suppose $C$ is an induced $5$-cycle of $G$, and use the notation $N(C)$, $R=R(C)$ of Subsection~\ref{sec:cl-c5}. Since $\alpha(G)\ge 4$, Lemma~\ref{lem:cl-c5-dom} gives $R\ne\emptyset$.
+Let $U_0$ be the set of vertices of $N(C)$ that have a neighbour in $R$, and let
+\[
+W=V(G)\setminus(R\cup U_0)=V(C)\cup\bigl(N(C)\setminus U_0\bigr).
+\]
+The complement of $C_5$ is $C_5$, so $V(C)$ is co-connected; let $M$ be the co-component of $W$ that contains $V(C)$. Then $5\le|M|\le|W|<|V(G)|$. We show that $M$ is a module, which contradicts the primeness of $G$. Let $z\notin M$.
+\begin{itemize}
+\item If $z\in W\setminus M$, then $z$ is complete to $M$ by (Co1).
+\item If $z\in R$, then $z$ has no neighbour on $C$, and every neighbour of $z$ in $N(C)$ belongs to $U_0$ by the definition of $U_0$. So $z$ is anticomplete to $W$, hence to $M$.
+\item Let $z\in U_0$, and let $y\in R$ be a neighbour of $z$; by the previous item $y$ is anticomplete to $W$. For $p\in M$ let $d(p)$ be the distance from $p$ to $V(C)$ in the connected graph $\overline{G}[M]$. We show $z\sim p$ by induction on $d(p)$.
+If $d(p)=0$, then $p\in V(C)$ and $z\sim p$ by Lemma~\ref{lem:cl-c5-far}.
+If $d(p)=1$, then $p\in N(C)\setminus U_0$ and $p$ is non-adjacent to some vertex of $C$, so $z\sim p$ by Lemma~\ref{lem:cl-c5-join}.
+If $d(p)\ge 2$, let $p_0,p_1,\dots,p_d=p$ be a shortest path in $\overline{G}[M]$ from $V(C)$ to $p$. Then $d(p_{d-2})=d-2$ and $d(p_{d-1})=d-1$, so $z\sim p_{d-2}$ and $z\sim p_{d-1}$ by induction;
+moreover $p_{d-2}\nsim p_{d-1}$ and $p_{d-1}\nsim p_d$ (edges of $\overline{G}$), and $p_{d-2}\sim p_d$ (the path is shortest in $\overline{G}[M]$).
+If $z\nsim p_d$, then $\clCh{z}{y}{p_{d-1}}{p_{d-2}}{p_d}$ \clne{$yp_{d-1}$, $yp_{d-2}$, $yp_d$ as $y$ is anticomplete to $W$; $p_{d-1}p_{d-2}$, $p_{d-1}p_d$ as just noted; $zp_d$ by assumption}. Hence $z\sim p$.
+\end{itemize}
+So every vertex outside $M$ is complete or anticomplete to $M$: $M$ is a module with $2\le|M|<|V(G)|$, a contradiction. Hence $G$ has no induced $5$-cycle.
+
+\subsubsection*{Step 2: set-up}
+Let $I$ be a maximum independent set of $G$, chosen so that the number of edges of $G-I$ is maximum, and let $H=V(G)\setminus I$. Then $|I|=\alpha(G)\ge 4$, and all neighbours of a vertex of $I$ lie in $H$. We record the following facts.
+
+\begin{itemize}
+\item[(F1)] $1\le|N_I(u)|\le 3$ for every $u\in H$. The lower bound holds because $I$ is a maximal independent set. If $u$ had four neighbours $a,b,d,e$ in $I$, then $\clK{u}{a}{b}{d}{e}$ \clne{$ab$, $ad$, $ae$, $bd$, $be$, $de$ as $I$ is independent}.
+\item[(F2)] If $u\in H$ and $N_I(u)=\{x\}$, then $d_H(u)\ge d(x)-1$. Indeed $I'=(I\setminus\{x\})\cup\{u\}$ is an independent set with $|I'|=|I|$, and $G-I'$ is obtained from $G-I$ by deleting $u$ and adding $x$;
+this removes the $d_H(u)$ edges from $u$ to $H$ and adds the $d(x)-1$ edges from $x$ to $N(x)\setminus\{u\}\subseteq H\setminus\{u\}$. By the choice of $I$, $d(x)-1-d_H(u)\le 0$.
+\end{itemize}
+For non-adjacent $u,v\in H$:
+\begin{itemize}
+\item[(N1)] There are no $x_a\in N_I(u)\setminus N_I(v)$, $x_b\in N_I(v)\setminus N_I(u)$ and $x_c\in N_I(u)\cap N_I(v)$: otherwise $\clP{x_a}{u}{x_c}{v}{x_b}$ \clne{$x_ax_c$, $x_ax_b$, $x_cx_b$ as $I$ is independent; $x_av$ and $ux_b$ by the choice of $x_a,x_b$; $uv$}.
+\item[(N2)] If $N_I(u)\subsetneq N_I(v)$, then $|N_I(v)\setminus N_I(u)|=1$: otherwise take $x_1\in N_I(u)$, which exists by (F1), and distinct $x_2,x_3\in N_I(v)\setminus N_I(u)$; then $\clCh{v}{x_2}{x_3}{x_1}{u}$ \clne{$x_2x_3$, $x_2x_1$, $x_3x_1$ as $I$ is independent; $x_2u$, $x_3u$ by the choice of $x_2,x_3$; $vu$}.
+\item[(N3)] If $N_I(u)=N_I(v)$, then $|N_I(u)|\ge 2$: if $N_I(u)=N_I(v)=\{x\}$, then $(I\setminus\{x\})\cup\{u,v\}$ would be an independent set of $|I|+1$ vertices.
+\end{itemize}
+Consequently, for non-adjacent $u,v\in H$ exactly one of the following holds. Either $N_I(u)\cap N_I(v)=\emptyset$; we then call $\{u,v\}$ a \emph{disjoint pair}.
+Or the two sets meet, and then by (N1) one contains the other: either $N_I(u)=N_I(v)$, of size at least two by (N3); or one is a proper subset of the other, and we call $\{u,v\}$ a \emph{nested pair}.
+For a nested pair with $N_I(u)\subsetneq N_I(v)$, (N2) and (F1) give $|N_I(v)|=|N_I(u)|+1$ and $(|N_I(u)|,|N_I(v)|)\in\{(1,2),(2,3)\}$.
+
+We shall show that there is no nested pair (Step 3) and no disjoint pair (Step 4), and conclude in Step 5.
+
+\subsubsection*{Step 3: there is no nested pair}
+Suppose that $u,v\in H$, $u\nsim v$ and $N_I(u)\subsetneq N_I(v)$, and let $x_2$ be the vertex with $N_I(v)=N_I(u)\cup\{x_2\}$. Let
+\[
+J=I\setminus N_I(v),\qquad H_J=\{\,w\in H : N_I(w)\cap J\ne\emptyset\,\}.
+\]
+Then $J\ne\emptyset$ because $|I|\ge 4>|N_I(v)|$, and $u,v\notin H_J$. For $w\in H_J$ we let $x_k$ denote a vertex of $N_I(w)\cap J$; note $x_k\nsim u$ and $x_k\nsim v$, as $N_I(u)\subseteq N_I(v)$ and $x_k\notin N_I(v)$. We classify the vertices $w\in H_J$ according to their adjacency to $u$ and $v$.
+
+\begin{itemize}
+\item[(a)] \emph{If $w\sim u$ and $w\sim v$, then $|N_I(v)|=2$, $N_I(w)=N_I(v)\cup\{x_k\}$, and $w$ is complete to $\{u,v\}\cup N_I(v)$.}
+First, $w\sim x_2$: otherwise $\clCh{w}{x_k}{u}{v}{x_2}$ \clne{$x_ku$, $x_kv$ as $x_k\in J$; $x_kx_2$ as $I$ is independent; $uv$; $ux_2$ as $x_2\notin N_I(u)$; $wx_2$ by assumption}.
+Second, $w\sim x_1$ for every $x_1\in N_I(u)$: otherwise $\clCh{w}{x_k}{x_2}{u}{x_1}$ \clne{$x_kx_2$, $x_kx_1$, $x_2x_1$ as $I$ is independent; $x_ku$ as $x_k\in J$; $x_2u$ as $x_2\notin N_I(u)$; $wx_1$ by assumption}.
+Hence $N_I(v)\cup\{x_k\}\subseteq N_I(w)$, and by (F1) this forces $|N_I(v)|=2$ and equality.
+\item[(b)] \emph{The case $w\sim u$, $w\nsim v$ does not occur.}
+For every $x_1\in N_I(u)$ we have $w\sim x_1$: otherwise $\clP{x_k}{w}{u}{x_1}{v}$ \clne{$x_ku$, $x_kv$ as $x_k\in J$; $x_kx_1$ as $I$ is independent; $wx_1$ by assumption; $wv$, $uv$}.
+So $N_I(w)$ meets $N_I(v)$ and contains $x_k\notin N_I(v)$; by (N1) applied to the non-adjacent pair $w,v$ we get $N_I(v)\subsetneq N_I(w)$, and by (N2) $N_I(w)=N_I(v)\cup\{x_k\}$; in particular $w\sim x_2$.
+If $|N_I(v)|=3$ this contradicts (F1). If $|N_I(v)|=2$, then $\clCh{w}{x_k}{u}{x_2}{v}$ \clne{$x_ku$, $x_kv$ as $x_k\in J$; $x_kx_2$ as $I$ is independent; $ux_2$ as $x_2\notin N_I(u)$; $uv$, $wv$}.
+\item[(c)] \emph{If $w\nsim u$ and $w\sim v$, then $N_I(w)=N_I(u)\cup\{x_k\}$; in particular $w\nsim x_2$.}
+For every $x_1\in N_I(u)$ we have $w\sim x_1$: otherwise $\clP{x_k}{w}{v}{x_1}{u}$ \clne{$x_kv$, $x_ku$ as $x_k\in J$; $x_kx_1$ as $I$ is independent; $wx_1$ by assumption; $wu$, $vu$}.
+So $N_I(u)\subsetneq N_I(u)\cup\{x_k\}\subseteq N_I(w)$, and (N2) applied to the non-adjacent pair $u,w$ gives equality.
+\item[(d)] \emph{If $w\nsim u$ and $w\nsim v$, then $N_I(w)\cap N_I(v)=\emptyset$.}
+Otherwise (N1), applied to $w,v$ and using $x_k\in N_I(w)\setminus N_I(v)$, gives $N_I(v)\subsetneq N_I(w)$. Then $N_I(u)\subsetneq N_I(w)$ with $|N_I(w)\setminus N_I(u)|\ge 2$, contradicting (N2) for the non-adjacent pair $u,w$.
+\end{itemize}
+We say that $w\in H_J$ is \emph{of type} (a), (c) or (d) accordingly; by (b) every vertex of $H_J$ has exactly one of these types.
+
+\medskip\noindent\emph{Subcase $(1,2)$: $N_I(u)=\{x_1\}$, $N_I(v)=\{x_1,x_2\}$.}
+
+\smallskip\noindent\emph{No vertex of $H_J$ is of type \textup{(c)}.} Suppose $w$ is of type (c), so $w\nsim u$, $w\sim v$ and $N_I(w)=\{x_1,x_k\}$.
+The set $N(x_1)\setminus\{u\}$ has $d(x_1)-1$ elements, among them $v$ and $w$, which are not neighbours of $u$. By (F2), $|N_H(u)|\ge d(x_1)-1$, so at least two vertices of $N_H(u)$ lie outside $N(x_1)$.
+Let $z\in H$ with $z\sim u$ and $z\nsim x_1$; then $z\ne v,w$. If $z\in H_J$, then $z$ is of type (a) by (b), and (a) gives $z\sim x_1$, which is false; so $z\notin H_J$, i.e.\ $N_I(z)\subseteq\{x_1,x_2\}$, and therefore $N_I(z)=\{x_2\}$ by (F1).
+Now $z\sim w$: otherwise $\clP{x_2}{z}{u}{x_1}{w}$ \clne{$x_2u$ as $N_I(u)=\{x_1\}$; $x_2x_1$ as $I$ is independent; $x_2w$ as $N_I(w)=\{x_1,x_k\}$; $zx_1$ by the choice of $z$; $zw$ by assumption; $uw$}.
+But then $\clCh{w}{x_k}{x_1}{z}{x_2}$ \clne{$x_kx_1$, $x_kx_2$, $x_1x_2$ as $I$ is independent; $x_kz$, $x_1z$ as $N_I(z)=\{x_2\}$; $wx_2$ as $N_I(w)=\{x_1,x_k\}$}, a contradiction.
+
+\smallskip\noindent\emph{A non-trivial module.} Let $S=\{u,v,x_1,x_2\}$ and
+\[
+W=V(G)\setminus(J\cup H_J)=\{x_1,x_2\}\cup\{\,z\in H : N_I(z)\subseteq\{x_1,x_2\}\,\}.
+\]
+The non-adjacent pairs inside $S$ are $x_1x_2$, $x_2u$ and $uv$, so $\overline{G}[S]$ is the path $x_1\,x_2\,u\,v$ and $S$ is co-connected. Let $M$ be the co-component of $W$ containing $S$; then $4\le|M|\le|W|<|V(G)|$, since $J\ne\emptyset$.
+We show that $M$ is a module, contradicting primeness. Let $t\notin M$.
+\begin{itemize}
+\item If $t\in W\setminus M$, then $t$ is complete to $M$ by (Co1).
+\item If $t\in J$, then $t$ is anticomplete to $W$: it is non-adjacent to $x_1,x_2$ since $I$ is independent, and to every $z\in H\cap W$ since $N_I(z)\subseteq\{x_1,x_2\}$.
+\item Let $t\in H_J$ be of type (d), so $t\nsim u,v$ and $t\nsim x_1,x_2$. We show that $t$ is anticomplete to $W$. Suppose $t\sim z$ for some $z\in W\setminus S$; then $z\in H$ and $\emptyset\ne N_I(z)\subseteq\{x_1,x_2\}$. Let $x_k\in N_I(t)\cap J$; then $x_k\nsim z$.
+
+If $z\nsim v$, pick $x_i\in N_I(z)$; then $\clP{x_k}{t}{z}{x_i}{v}$ (note $x_i\sim v$) \clne{$x_kz$ as $N_I(z)\subseteq\{x_1,x_2\}$; $x_kx_i$ as $I$ is independent; $x_kv$ as $x_k\in J$; $tx_i$, $tv$ as $t$ is of type \textup{(d)}; $zv$ by assumption}.
+
+If $z\sim v$, $z\nsim u$ and $z\sim x_1$: $\clP{x_k}{t}{z}{x_1}{u}$ \clne{$x_kz$; $x_kx_1$; $x_ku$; $tx_1$, $tu$ as $t$ is of type \textup{(d)}; $zu$ by assumption}.
+
+If $z\sim v$, $z\nsim u$ and $z\nsim x_1$: $\clP{x_k}{t}{z}{v}{x_1}$ \clne{$x_kz$; $x_kv$; $x_kx_1$; $tv$, $tx_1$ as $t$ is of type \textup{(d)}; $zx_1$ by assumption}.
+
+If $z\sim v$ and $z\sim u$: $\clCh{z}{u}{v}{t}{x_k}$ \clne{$uv$; $ut$, $vt$ as $t$ is of type \textup{(d)}; $ux_k$, $vx_k$ as $x_k\in J$; $zx_k$}.
+\item Let $t\in H_J$ be of type (a), so $t$ is complete to $S$ and $N_I(t)=\{x_1,x_2,x_k\}$ with $x_k\in J$. Recall that $x_k\in J$ is anticomplete to $W$.
+For $p\in M$ let $d(p)$ be the distance from $p$ to $S$ in $\overline{G}[M]$; we show $t\sim p$ by induction on $d(p)$. For $d(p)=0$ this holds.
+
+Let $d(p)=1$. Then $p\in W\setminus S$, so $p\in H$ and $\emptyset\ne N_I(p)\subseteq\{x_1,x_2\}$, and $p$ is non-adjacent to some vertex of $S$. Suppose $t\nsim p$. One of the following four cases occurs.
+
+If $p\nsim x_1$ (so $p\sim x_2$): $\clCh{t}{x_1}{x_k}{x_2}{p}$ \clne{$x_1x_k$, $x_1x_2$, $x_kx_2$ as $I$ is independent; $x_1p$ by assumption; $x_kp$; $tp$}.
+
+If $p\nsim x_2$ (so $p\sim x_1$): $\clCh{t}{x_2}{x_k}{x_1}{p}$ \clne{$x_2x_k$, $x_2x_1$, $x_kx_1$ as $I$ is independent; $x_2p$ by assumption; $x_kp$; $tp$}.
+
+If $p\sim x_1,x_2$ and $p\nsim u$: $\clCh{t}{x_k}{u}{x_2}{p}$ \clne{$x_ku$; $x_kx_2$; $x_kp$; $ux_2$ as $N_I(u)=\{x_1\}$; $up$ by assumption; $tp$}.
+
+If $p\sim x_1,x_2,u$ and $p\nsim v$: $\clCh{t}{x_k}{v}{u}{p}$ \clne{$x_kv$; $x_ku$; $x_kp$; $vu$; $vp$ by assumption; $tp$}.
+
+Let $d(p)\ge 2$, and let $p_0,\dots,p_d=p$ be a shortest path in $\overline{G}[M]$ from $S$ to $p$. As in Step~1, $t\sim p_{d-2}$ and $t\sim p_{d-1}$ by induction, $p_{d-2}\nsim p_{d-1}$, $p_{d-1}\nsim p_d$ and $p_{d-2}\sim p_d$.
+If $t\nsim p_d$, then $\clCh{t}{x_k}{p_{d-1}}{p_{d-2}}{p_d}$ \clne{$x_kp_{d-1}$, $x_kp_{d-2}$, $x_kp_d$ as $x_k$ is anticomplete to $W$; $p_{d-1}p_{d-2}$, $p_{d-1}p_d$; $tp_d$ by assumption}.
+\end{itemize}
+Since no vertex of $H_J$ is of type (c), the list is complete, and $M$ is a module with $2\le|M|<|V(G)|$, a contradiction. This finishes Subcase $(1,2)$.
+
+\medskip\noindent\emph{Subcase $(2,3)$: $N_I(u)=\{x_1,x_3\}$, $N_I(v)=\{x_1,x_2,x_3\}$.}
+By (a) and (b), every vertex of $H_J$ is of type (c) or (d).
+
+\smallskip\noindent\emph{Some vertex of $H_J$ is of type \textup{(c)}.} Suppose all vertices of $H_J$ are of type (d).
+The set $J\cup H_J$ is non-empty and does not contain $u$, so, $G$ being connected, there is an edge between $J\cup H_J$ and its complement. The neighbours of a vertex of $J$ lie in $H_J$, by definition of $H_J$. So there are $w\in H_J$ and $z\notin J\cup H_J$ with $w\sim z$.
+As $w$ is of type (d), $z\notin\{x_1,x_2,x_3\}$ and $z\ne u,v$. So $z\in H\setminus H_J$, i.e.\ $\emptyset\ne N_I(z)\subseteq\{x_1,x_2,x_3\}$. Let $x_4\in N_I(w)\cap J$; then $x_4\nsim z$.
+
+If $z\nsim v$, pick $x_i\in N_I(z)$: $\clP{x_4}{w}{z}{x_i}{v}$ \clne{$x_4z$; $x_4x_i$ as $I$ is independent; $x_4v$ as $x_4\in J$; $wx_i$, $wv$ as $w$ is of type \textup{(d)}; $zv$ by assumption}.
+
+If $z\sim v$, $z\nsim u$, and $z\sim x_i$ for some $x_i\in\{x_1,x_3\}$: $\clP{x_4}{w}{z}{x_i}{u}$ \clne{$x_4z$; $x_4x_i$; $x_4u$; $wx_i$, $wu$ as $w$ is of type \textup{(d)}; $zu$ by assumption}.
+
+If $z\sim v$, $z\nsim u$ and $N_I(z)=\{x_2\}$: $\clP{x_4}{w}{z}{v}{x_1}$ \clne{$x_4z$; $x_4v$; $x_4x_1$; $wv$, $wx_1$ as $w$ is of type \textup{(d)}; $zx_1$ as $N_I(z)=\{x_2\}$}.
+
+If $z\sim v$ and $z\sim u$: $\clCh{z}{u}{v}{w}{x_4}$ \clne{$uv$; $uw$, $vw$ as $w$ is of type \textup{(d)}; $ux_4$, $vx_4$ as $x_4\in J$; $zx_4$}.
+
+\noindent In all cases we have a contradiction.
+
+\smallskip\noindent\emph{A non-trivial module.} Let $w\in H_J$ be of type (c): $w\sim v$, $w\nsim u$ and $N_I(w)=\{x_1,x_3,x_4\}$ with $x_4\in J$. Then $P=x_2\,v\,w\,x_4$ is an induced path:
+$x_2\nsim w$ by (c), $x_2\nsim x_4$, and $v\nsim x_4$ as $x_4\in J$. Let
+\[
+D=\bigl(N(v)\cap N(w)\bigr)\setminus\bigl(N[x_2]\cup N[x_4]\bigr)
+\]
+be the set of common neighbours of $v$ and $w$ that are different from and non-adjacent to $x_2$ and $x_4$. Then $D\cap V(P)=\emptyset$, and $x_1,x_3\in D$ with $x_1\nsim x_3$.
+Let $M$ be the co-component of $D$ containing $x_1$; then $x_3\in M$, so $2\le|M|<|V(G)|$. We show that $M$ is a module, contradicting primeness.
+
+The vertices of $D\setminus M$ are complete to $M$ by (Co1); $v$ and $w$ are complete to $D$, and $x_2,x_4$ are anticomplete to $D$, by the definition of $D$.
+It remains to consider $t\notin V(P)\cup D$. We distinguish the possibilities for $N_P(t)=N(t)\cap V(P)$. A vertex $t\notin V(P)$ with $N_P(t)=\{v,w\}$ belongs to $D$; so $N_P(t)$ is one of the other fifteen subsets of $V(P)$. By (Co2), to show that $t$ is complete or anticomplete to $M$ it suffices to exclude $p,q\in M$ with $p\nsim q$, $t\sim p$, $t\nsim q$.
+Note that the reversal of $P$ exchanges $x_2\leftrightarrow x_4$ and $v\leftrightarrow w$ and preserves the definition of $D$ and $M$.
+
+\begin{itemize}
+\item $N_P(t)=\{x_2\}$: $\clP{t}{x_2}{v}{w}{x_4}$ \clne{$tv$, $tw$, $tx_4$ by the form of $N_P(t)$; $x_2w$, $x_2x_4$, $vx_4$ as $P$ is induced}. $N_P(t)=\{x_4\}$: $\clP{t}{x_4}{w}{v}{x_2}$ \clne{$tw$, $tv$, $tx_2$ by the form of $N_P(t)$; $x_4v$, $x_4x_2$, $wx_2$ as $P$ is induced}.
+\item $N_P(t)=\{v\}$: $\clCh{v}{t}{x_2}{w}{x_4}$ \clne{$tx_2$, $tw$, $tx_4$ by the form of $N_P(t)$; $x_2w$, $x_2x_4$, $vx_4$ as $P$ is induced}. $N_P(t)=\{w\}$: $\clCh{w}{t}{x_4}{v}{x_2}$ \clne{$tx_4$, $tv$, $tx_2$ by the form of $N_P(t)$; $x_4v$, $x_4x_2$, $wx_2$ as $P$ is induced}.
+\item $N_P(t)=\{x_2,x_4\}$: then $t\,x_2\,v\,w\,x_4\,t$ is an induced $5$-cycle ($t\nsim v,w$, and $P$ is induced), contradicting Step~1.
+\item $N_P(t)=\emptyset$: if $p,q\in M$ with $p\nsim q$, $t\sim p$, $t\nsim q$, then $\clCh{v}{x_2}{q}{p}{t}$ \clne{$x_2q$, $x_2p$ as $x_2$ is anticomplete to $D$; $x_2t$, $vt$ as $N_P(t)=\emptyset$; $qp$, $qt$ by the choice of $p,q$}. So $t$ is complete or anticomplete to $M$.
+
+This applies to $t=u$: indeed $u\notin D$ as $u\nsim v$; and $N_P(u)=\emptyset$, as $u\nsim v$, $u\nsim w$, and $x_2,x_4\notin N_I(u)$. Since $u\sim x_1\in M$, we conclude that \emph{$u$ is complete to $M$}.
+\item $N_P(t)=\{x_2,v\}$: if $p,q\in M$ with $p\nsim q$, $t\sim p$, $t\nsim q$, then $\clCh{w}{x_4}{q}{p}{t}$ \clne{$x_4q$, $x_4p$ as $x_4$ is anticomplete to $D$; $x_4t$, $wt$ by the form of $N_P(t)$; $qp$, $qt$ by the choice of $p,q$}.
+$N_P(t)=\{w,x_4\}$: by the reversal of $P$, $\clCh{v}{x_2}{q}{p}{t}$ \clne{$x_2q$, $x_2p$ as $x_2$ is anticomplete to $D$; $x_2t$, $vt$ by the form of $N_P(t)$; $qp$, $qt$ by the choice of $p,q$}. In both cases $t$ is complete or anticomplete to $M$.
+\item $N_P(t)=\{x_2,w\}$ or $\{x_2,v,w\}$: if $t\nsim q$ for some $q\in M$, then $\clCh{w}{x_4}{q}{t}{x_2}$ \clne{$x_4q$, $qx_2$ as $x_2,x_4$ are anticomplete to $D$; $x_4t$ by the form of $N_P(t)$; $x_4x_2$, $wx_2$ as $P$ is induced; $qt$ by assumption}.
+$N_P(t)=\{v,x_4\}$ or $\{v,w,x_4\}$: if $t\nsim q$ for some $q\in M$, then $\clCh{v}{x_2}{q}{t}{x_4}$ \clne{$x_2q$, $qx_4$ as $x_2,x_4$ are anticomplete to $D$; $x_2t$ by the form of $N_P(t)$; $x_2x_4$, $vx_4$ as $P$ is induced; $qt$ by assumption}. In these four cases $t$ is complete to $M$.
+\item $N_P(t)=\{x_2,v,x_4\}$: if $t\nsim q$ for some $q\in M$, then $\clP{x_2}{t}{x_4}{w}{q}$ \clne{$x_2x_4$, $x_2w$ as $P$ is induced; $x_2q$, $x_4q$ as $x_2,x_4$ are anticomplete to $D$; $tw$ by the form of $N_P(t)$; $tq$ by assumption}.
+$N_P(t)=\{x_2,w,x_4\}$: if $t\nsim q$ for some $q\in M$, then $\clP{x_4}{t}{x_2}{v}{q}$ \clne{$x_4x_2$, $x_4v$ as $P$ is induced; $x_4q$, $x_2q$ as $x_2,x_4$ are anticomplete to $D$; $tv$ by the form of $N_P(t)$; $tq$ by assumption}.
+So in both cases $t$ is complete to $M$, in particular $t\sim x_1,x_3$; but then $\clK{t}{x_1}{x_2}{x_3}{x_4}$ \clne{$x_1x_2$, $x_1x_3$, $x_1x_4$, $x_2x_3$, $x_2x_4$, $x_3x_4$ as $I$ is independent}. So these two cases do not occur.
+\item $N_P(t)=\{x_2,v,w,x_4\}$: we show that $t$ is anticomplete to $M$. Suppose $t\sim p$ for some $p\in M$. Since $M$ is co-connected and $|M|\ge 2$, there is $q\in M$ with $p\nsim q$.
+If $t\sim q$, then $\clK{t}{x_2}{x_4}{p}{q}$ \clne{$x_2x_4$; $x_2p$, $x_2q$, $x_4p$, $x_4q$ as $x_2,x_4$ are anticomplete to $D$; $pq$}. So $t\nsim q$.
+Recall that $u\notin D$, that $u$ is complete to $M$, and that $N_P(u)=\emptyset$; in particular $u\ne t$ and $u\ne p,q$.
+If $t\sim u$, then $\clCh{t}{x_2}{x_4}{u}{q}$ \clne{$x_2x_4$; $x_2u$, $x_4u$ as $N_P(u)=\emptyset$; $x_2q$, $x_4q$ as $x_2,x_4$ are anticomplete to $D$; $tq$}.
+If $t\nsim u$, then $\clCh{t}{x_2}{x_4}{p}{u}$ \clne{$x_2x_4$; $x_2p$, $x_4p$ as $x_2,x_4$ are anticomplete to $D$; $x_2u$, $x_4u$ as $N_P(u)=\emptyset$; $tu$ by assumption}.
+\end{itemize}
+The fifteen subsets are: $\emptyset$; four singletons; the five pairs other than $\{v,w\}$; four triples; and $V(P)$. All have been treated, so $M$ is a module with $2\le|M|<|V(G)|$, a contradiction. This finishes Subcase $(2,3)$ and Step~3.
+
+\medskip
+From now on we may use:
+\begin{itemize}
+\item[(NN)] for non-adjacent $a,b\in H$, either $N_I(a)\cap N_I(b)=\emptyset$, or $N_I(a)=N_I(b)$ and $|N_I(a)|\ge 2$.
+\end{itemize}
+
+\subsubsection*{Step 4: there is no disjoint pair}
+Suppose that $u,v\in H$, $u\nsim v$, and that $A=N_I(u)$ and $B=N_I(v)$ are disjoint; both are non-empty by (F1). Note that the assumptions are symmetric in $(u,A)$ and $(v,B)$.
+
+\begin{itemize}
+\item[(B1)] \emph{There is no $w\in H$ with $w\sim u$, $w\nsim v$ and $N_I(w)\cap B\ne\emptyset$} (and symmetrically none with $w\sim v$, $w\nsim u$ and $N_I(w)\cap A\ne\emptyset$).
+Indeed, by (NN) for the pair $w,v$ we would have $N_I(w)=B$ and $|B|\ge 2$; with distinct $b_1,b_2\in B$ and $a\in A$, $\clCh{w}{b_1}{b_2}{u}{a}$ \clne{$b_1b_2$, $b_1a$, $b_2a$ as $I$ is independent; $b_1u$, $b_2u$ as $A\cap B=\emptyset$; $wa$ as $N_I(w)=B$}.
+\item[(B2)] \emph{Let $w\in H$ be a common neighbour of $u$ and $v$. Then:}
+\begin{itemize}
+\item[(i)] \emph{$w$ is complete to $A$ or to $B$.} If $w\nsim a\in A$ and $w\nsim b\in B$, then $\clP{a}{u}{w}{v}{b}$ \clne{$aw$, $wb$ by assumption; $av$, $ub$ as $A\cap B=\emptyset$; $ab$ as $I$ is independent; $uv$}.
+\item[(ii)] \emph{If $w$ is complete to $A$, then $w$ has at most one non-neighbour in $B$} (and symmetrically). If $w\nsim b_1,b_2$ for distinct $b_1,b_2\in B$, then with $a\in A$, $\clCh{v}{b_1}{b_2}{w}{a}$ \clne{$b_1b_2$, $b_1a$, $b_2a$ as $I$ is independent; $b_1w$, $b_2w$ by assumption; $va$ as $A\cap B=\emptyset$}.
+\item[(iii)] \emph{$|A|=1$ or $|B|=1$.} Suppose $|A|,|B|\ge 2$. By (i) and symmetry we may assume that $w$ is complete to $A$; let $a_1,a_2\in A$ be distinct. By (ii) and (F1), $w$ has exactly one neighbour and exactly one non-neighbour $b_2$ in $B$ (if $w$ had two neighbours in $B$, then $|N_I(w)|\ge 4$).
+Then $\clCh{w}{a_1}{a_2}{v}{b_2}$ \clne{$a_1a_2$, $a_1b_2$, $a_2b_2$ as $I$ is independent; $a_1v$, $a_2v$ as $A\cap B=\emptyset$; $wb_2$}.
+\item[(iv)] \emph{If $A=\{x_1\}$ and $|B|\ge 2$, then $w\sim x_1$, and $w$ has at most one non-neighbour in $B$} (and symmetrically). If $w\nsim x_1$, then $w$ is complete to $B$ by (i), and with distinct $b_1,b_2\in B$, $\clCh{w}{b_1}{b_2}{u}{x_1}$ \clne{$b_1b_2$, $b_1x_1$, $b_2x_1$ as $I$ is independent; $b_1u$, $b_2u$ as $A\cap B=\emptyset$; $wx_1$ by assumption}. So $w\sim x_1$, and the rest is (ii).
+\end{itemize}
+\item[(B3)] \emph{Let $u_0\in H$ with $N_I(u_0)=\{x\}$. Then every neighbour of $x$ other than $u_0$ is adjacent to $u_0$, and there is a vertex $z\in H$ with $z\sim u_0$ and $z\nsim x$.}
+If $w\in N(x)\setminus\{u_0\}$ and $w\nsim u_0$, then $w\in H$ and $x\in N_I(w)\cap N_I(u_0)$, so (NN) gives $N_I(w)=N_I(u_0)$ of size at least two, a contradiction.
+Since $G$ is prime and $|V(G)|>2$, the set $\{u_0,x\}$ is not a module, so some vertex $z\notin\{u_0,x\}$ is adjacent to exactly one of $u_0,x$; by the first part, $z\sim u_0$ and $z\nsim x$. Finally $z\in H$ because $N_I(u_0)=\{x\}$.
+\end{itemize}
+By (B2)(iii), exactly one of the following three subcases occurs: $u$ and $v$ have no common neighbour in $H$; or they have one and exactly one of $A,B$ is a singleton; or they have one and $|A|=|B|=1$.
+
+\medskip\noindent\emph{Subcase I: $u$ and $v$ have no common neighbour in $H$.}
+Let $X_u=\{u\}\cup A$ and $X_v=\{v\}\cup B$. There is no edge between $X_u$ and $X_v$: $u\nsim v$, $A\cap B=\emptyset$, and $I$ is independent.
+We claim that no vertex $t\notin X_u\cup X_v$ has a neighbour in both $X_u$ and $X_v$. A vertex of $I\setminus(A\cup B)$ has no neighbour in $X_u\cup X_v$. Let $t\in H\setminus\{u,v\}$.
+If $t\sim u$ and $t\sim v$, this contradicts the assumption of the subcase. If $t\sim u$ and $t\nsim v$, then $t$ has no neighbour in $B$ by (B1), hence none in $X_v$; symmetrically if $t\sim v$ and $t\nsim u$.
+If $t\nsim u$ and $t\nsim v$ and $t$ had a neighbour in $A$ and one in $B$, then (NN), applied to the pairs $t,u$ and $t,v$, would give $N_I(t)=A$ and $N_I(t)=B$, which is impossible as $A\cap B=\emptyset$ and $A\ne\emptyset$. This proves the claim.
+
+So the distance between $X_u$ and $X_v$ is at least three. Let $p_0,p_1,\dots,p_\ell$ be a shortest path from $X_u$ to $X_v$ ($p_0\in X_u$, $p_\ell\in X_v$); it is an induced path, so $\ell\le 3$ since $G$ has no induced $P_5$, and hence $\ell=3$.
+By minimality, $p_1,p_2\notin X_u\cup X_v$, $p_1$ is anticomplete to $X_v$ and $p_2$ is anticomplete to $X_u$. Since vertices of $I\setminus(A\cup B)$ have no neighbour in $X_u\cup X_v$, we have $p_1,p_2\in H\setminus\{u,v\}$.
+
+\emph{$p_1\sim u$.} Otherwise $p_0\in A$, so (NN) for the pair $p_1,u$ gives $N_I(p_1)=A$ and $|A|\ge 2$; with distinct $a_1,a_2\in A$,
+$\clCh{p_1}{a_1}{a_2}{p_2}{p_3}$ \clne{$a_1a_2$ as $I$ is independent; $a_1p_2$, $a_2p_2$ as $p_2$ is anticomplete to $X_u$; $a_1p_3$, $a_2p_3$ as there is no edge between $X_u$ and $X_v$; $p_1p_3$ as $p_1$ is anticomplete to $X_v$}.
+
+\emph{$p_1$ is complete to $A$.} If $p_1\nsim a\in A$, then $\clP{a}{u}{p_1}{p_2}{p_3}$ \clne{$ap_1$ by assumption; $ap_2$, $up_2$ as $p_2$ is anticomplete to $X_u$; $ap_3$, $up_3$ as there is no edge between $X_u$ and $X_v$; $p_1p_3$ as $p_1$ is anticomplete to $X_v$}.
+
+\emph{$|A|=1$.} If $a_1,a_2\in A$ are distinct, then again $\clCh{p_1}{a_1}{a_2}{p_2}{p_3}$ \clne{$a_1a_2$; $a_1p_2$, $a_2p_2$; $a_1p_3$, $a_2p_3$; $p_1p_3$, for the same reasons as before}.
+
+By symmetry, $p_2\sim v$, $p_2$ is complete to $B$, and $|B|=1$. Write $A=\{x_1\}$ and $B=\{x_2\}$; thus $p_1\sim u,x_1$ and $p_2\sim v,x_2$.
+
+By (B3) applied to $u$ there is $z\in H$ with $z\sim u$ and $z\nsim x_1$. Then $z\nsim v$ by the assumption of the subcase, and $z\nsim x_2$ by (B1). Also $z\ne p_1$ (as $p_1\sim x_1$) and $z\ne p_2$ (as $p_2\nsim u$).
+
+\emph{$z\nsim p_2$}: otherwise $\clP{x_1}{u}{z}{p_2}{x_2}$ \clne{$x_1z$; $x_1p_2$, $up_2$ as $p_2$ is anticomplete to $X_u$; $x_1x_2$; $ux_2$; $zx_2$}.
+
+\emph{$z\sim p_1$}: otherwise $\clP{z}{u}{p_1}{p_2}{x_2}$ \clne{$zp_1$ by assumption; $zp_2$ just shown; $zx_2$; $up_2$; $ux_2$; $p_1x_2$ as $p_1$ is anticomplete to $X_v$}.
+
+Let $x_r\in N_I(z)$; then $x_r\notin\{x_1,x_2\}$, so $x_r\nsim u$ and $x_r\nsim v$.
+
+\emph{$p_2\nsim x_r$}: otherwise $\clP{x_1}{u}{z}{x_r}{p_2}$ \clne{$x_1z$; $x_1x_r$; $x_1p_2$, $up_2$ as $p_2$ is anticomplete to $X_u$; $ux_r$; $zp_2$}.
+
+\emph{$p_1\sim x_r$}: otherwise $\clP{x_r}{z}{p_1}{p_2}{x_2}$ \clne{$x_rp_1$ by assumption; $x_rp_2$ just shown; $x_rx_2$; $zp_2$; $zx_2$; $p_1x_2$}.
+
+Finally $\clCh{p_1}{x_r}{x_1}{p_2}{x_2}$ \clne{$x_rx_1$, $x_rx_2$, $x_1x_2$ as $I$ is independent; $x_rp_2$ shown above; $x_1p_2$ as $p_2$ is anticomplete to $X_u$; $p_1x_2$ as $p_1$ is anticomplete to $X_v$}, a contradiction. This finishes Subcase~I.
+
+\medskip\noindent\emph{Subcase II: $u,v$ have a common neighbour $w\in H$, and exactly one of $A,B$ is a singleton.} By symmetry let $A=\{x_1\}$ and $|B|\ge 2$.
+By (B2)(iv), $w\sim x_1$ and $w$ has at most one non-neighbour in $B$; let $b_1\in B$ with $w\sim b_1$.
+By (B3) applied to $u$ there is $z\in H$ with $z\sim u$, $z\nsim x_1$. By (B2)(iv), applied to $z$, the vertex $z$ is not a common neighbour of $u$ and $v$; so $z\nsim v$, and then $N_I(z)\cap B=\emptyset$ by (B1). Note $z\ne w$.
+Let $x_r\in N_I(z)$; then $x_r\notin\{x_1\}\cup B$, so $x_r\nsim u,v$.
+
+\emph{$w\nsim x_r$.} Suppose $w\sim x_r$. Then $x_1,x_r\in N_I(w)$, so by (F1) $w$ has at most one neighbour in $B$; as it has at most one non-neighbour in $B$, we get $|B|=2$, say $B=\{b_1,b_2\}$ with $w\nsim b_2$.
+Then $\clCh{w}{x_1}{x_r}{v}{b_2}$ \clne{$x_1x_r$, $x_1b_2$, $x_rb_2$ as $I$ is independent; $x_1v$, $x_rv$ as $x_1,x_r\notin B$; $wb_2$}.
+
+\emph{$z\sim w$.} Otherwise $\clP{x_r}{z}{u}{w}{v}$ \clne{$x_ru$, $x_rv$; $x_rw$ just shown; $zw$ by assumption; $zv$; $uv$}.
+
+Now $\clCh{w}{x_1}{b_1}{z}{x_r}$ \clne{$x_1b_1$, $x_1x_r$, $b_1x_r$ as $I$ is independent; $x_1z$ by the choice of $z$; $b_1z$ as $N_I(z)\cap B=\emptyset$; $wx_r$ shown above}, a contradiction. This finishes Subcase~II.
+
+\medskip\noindent\emph{Subcase III: $u,v$ have a common neighbour in $H$, $A=\{x_1\}$ and $B=\{x_2\}$.}
+Let $J=I\setminus\{x_1,x_2\}$, so $|J|\ge 2$; let $H_J=\{t\in H : N_I(t)\cap J\ne\emptyset\}$ and
+\[
+W=V(G)\setminus(J\cup H_J)=\{x_1,x_2\}\cup\{\,y\in H : N_I(y)\subseteq\{x_1,x_2\}\,\}.
+\]
+Then $u,v\in W$. The assumptions of this subcase are invariant under the exchange $\sigma$ of $(u,x_1)$ with $(v,x_2)$, and so are $J$, $H_J$ and $W$; statements obtained from proved ones by applying $\sigma$ will be used freely.
+
+\smallskip\noindent\emph{Claim 1. There is no $t\in H_J$ with $t\sim u$, $t\nsim v$ and $t\nsim x_1$.}
+Suppose $t$ is such a vertex and let $x_3\in N_I(t)\cap J$. By (B1), $t\nsim x_2$. If $t$ had a second neighbour $x_4\in J$, then $\clCh{t}{x_3}{x_4}{u}{x_1}$ \clne{$x_3x_4$, $x_3x_1$, $x_4x_1$ as $I$ is independent; $x_3u$, $x_4u$ as $N_I(u)=\{x_1\}$; $tx_1$}. So $N_I(t)=\{x_3\}$.
+
+Let $w\in H$ be any common neighbour of $u$ and $v$; then $w\ne t$. We show that $w\sim t$ and that $N_I(w)$ is $\{x_2\}$ or $\{x_1,x_2,x_3\}$.
+If $w\nsim t$, then $w\nsim x_3$ by (NN), as $|N_I(t)|=1$; so $\clP{x_3}{t}{u}{w}{v}$ \clne{$x_3u$, $x_3v$ as $x_3\in J$; $x_3w$; $tw$ by assumption; $tv$; $uv$}. Hence $w\sim t$.
+By (B2)(i), $w$ is adjacent to $x_1$ or to $x_2$. Consider $T=N_I(w)\cap\{x_1,x_2,x_3\}$.
+
+If $T=\{x_1\}$: $\clP{x_3}{t}{w}{v}{x_2}$ \clne{$x_3w$, $wx_2$ by the form of $T$; $x_3v$; $x_3x_2$; $tv$; $tx_2$}.
+
+If $T=\{x_1,x_3\}$: $\clCh{w}{x_1}{x_3}{v}{x_2}$ \clne{$x_1x_3$, $x_1x_2$, $x_3x_2$ as $I$ is independent; $x_1v$, $x_3v$ as $N_I(v)=\{x_2\}$; $wx_2$ by the form of $T$}.
+
+If $T=\{x_2,x_3\}$: $\clCh{w}{x_2}{x_3}{u}{x_1}$ \clne{$x_2x_3$, $x_2x_1$, $x_3x_1$ as $I$ is independent; $x_2u$, $x_3u$ as $N_I(u)=\{x_1\}$; $wx_1$ by the form of $T$}.
+
+If $T=\{x_1,x_2\}$: $\clCh{w}{x_1}{x_2}{t}{x_3}$ \clne{$x_1x_2$, $x_1x_3$, $x_2x_3$ as $I$ is independent; $x_1t$, $x_2t$ as $N_I(t)=\{x_3\}$; $wx_3$ by the form of $T$}.
+
+If $T=\{x_2\}$ and $w\sim x_4$ for some $x_4\in J\setminus\{x_3\}$: $\clCh{w}{x_2}{x_4}{u}{x_1}$ \clne{$x_2x_4$, $x_2x_1$, $x_4x_1$ as $I$ is independent; $x_2u$, $x_4u$ as $N_I(u)=\{x_1\}$; $wx_1$ by the form of $T$}.
+
+\noindent The remaining possibilities are $T=\{x_2\}$ with no further neighbour in $J$, i.e.\ $N_I(w)=\{x_2\}$, and $T=\{x_1,x_2,x_3\}$, i.e.\ $N_I(w)=\{x_1,x_2,x_3\}$ by (F1).
+In particular, \emph{every common neighbour of $u$ and $v$ in $H$ is adjacent to $x_2$ and to $t$.}
+
+Now fix a common neighbour $w\in H$ of $u$ and $v$, and apply (B3) to $v$: there is $z'\in H$ with $z'\sim v$ and $z'\nsim x_2$. By the statement just proved, $z'$ is not a common neighbour of $u$ and $v$; so $z'\nsim u$, and then $z'\nsim x_1$ by (B1).
+Hence $\emptyset\ne N_I(z')\subseteq J$. Note $z'\ne t$ (as $t\nsim v$) and $z'\ne w$.
+If $z'$ had two neighbours $x_k,x_l\in J$, then $\clCh{z'}{x_k}{x_l}{v}{x_2}$ \clne{$x_kx_l$, $x_kx_2$, $x_lx_2$ as $I$ is independent; $x_kv$, $x_lv$ as $N_I(v)=\{x_2\}$; $z'x_2$}. So $N_I(z')=\{x_k\}$ with $x_k\in J$.
+Moreover $z'\sim w$: otherwise $w\nsim x_k$ by (NN), and $\clP{x_k}{z'}{v}{w}{u}$ \clne{$x_kv$, $x_ku$ as $x_k\in J$; $x_kw$; $z'w$ by assumption; $z'u$; $vu$}.
+
+If $x_k=x_3$: then $N_I(z')=N_I(t)=\{x_3\}$, so $z'\sim t$ by (NN); but then $\clP{x_1}{u}{t}{z'}{v}$ \clne{$x_1t$ by the assumption on $t$; $x_1z'$; $x_1v$; $uz'$; $uv$; $tv$}.
+
+If $x_k=x_4\ne x_3$ and $N_I(w)=\{x_2\}$: if $z'\nsim t$, then $\clP{x_4}{z'}{w}{t}{x_3}$ \clne{$x_4w$, $wx_3$ as $N_I(w)=\{x_2\}$; $x_4t$ as $N_I(t)=\{x_3\}$; $x_4x_3$; $z't$ by assumption; $z'x_3$ as $N_I(z')=\{x_4\}$};
+and if $z'\sim t$, then $\clP{x_4}{z'}{t}{u}{x_1}$ \clne{$x_4t$ as $N_I(t)=\{x_3\}$; $x_4u$; $x_4x_1$; $z'u$; $z'x_1$; $tx_1$}.
+
+If $x_k=x_4\ne x_3$ and $N_I(w)=\{x_1,x_2,x_3\}$: $\clCh{w}{x_1}{x_2}{z'}{x_4}$ \clne{$x_1x_2$, $x_1x_4$, $x_2x_4$ as $I$ is independent; $x_1z'$, $x_2z'$ as $N_I(z')=\{x_4\}$; $wx_4$}.
+
+\noindent All cases are contradictory, which proves Claim~1.
+
+\smallskip\noindent\emph{Claim 2. There is $z\in H$ with $z\sim u$, $z\sim v$ and $N_I(z)=\{x_2\}$; and \textup{(}applying $\sigma$\textup{)} there is $z^{*}\in H$ with $z^{*}\sim u$, $z^{*}\sim v$ and $N_I(z^{*})=\{x_1\}$.}
+By (B3) applied to $u$ there is $z\in H$ with $z\sim u$ and $z\nsim x_1$. If $z\nsim v$, then $z\nsim x_2$ by (B1), so $N_I(z)\subseteq J$ and $z\in H_J$ by (F1), contradicting Claim~1. So $z\sim v$.
+By (B2)(i), $z\sim x_2$. If $z\sim x_k$ for some $x_k\in J$, then $\clCh{z}{x_2}{x_k}{u}{x_1}$ \clne{$x_2x_k$, $x_2x_1$, $x_kx_1$ as $I$ is independent; $x_2u$, $x_ku$ as $N_I(u)=\{x_1\}$; $zx_1$}. So $N_I(z)=\{x_2\}$.
+
+\smallskip\noindent\emph{Claim 3. There is no $t\in H_J$ with $t\sim u$, $t\nsim v$ and $t\sim x_1$.}
+Suppose $t$ is such a vertex, let $x_3\in N_I(t)\cap J$, and let $z$ be as in Claim~2; $z\ne t$ as $z\sim v$. By (B1), $t\nsim x_2$.
+If $t\nsim z$: $\clP{x_3}{t}{u}{z}{v}$ \clne{$x_3u$, $x_3v$ as $x_3\in J$; $x_3z$ as $N_I(z)=\{x_2\}$; $tz$ by assumption; $tv$; $uv$}.
+If $t\sim z$: $\clCh{t}{x_3}{x_1}{z}{x_2}$ \clne{$x_3x_1$, $x_3x_2$, $x_1x_2$ as $I$ is independent; $x_3z$, $x_1z$ as $N_I(z)=\{x_2\}$; $tx_2$}.
+
+\smallskip\noindent\emph{Claim 4. $W$ is a module.} This contradicts primeness, since $\{u,v,x_1,x_2\}\subseteq W$ and $W\cap J=\emptyset$ give $4\le|W|<|V(G)|$.
+
+The vertices outside $W$ are those of $J$ and of $H_J$. A vertex of $J$ is anticomplete to $W$: it is non-adjacent to $x_1,x_2$, and to every $y\in H\cap W$ because $N_I(y)\subseteq\{x_1,x_2\}$.
+Let $t\in H_J$ and $x_3\in N_I(t)\cap J$. By Claims~1 and~3, the case $t\sim u$, $t\nsim v$ does not occur, and by $\sigma$ neither does $t\sim v$, $t\nsim u$. So $t$ is adjacent to both or to neither of $u,v$.
+
+\emph{Let $t\sim u$ and $t\sim v$.} Then $t\sim x_2$: otherwise $t\sim x_1$ by (B2)(i), and $\clCh{t}{x_1}{x_3}{v}{x_2}$ \clne{$x_1x_3$, $x_1x_2$, $x_3x_2$ as $I$ is independent; $x_1v$, $x_3v$ as $N_I(v)=\{x_2\}$; $tx_2$ by assumption}. By $\sigma$, also $t\sim x_1$.
+So $N_I(t)=\{x_1,x_2,x_3\}$ by (F1). For $y\in H\cap W$ we have $\emptyset\ne N_I(y)\subseteq\{x_1,x_2\}$, so $N_I(y)$ meets $N_I(t)$ and is different from it; by (NN), $t\sim y$. Hence $t$ is complete to $W$.
+
+\emph{Let $t\nsim u$ and $t\nsim v$.} By the first part of (B3), applied to $u$ and to $v$, we get $t\nsim x_1$ and $t\nsim x_2$.
+Let $z,z^{*}$ be as in Claim~2. Then $t\nsim z$: otherwise $\clCh{z}{u}{v}{t}{x_3}$ \clne{$uv$; $ut$, $vt$; $ux_3$, $vx_3$ as $x_3\in J$; $zx_3$ as $N_I(z)=\{x_2\}$}; and $t\nsim z^{*}$ by $\sigma$.
+Suppose $t\sim y$ for some $y\in H\cap W$; then $\emptyset\ne N_I(y)\subseteq\{x_1,x_2\}$, $y\nsim x_3$, and $y\notin\{u,v,z,z^{*}\}$.
+
+If $y\sim u$ and $y\sim v$: $\clCh{y}{u}{v}{t}{x_3}$ \clne{$uv$; $ut$, $vt$; $ux_3$, $vx_3$ as $x_3\in J$; $yx_3$}.
+
+If $y\nsim u$ and $y\nsim v$: by the first part of (B3), $y\nsim x_1$ and $y\nsim x_2$, contradicting $N_I(y)\ne\emptyset$.
+
+If $y\sim u$, $y\nsim v$ and $y\sim z$: $\clP{x_3}{t}{y}{z}{v}$ \clne{$x_3y$; $x_3z$ as $N_I(z)=\{x_2\}$; $x_3v$; $tz$ shown above; $tv$; $yv$}.
+
+If $y\sim u$, $y\nsim v$ and $y\nsim z$: $\clP{x_3}{t}{y}{u}{z}$ \clne{$x_3y$; $x_3u$; $x_3z$ as $N_I(z)=\{x_2\}$; $tu$; $tz$ shown above; $yz$ by assumption}.
+
+If $y\sim v$, $y\nsim u$: apply $\sigma$ to the last two cases, that is, $\clP{x_3}{t}{y}{z^{*}}{u}$ if $y\sim z^{*}$ \clne{$x_3y$; $x_3z^{*}$ as $N_I(z^{*})=\{x_1\}$; $x_3u$; $tz^{*}$; $tu$; $yu$}, and $\clP{x_3}{t}{y}{v}{z^{*}}$ if $y\nsim z^{*}$ \clne{$x_3y$; $x_3v$; $x_3z^{*}$; $tv$; $tz^{*}$; $yz^{*}$}.
+
+\noindent So $t$ has no neighbour in $H\cap W$, and $t\nsim x_1,x_2$: $t$ is anticomplete to $W$.
+
+This proves Claim~4, finishes Subcase~III, and completes Step~4.
+
+\subsubsection*{Step 5: conclusion}
+By Steps 3 and 4, any two non-adjacent vertices of $H$ have the same neighbours in $I$.
+Suppose $H$ is not a clique, and let $M$ be a co-component of $H$ with $|M|\ge 2$. Then $2\le|M|\le|H|<|V(G)|$, so $M$ is not a module, and some vertex $t\notin M$ has both a neighbour and a non-neighbour in $M$.
+Vertices of $H\setminus M$ are complete to $M$ by (Co1), so $t\in I$. By (Co2) there are $p,q\in M$ with $p\nsim q$, $t\sim p$ and $t\nsim q$; then $N_I(p)\ne N_I(q)$, a contradiction.
+Hence $H$ is a clique and $G$ is a split graph. This proves Proposition~\ref{lem:cl-primesplit}. \qed
+
+\status{Proposition~\ref{lem:cl-primesplit} and the four lemmas of Subsection~\ref{sec:cl-c5} are proved by hand; every configuration was re-derived for this write-up.
+As a control, the statements of Lemmas~\ref{lem:cl-c5-three}--\ref{lem:cl-c5-dom} and of Proposition~\ref{lem:cl-primesplit} were tested by computer on all $38{,}757$ connected graphs with $\tree\le 4$ on $5$ to $10$ vertices (program \texttt{check\_kappa2.py}).
+For the proposition itself this is a weak test: only six of these graphs are prime with $\alpha\ge 4$, and Steps~3 and~4, being arguments by contradiction, are not exercised by them at all.
+For this reason the intermediate statements of Steps~2--4 that do not depend on primeness were tested separately on the $767$ connected graphs with $\tree\le 4$ and $\alpha\ge 4$ on at most $10$ vertices, for every admissible choice of $I$ (program \texttt{check\_steps.py}):
+(F1), (F2), (N1)--(N3); statements (a)--(d) of Step~3 and the two module conclusions of its subcases ($1{,}192$ nested pairs);
+and, for those $I$ without a nested pair, (B1), (B2), the first part of (B3), and the conclusions of Subcases~I--III of Step~4 in the form ``if the vertices $z$ provided by (B3) exist, then the contradiction or the module arises'' ($4{,}587$ disjoint pairs). No failure was found.
+The coverage is uneven: Claim~1 of Subcase~III was exercised by $166$ instances, but Claims~2, 3 and~4 of that subcase only by $6$, $6$ and $3$ instances, so that part rests essentially on the hand proof.
+Finally, a script (\texttt{check\_configs.py}) confirms that for each of the $95$ configurations $\mathsf{P}[\cdot]$, $\mathsf{Ch}[\cdot]$, $\mathsf{K}[\cdot]$ asserted in this section the list of non-edges given in the text consists of exactly the six required pairs; it does not check the reasons.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Proof of Theorem~\ref{lem:cl-kappa2}}\label{sec:cl-proofA}
+
+We use the Chv\'atal--Erd\H{o}s theorem \cite{ce} in the following form: \emph{every graph $F$ with $\alpha(F)\le\kappa(F)+1$ is traceable}.
+
+Suppose that Theorem~\ref{lem:cl-kappa2} is false. Among all graphs with $\kappa\ge 2$ and $\tree\le 4$ that are not traceable, let $G$ be one with the smallest number $n$ of vertices and, subject to this, with the largest number of edges. We derive a contradiction in five claims.
+By the Chv\'atal--Erd\H{o}s theorem, $\alpha(G)\ge\kappa(G)+2$, so
+\begin{equation}\label{eq:cl-alpha4}
+\alpha(G)\ge 4,\qquad\text{in particular } n\ge 5 .
+\end{equation}
+Moreover \emph{$G$ has no vertex adjacent to all other vertices}: if $u$ were such a vertex and $\{a,b,d,e\}$ an independent set, then $u\notin\{a,b,d,e\}$ and $\clK{u}{a}{b}{d}{e}$ \clne{$ab$, $ad$, $ae$, $bd$, $be$, $de$ as the set is independent}.
+We also note that for a graph with at least three vertices the condition $\kappa\ge 2$ means that the graph remains connected after the deletion of any set of at most one vertex.
+
+\begin{claim}\label{lem:cl-A1}
+Every proper module of $G$ is a clique.
+\end{claim}
+
+\begin{proof}
+Suppose that $M\ne V(G)$ is a module that is not a clique, and let $u,v\in M$ with $u\nsim v$. Let $N$ be the set of vertices outside $M$ that are complete to $M$ and $R=V(G)\setminus(M\cup N)$; as $M$ is a module, $R$ is anticomplete to $M$.
+
+\emph{(1) $R\ne\emptyset$.} Suppose $R=\emptyset$. Then $N\ne\emptyset$ and $M$ is complete to $N$, so an independent set of $G$ lies inside $M$ or inside $N$.
+An independent set $\{a,b,d,e\}\subseteq M$ and a vertex $c\in N$ would give $\clK{c}{a}{b}{d}{e}$ \clne{$ab$, $ad$, $ae$, $bd$, $be$, $de$ as the set is independent}, and likewise for an independent set of four vertices in $N$ and a vertex $c\in M$.
+So $\alpha(G)\le 3$, contradicting \eqref{eq:cl-alpha4}.
+
+\emph{(2) $\alpha(G[M])\le 2$.} Since $G$ is connected and $R$ is anticomplete to $M$, there are $c\in N$ and $r\in R$ with $c\sim r$.
+If $\{a_1,a_2,a_3\}\subseteq M$ were independent, then $\clK{c}{r}{a_1}{a_2}{a_3}$ \clne{$ra_1$, $ra_2$, $ra_3$ as $R$ is anticomplete to $M$; $a_1a_2$, $a_1a_3$, $a_2a_3$}.
+
+\emph{(3) For non-adjacent $a,b\in M$ we have $d_M(a)+d_M(b)\ge|M|-2$}, because by (2) every vertex of $M\setminus\{a,b\}$ is adjacent to $a$ or to $b$.
+
+\emph{(4) Every component $Q$ of $G[R]$ is a clique; every vertex of $N$ with a neighbour in $Q$ is complete to $Q$ and has no neighbour in $R\setminus Q$.}
+Fix $c\in N$. The set $N(c)\cap R$ is a clique: if $r_1,r_2\in N(c)\cap R$ and $r_1\nsim r_2$, then $\clK{c}{u}{v}{r_1}{r_2}$ \clne{$uv$; $ur_1$, $ur_2$, $vr_1$, $vr_2$ as $R$ is anticomplete to $M$; $r_1r_2$}.
+No vertex $r\in N(c)\cap R$ has a neighbour $r'\in R\setminus N(c)$: otherwise $\clCh{c}{u}{v}{r}{r'}$ \clne{$uv$; $ur$, $ur'$, $vr$, $vr'$ as $R$ is anticomplete to $M$; $cr'$}.
+So $N(c)\cap R$ is a clique and a union of components of $G[R]$; that is, it is empty or a single component of $G[R]$, which is a clique.
+Finally every component $Q$ of $G[R]$ has a neighbour outside $Q$ (as $G$ is connected); this neighbour is not in $R$ and not in $M$, so it is some $c\in N$, and then $Q=N(c)\cap R$. This proves (4).
+
+\emph{(5) Every component of $G[R]$ is a single vertex.} Let $Q$ be a component of $G[R]$ with $|Q|\ge 2$, and let $N(Q)$ be the set of vertices outside $Q$ with a neighbour in $Q$; as just noted, $N(Q)\subseteq N$.
+By (4), $Q$ is a clique and $N(Q)$ is complete to $Q$. Every vertex of $N(Q)$ is adjacent to $u\in M$, and $u\notin Q$; so $N(Q)$ lies in one component of $G-Q$.
+By Lemma~\ref{lem:cl-twin} (recall $n\ge 5$), for $x'\in Q$ the graph $G-x'$ satisfies $\kappa(G-x')\ge 2$; also $\tree(G-x')\le 4$. By the minimality of $n$, $G-x'$ is traceable, and then $G$ is traceable by Lemma~\ref{lem:cl-twin}, a contradiction.
+
+By (4) and (5), $R$ is an independent set, each $r\in R$ has all its neighbours in $N$, and the sets $N(r)$, $r\in R$, are pairwise disjoint. Since $d(r)\ge\kappa(G)\ge 2$,
+\begin{equation}\label{eq:cl-NR}
+|N|\ge 2|R|.
+\end{equation}
+
+\emph{(6) The contradiction.} Let $a,b\in M$ with $a\nsim b$. Since $d(a)=d_M(a)+|N|$, $d(b)=d_M(b)+|N|$ and $n=|M|+|N|+|R|$, (3), \eqref{eq:cl-NR} and (1) give
+\[
+d(a)+d(b)-n\ \ge\ 2|N|+|M|-2-\bigl(|M|+|N|+|R|\bigr)=|N|-|R|-2\ \ge\ |R|-2\ \ge\ -1 .
+\]
+Let $a_1b_1,\dots,a_qb_q$ be the non-adjacent pairs of $G$ inside $M$ ($q\ge 1$), and let $G_0=G$ and $G_i=G_{i-1}+a_ib_i$; so in $G^{*}=G_q$ the set $M$ is a clique, and $G^{*}$ differs from $G$ only in edges inside $M$.
+Degrees do not decrease when edges are added, so $d_{G_{i-1}}(a_i)+d_{G_{i-1}}(b_i)\ge d_G(a_i)+d_G(b_i)\ge n-1$. If $G^{*}$ were traceable, Lemma~\ref{lem:cl-closure} applied successively to $G_{q-1},G_{q-2},\dots,G_0$ would show that $G$ is traceable. So $G^{*}$ is not traceable.
+Clearly $\kappa(G^{*})\ge 2$, since $G$ is a spanning subgraph of $G^{*}$.
+We show $\tree(G^{*})\le 4$. Let $T\subseteq V(G)$ induce a tree in $G^{*}$. If $|T\cap M|\le 1$, then $G^{*}[T]=G[T]$ and $|T|\le 4$.
+If $|T\cap M|\ge 2$, then $|T\cap M|=2$ and $T\cap N=\emptyset$, because $M$ is a clique of $G^{*}$ complete to $N$ and a tree has no triangle. Then $T\subseteq M\cup R$; as there is no edge between $M$ and $R$ in $G^{*}$ and $G^{*}[T]$ is connected, $T\subseteq M$ and $|T|=2$.
+Thus $G^{*}$ is a non-traceable graph with $\kappa\ge 2$, $\tree\le 4$, $n$ vertices and more edges than $G$, contradicting the choice of $G$.
+\end{proof}
+
+\begin{claim}\label{lem:cl-A2}
+The inclusion-maximal proper modules of $G$ form a partition $M_1,\dots,M_p$ of $V(G)$ into cliques, and any two of them are either complete or anticomplete to each other.
+If $v_i\in M_i$ for $1\le i\le p$, then $G_0=G[\{v_1,\dots,v_p\}]$ is a prime connected graph with $\tree(G_0)\le 4$ and $\alpha(G_0)\ge 4$.
+\end{claim}
+
+\begin{proof}
+Every vertex lies in a proper module (itself, as $n\ge 2$), hence in a maximal one, and all proper modules are cliques by Claim~\ref{lem:cl-A1}.
+
+\emph{Two distinct maximal proper modules $M,M'$ are disjoint.} Suppose $w\in M\cap M'$. Then $M\cup M'$ is a module: a vertex outside $M\cup M'$ that is adjacent to $w$ is complete to $M$ and to $M'$, and one that is not adjacent to $w$ is anticomplete to both.
+Since $M\cup M'$ properly contains $M$, maximality gives $M\cup M'=V(G)$. As $M$ and $M'$ are cliques containing $w$, the vertex $w$ is adjacent to all other vertices of $G$, which we have excluded.
+
+\emph{Two distinct maximal proper modules $M,M'$ are complete or anticomplete to each other.} If some $y\in M'$ has a neighbour in $M$, then $y$ is complete to $M$, as $M$ is a module; then every $x\in M$ has the neighbour $y$ in $M'$, so $x$ is complete to $M'$, as $M'$ is a module.
+
+So we have a partition $M_1,\dots,M_p$ as stated, and for $i\ne j$: $v_i\sim v_j$ if and only if $M_i$ is complete to $M_j$, and $v_i\nsim v_j$ if and only if $M_i$ is anticomplete to $M_j$.
+For $x\in V(G)$ let $\rho(x)=v_i$ where $x\in M_i$. If $x\sim y$, then $\rho(x)=\rho(y)$ or $\rho(x)\sim\rho(y)$; and if $x\nsim y$, then $x,y$ lie in different sets $M_i$ (these are cliques) and $\rho(x)\nsim\rho(y)$.
+
+\emph{$G_0$ is connected:} $\rho$ maps a path of $G$ from $v_i$ to $v_j$ to a walk of $G_0$ from $v_i$ to $v_j$.
+\emph{$\tree(G_0)\le 4$:} $G_0$ is an induced subgraph of $G$.
+\emph{$\alpha(G_0)\ge 4$:} by \eqref{eq:cl-alpha4} $G$ has an independent set of four vertices, and $\rho$ maps it injectively to an independent set of $G_0$.
+\emph{$G_0$ is prime:} let $S_0$ be a module of $G_0$ with $2\le|S_0|<p$, and let $M^{*}=\bigcup_{v_i\in S_0}M_i$. A vertex $x\notin M^{*}$ lies in some $M_j$ with $v_j\notin S_0$; $v_j$ is complete or anticomplete to $S_0$, so $M_j$, and in particular $x$, is complete or anticomplete to $M^{*}$.
+So $M^{*}$ is a proper module of $G$ which properly contains some $M_i$, contradicting the maximality of $M_i$.
+\end{proof}
+
+\begin{claim}\label{lem:cl-A3}
+$G$ is a split graph: $V(G)=K\cup I$ with $K$ a clique, $I$ an independent set, $K\cap I=\emptyset$ and $|I|\ge 4$. Moreover
+\begin{itemize}
+\item[\textup{(S1)}] $d_K(x)=d(x)\ge 2$ for every $x\in I$;
+\item[\textup{(S2)}] $d_I(u)\le 3$ for every $u\in K$;
+\item[\textup{(S3)}] $|N_I(u)\symdiff N_I(v)|\le 2$ for all distinct $u,v\in K$.
+\end{itemize}
+\end{claim}
+
+\begin{proof}
+Let $M_1,\dots,M_p$, $v_1,\dots,v_p$ and $G_0$ be as in Claim~\ref{lem:cl-A2}. By Proposition~\ref{lem:cl-primesplit}, $V(G_0)=K_0\cup J_0$ with $K_0$ a clique, $J_0$ a maximum independent set of $G_0$, and $K_0\cap J_0=\emptyset$; so $|J_0|=\alpha(G_0)\ge 4$.
+Let $K=\bigcup_{v_i\in K_0}M_i$ and $I=\bigcup_{v_i\in J_0}M_i$. By Claim~\ref{lem:cl-A2}, $K$ is a clique (the $M_i$ are cliques, pairwise complete for $v_i\in K_0$), and the cliques $M_i$ with $v_i\in J_0$ are pairwise anticomplete.
+
+We show $|M_i|=1$ for every $v_i\in J_0$; then $I$ is independent with $|I|=|J_0|\ge 4$.
+Let $v_i\in J_0$ and $Q=M_i$, and suppose $|Q|\ge 2$. The set $N(Q)$ of vertices outside $Q$ with a neighbour in $Q$ is contained in $K$, and is complete to $Q$ because $Q$ is a module. As $K$ is a clique, $N(Q)$ lies in one component of $G-Q$.
+By Lemma~\ref{lem:cl-twin}, for $x'\in Q$ we have $\kappa(G-x')\ge 2$, and $\tree(G-x')\le 4$; by the minimality of $n$, $G-x'$ is traceable, hence so is $G$ by Lemma~\ref{lem:cl-twin}, a contradiction.
+
+(S1): the neighbours of $x\in I$ lie in $K$, and $d(x)\ge\kappa(G)\ge 2$.
+(S2): four neighbours $a,b,d,e\in I$ of $u\in K$ would give $\clK{u}{a}{b}{d}{e}$ \clne{$ab$, $ad$, $ae$, $bd$, $be$, $de$ as $I$ is independent}.
+(S3): let $u,v\in K$ be distinct and $D=N_I(u)\symdiff N_I(v)$. Then $\{u,v\}\cup D$ induces a tree: $u\sim v$, every vertex of $D$ is adjacent to exactly one of $u,v$, and $D\subseteq I$ is independent. Hence $2+|D|\le 4$.
+\end{proof}
+
+From now on $K$ and $I$ are as in Claim~\ref{lem:cl-A3}.
+
+\begin{claim}\label{lem:cl-A4}
+Any two vertices of $I$ have a common neighbour, and $|I|=4$.
+\end{claim}
+
+\begin{proof}
+Suppose that $y_1,y_2\in I$ have no common neighbour, and let $N_1=N(y_1)$, $N_2=N(y_2)$; these are disjoint subsets of $K$ with at least two elements each, by (S1).
+For $u\in N_1$ and $v\in N_2$ we have $y_1,y_2\in N_I(u)\symdiff N_I(v)$, so by (S3) $N_I(u)\symdiff N_I(v)=\{y_1,y_2\}$, i.e.\ $N_I(u)\setminus\{y_1\}=N_I(v)\setminus\{y_2\}$.
+Fixing $v$ and varying $u$, and vice versa, we see that there is a set $C\subseteq I\setminus\{y_1,y_2\}$ with
+\[
+N_I(u)=C\cup\{y_1\}\ \text{ for all }u\in N_1,\qquad N_I(v)=C\cup\{y_2\}\ \text{ for all }v\in N_2 .
+\]
+Let $a_1,b_1\in N_1$ be distinct. Then
+\begin{equation}\label{eq:cl-petal}
+N(a_1)\setminus\{y_1\}=(K\setminus\{a_1\})\cup C\ \subseteq\ N[b_1],\qquad N(y_1)=N_1\subseteq K\subseteq N[b_1].
+\end{equation}
+Let $G'=G-\{y_1,a_1\}$. It has $n-2\ge 3$ vertices and $\tree(G')\le 4$. We show $\kappa(G')\ge 2$. Suppose $A\subseteq V(G')$, $|A|\le 1$, and $G'-A$ is disconnected.
+
+If $b_1\notin A$, let $X$ be the vertex set of the component of $G'-A$ containing $b_1$. By \eqref{eq:cl-petal}, in $G-A$ every neighbour of $a_1$ or of $y_1$, other than $a_1,y_1$ themselves, is $b_1$ or a neighbour of $b_1$, hence lies in $X$.
+So $X\cup\{a_1,y_1\}$ is the vertex set of a component of $G-A$ and the other components of $G'-A$ are components of $G-A$. Thus $G-A$ is disconnected, contradicting $\kappa(G)\ge 2$.
+
+If $A=\{b_1\}$, let $v\in N_2$. We have $N_{G'}(b_1)=(K\setminus\{a_1,b_1\})\cup C$, and every vertex of this set is $v$ or a neighbour of $v$, as $K$ is a clique and $C\subseteq N_I(v)$.
+So all neighbours of $b_1$ in $G'$ lie in one component of $G'-b_1$; as $G'-b_1$ is disconnected, so is $G'$. The previous paragraph, applied with $A=\emptyset$, shows that $G$ is disconnected, a contradiction.
+
+Hence $\kappa(G')\ge 2$, and by the minimality of $n$, $G'$ has a Hamiltonian path $P'$. Let $z$ be a vertex consecutive to $b_1$ on $P'$. Then $z\in N_{G'}(b_1)=(K\setminus\{a_1,b_1\})\cup C\subseteq N(a_1)$.
+Replacing the edge $b_1z$ of $P'$ by the path $b_1\,y_1\,a_1\,z$ gives a Hamiltonian path of $G$, a contradiction. So any two vertices of $I$ have a common neighbour.
+
+Now suppose $|I|\ge 5$. Choose $u_0\in K$ with $d_I(u_0)$ maximum and let $C_0=N_I(u_0)$; by (S2), $|I\setminus C_0|\ge 2$. Let $y_1,y_2\in I\setminus C_0$ be distinct and let $v$ be a common neighbour of $y_1,y_2$; then $v\in K\setminus\{u_0\}$ and $|N_I(v)\setminus C_0|\ge 2$.
+By the choice of $u_0$, $|N_I(v)|\le|C_0|$, hence $|C_0\setminus N_I(v)|\ge|N_I(v)\setminus C_0|\ge 2$ and $|N_I(u_0)\symdiff N_I(v)|\ge 4$, contradicting (S3). So $|I|=4$.
+\end{proof}
+
+\begin{claim}\label{lem:cl-A5}
+$G$ is traceable.
+\end{claim}
+
+\begin{proof}
+Write $I=\{x_1,x_2,x_3,x_4\}$. Counting the edges between $K$ and $I$ with (S1) and (S2) gives $8\le\sum_{u\in K}d_I(u)\le 3|K|$, so $|K|\ge 3$.
+Recall that any ordering of a subset of the clique $K$ is a path.
+
+\emph{Case $|K|=3$.} Let $K=\{u_1,u_2,u_3\}$. Since $\sum_{u\in K}d_I(u)\ge 8$ and each term is at most $3$, two of the terms equal $3$, say $d_I(u_1)=d_I(u_2)=3$.
+By (S1) each vertex of $I$ has at most one non-neighbour in $K$. So the non-neighbour of $u_1$ in $I$ and that of $u_2$ are distinct; call them $x_1$ and $x_2$ respectively. Then $x_1,x_2\sim u_3$, $x_3,x_4\sim u_1,u_2$, and
+\[
+x_1\;u_3\;x_2\;u_1\;x_3\;u_2\;x_4
+\]
+is a Hamiltonian path of $G$.
+
+\emph{Case $|K|\ge 4$.} By Claim~\ref{lem:cl-A4} there are $u_1\in N(x_1)\cap N(x_2)$ and $u_2\in N(x_3)\cap N(x_4)$, and $u_1\ne u_2$ by (S2). Let $K'=K\setminus\{u_1,u_2\}$, so $|K'|\ge 2$, and let
+\[
+K'_{12}=\{w\in K' : w\sim x_1\text{ or }w\sim x_2\},\qquad K'_{34}=\{w\in K' : w\sim x_3\text{ or }w\sim x_4\}.
+\]
+Suppose there are distinct $w_1\in K'_{12}$ and $w_2\in K'_{34}$. Exchanging the names of $x_1,x_2$ and of $x_3,x_4$ if necessary, $w_1\sim x_2$ and $w_2\sim x_3$. Then
+\[
+x_1\;u_1\;x_2\;w_1\;\cdots\;w_2\;x_3\;u_2\;x_4,
+\]
+where the dots stand for the vertices of $K'\setminus\{w_1,w_2\}$ in any order, is a Hamiltonian path of $G$. It remains to show that such $w_1,w_2$ exist.
+
+Suppose first that some $w_0\in K'$ has $d_I(w_0)=0$. By (S3), $d_I(u)=|N_I(u)\symdiff N_I(w_0)|\le 2$ for all $u\in K\setminus\{w_0\}$.
+By Claim~\ref{lem:cl-A4} there are $w_1\in N(x_1)\cap N(x_3)$ and $w_2\in N(x_2)\cap N(x_4)$; then $N_I(w_1)=\{x_1,x_3\}$ and $N_I(w_2)=\{x_2,x_4\}$, while $N_I(u_1)=\{x_1,x_2\}$ and $N_I(u_2)=\{x_3,x_4\}$.
+So $w_1,w_2$ are distinct vertices of $K'$ with $w_1\in K'_{12}$ and $w_2\in K'_{34}$, as required.
+
+Suppose now that $d_I(w)\ge 1$ for all $w\in K'$, i.e.\ $K'=K'_{12}\cup K'_{34}$, and that there are no distinct $w_1\in K'_{12}$, $w_2\in K'_{34}$.
+If both $K'_{12}$ and $K'_{34}$ were non-empty, they would be equal to the same one-element set, and $|K'|=1$. So one of them is empty; by the symmetry between $(x_1,x_2,u_1)$ and $(x_3,x_4,u_2)$ let $K'_{34}=\emptyset$.
+Then $N(x_3)$ and $N(x_4)$ are contained in $\{u_1,u_2\}$, so by (S1) both are equal to $\{u_1,u_2\}$, and $u_1$ is adjacent to $x_1,x_2,x_3,x_4$, contradicting (S2).
+\end{proof}
+
+Claim~\ref{lem:cl-A5} contradicts the choice of $G$. This proves Theorem~\ref{lem:cl-kappa2}. \qed
+
+\status{Theorem~\ref{lem:cl-kappa2} is proved by hand, using only the Chv\'atal--Erd\H{o}s theorem from the literature. As a control, traceability was confirmed by computer for all $36{,}524$ graphs with $\kappa\ge 2$ and $\tree\le 4$ on $5$ to $10$ vertices (program \texttt{check\_kappa2.py}).
+The working notes contain a companion statement (``Theorem B'': $\kappa\ge 3$ and $\tree\le 4$ imply a Hamiltonian cycle) with a proof along the same lines; it is not needed for Theorem~\ref{thm:classes}, was not audited for this write-up, and is not included.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Bipartite graphs}\label{sec:cl-bip}
+
+We need the following classical degree condition, due to Moon and Moser \cite{moonmoser}. We include its short proof.
+
+\begin{lemma}[Moon--Moser]\label{lem:cl-moonmoser}
+Let $B$ be a bipartite graph with sides $X$ and $Y$, $|X|=|Y|=N\ge 2$, such that $d(x)+d(y)\ge N+1$ for all non-adjacent $x\in X$, $y\in Y$. Then $B$ has a Hamiltonian cycle.
+\end{lemma}
+
+\begin{proof}
+Suppose not. Add edges between $X$ and $Y$ to $B$ as long as the graph has no Hamiltonian cycle; the result is a bipartite graph $\widehat{B}\supseteq B$ on the same sides without a Hamiltonian cycle such that adding any further edge between $X$ and $Y$ creates one.
+Since $K_{N,N}$ is Hamiltonian for $N\ge 2$, there are non-adjacent $x\in X$, $y\in Y$ in $\widehat{B}$. They are non-adjacent in $B$ as well, and degrees in $\widehat{B}$ are at least those in $B$, so $d_{\widehat{B}}(x)+d_{\widehat{B}}(y)\ge N+1$.
+The graph $\widehat{B}+xy$ has a Hamiltonian cycle, which contains $xy$; deleting $xy$ gives a Hamiltonian path of $\widehat{B}$,
+\[
+x=u_1,\ y_1,\ u_2,\ y_2,\ \dots,\ u_N,\ y_N=y,\qquad u_i\in X,\ y_i\in Y .
+\]
+For no $i\in\{1,\dots,N\}$ do we have both $u_1\sim y_i$ and $u_i\sim y_N$ in $\widehat{B}$: for $i=1$ and $i=N$ because $u_1\nsim y_N$, and for $2\le i\le N-1$ because
+\[
+u_1\,y_1\,u_2\cdots y_{i-1}\,u_i\ y_N\,u_N\,y_{N-1}\cdots u_{i+1}\,y_i\ u_1
+\]
+would be a Hamiltonian cycle of $\widehat{B}$. Hence the sets $\{i: u_1\sim y_i\}$ and $\{i:u_i\sim y_N\}$ are disjoint subsets of $\{1,\dots,N\}$, of sizes $d_{\widehat{B}}(x)$ and $d_{\widehat{B}}(y)$, so $d_{\widehat{B}}(x)+d_{\widehat{B}}(y)\le N$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{lem:cl-bip}
+Let $B$ be a connected bipartite graph with $\tree(B)\le\kappa(B)+2$. Then $B$ is traceable.
+Moreover, if $\kappa=\kappa(B)\ge 2$ and the sides of $B$ have $h\le m$ vertices, then $m\le h+1$, $h\le 2\kappa-1$, every vertex has degree $\kappa$ or $\kappa+1$, and $B$ is Hamiltonian if $m=h$.
+\end{proposition}
+
+\begin{proof}
+If $\kappa\le 1$, then $B$ is traceable by Corollary~\ref{lem:cl-k01}. Let $\kappa\ge 2$, and let $H$ and $I$ be the sides of $B$ (they are determined, as $B$ is connected), with $h=|H|\le|I|=m$. For $u,v\in H$ write $\Delta(u,v)=|N(u)\symdiff N(v)|$.
+
+\emph{Step 1: $m\le h+1$.} The graph $B-H$ consists of $m$ isolated vertices, so $m=c(B-H)\le h+1$ by Theorem~\ref{thm:components}.
+
+\emph{Step 2: every vertex has degree $\kappa$ or $\kappa+1$; in particular $h\ge\kappa\ge 2$.} The minimum degree is at least $\kappa$. A vertex $w$ with $\kappa+2$ neighbours would, together with these neighbours, induce a star on $\kappa+3$ vertices, since the neighbours of $w$ lie in one side of $B$ and are pairwise non-adjacent.
+The neighbours of a vertex of $I$ lie in $H$, so $h\ge\kappa$.
+
+\emph{Step 3: any two vertices of $H$ have a common neighbour.} Suppose $u,v\in H$ have none, and let $w_0\,x_1\,w_1\,x_2\,w_2\cdots w_\ell$ be a shortest path from $u=w_0$ to $v=w_\ell$, with $w_i\in H$, $x_i\in I$; then $\ell\ge 2$.
+The vertices $w_0$ and $w_2$ have no common neighbour: for $\ell=2$ by assumption, and for $\ell>2$ because a common neighbour would give a shorter path from $u$ to $v$. Let
+\[
+L=\bigl(N(w_0)\cup N(w_2)\bigr)\setminus N(w_1).
+\]
+Since $N(w_0)\cap N(w_2)=\emptyset$, Step~2 gives $|L|\ge|N(w_0)|+|N(w_2)|-|N(w_1)|\ge 2\kappa-(\kappa+1)=\kappa-1$, and $x_1,x_2\notin L$ because $x_1,x_2\in N(w_1)$.
+The set $T=\{w_0,x_1,w_1,x_2,w_2\}\cup L$ induces a tree: $w_0\,x_1\,w_1\,x_2\,w_2$ is an induced path, being part of a shortest path; $L\cup\{x_1,x_2\}\subseteq I$ is independent; and every vertex of $L$ is non-adjacent to $w_1$ and adjacent to exactly one of $w_0,w_2$.
+So $B[T]$ is the path with $|L|$ pendant vertices attached at $w_0$ or $w_2$, a tree on $5+|L|\ge\kappa+4$ vertices, contradicting $\tree(B)\le\kappa+2$.
+
+\emph{Step 4: $\Delta(u,v)\le\kappa-1$ for all distinct $u,v\in H$.} Let $x$ be a common neighbour of $u$ and $v$ (Step 3). The set $\{x,u,v\}\cup(N(u)\symdiff N(v))$ induces a tree: $x$ is adjacent to $u$ and $v$; $u\nsim v$;
+every vertex of $N(u)\symdiff N(v)$ is adjacent to exactly one of $u,v$; and $\{x\}\cup(N(u)\symdiff N(v))\subseteq I$ is independent. Hence $3+\Delta(u,v)\le\kappa+2$.
+
+\emph{Step 5: $h\le 2\kappa-1$.} For $x\in I$ let $d_x=d(x)\in\{\kappa,\kappa+1\}$. A vertex $x\in I$ lies in $N(u)\symdiff N(v)$ for exactly $2d_x(h-d_x)$ ordered pairs $(u,v)$ of distinct vertices of $H$. With Step~4,
+\begin{equation}\label{eq:cl-plotkin}
+2\sum_{x\in I}d_x(h-d_x)=\sum_{(u,v)}\Delta(u,v)\le(\kappa-1)h(h-1).
+\end{equation}
+Suppose $h\ge 2\kappa+1$. Then $(\kappa+1)(h-\kappa-1)=\kappa(h-\kappa)+(h-2\kappa-1)\ge\kappa(h-\kappa)$, so $d_x(h-d_x)\ge\kappa(h-\kappa)$ for all $x\in I$. As $m\ge h$, \eqref{eq:cl-plotkin} gives $2h\kappa(h-\kappa)\le(\kappa-1)h(h-1)$, i.e.\
+$2\kappa h-2\kappa^2\le\kappa h-\kappa-h+1$, i.e.\ $(\kappa+1)h\le 2\kappa^2-\kappa+1$. But $(\kappa+1)h\ge(\kappa+1)(2\kappa+1)=2\kappa^2+3\kappa+1$, a contradiction.
+
+Suppose $h=2\kappa$. Then $d_x(h-d_x)$ is $\kappa^2$ or $(\kappa+1)(\kappa-1)=\kappa^2-1$, and $m\ge h=2\kappa$, so \eqref{eq:cl-plotkin} gives $4\kappa(\kappa^2-1)\le(\kappa-1)\,2\kappa\,(2\kappa-1)$, i.e.\ $2(\kappa+1)\le 2\kappa-1$, which is false.
+Hence $h\le 2\kappa-1$.
+
+\emph{Step 6: Hamiltonian path.} If $m=h$, then $N=h\ge 2$, and for non-adjacent $u\in H$, $x\in I$ we have $d(u)+d(x)\ge 2\kappa\ge h+1$ by Steps~2 and~5; so $B$ has a Hamiltonian cycle by Lemma~\ref{lem:cl-moonmoser}, and is traceable.
+If $m=h+1$, let $B^{+}$ be obtained from $B$ by adding a new vertex $u^{+}$ to the side $H$, adjacent to all vertices of $I$. Both sides of $B^{+}$ have $N=h+1\ge 3$ vertices.
+If $u\in H\cup\{u^{+}\}$ and $x\in I$ are non-adjacent in $B^{+}$, then $u\ne u^{+}$, $d_{B^{+}}(u)=d(u)\ge\kappa$ and $d_{B^{+}}(x)=d(x)+1\ge\kappa+1$, so $d_{B^{+}}(u)+d_{B^{+}}(x)\ge 2\kappa+1\ge h+2=N+1$ by Step~5.
+By Lemma~\ref{lem:cl-moonmoser}, $B^{+}$ has a Hamiltonian cycle; deleting $u^{+}$ from it leaves a Hamiltonian path of $B$.
+\end{proof}
+
+\begin{remark}\label{lem:cl-bipsmall}
+The connected bipartite graphs with $\tree\le 3$ are $K_1$, $K_2$, $P_3$ and $C_4=K_{2,2}$.
+Indeed, by Lemma~\ref{lem:cl-kappa1}(ii) each side of such a graph has at most two vertices; the connected bipartite graphs on at most four vertices are $K_1$, $K_2$, $P_3$, $P_4$, $K_{1,3}$ and $C_4$; and $P_4$ and $K_{1,3}$ are trees on four vertices.
+Their connectivities are $0,1,1,2$. So the bipartite graphs satisfying the hypothesis with $\kappa\le 1$ are $K_1$, $K_2$ and $P_3$, while $C_4$ satisfies the hypothesis with $\kappa=2$ (with $h=m=2$ in Proposition~\ref{lem:cl-bip}).
+\end{remark}
+
+\status{Proposition~\ref{lem:cl-bip} is proved by hand from Theorem~\ref{thm:components}. The attribution of Lemma~\ref{lem:cl-moonmoser} to \cite{moonmoser} is from memory and has not been checked against the original; the lemma is proved in the text, so nothing depends on it (the same applies to the attribution of Lemma~\ref{lem:cl-closure} to \cite{bondychvatal} and of the line-graph theorem to \cite{zhan}). As a control, all its conclusions were confirmed by computer for the connected bipartite graphs on at most $11$ vertices that satisfy the hypothesis (there are $24$ of them among $30{,}614$; program \texttt{check\_bip.py}).}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Claw-free graphs}\label{sec:cl-claw}
+
+A graph is \emph{claw-free} if it has no induced $K_{1,3}$. For claw-free graphs the conjecture follows from Theorem~\ref{lem:cl-kappa2} and two theorems on Hamiltonian cycles in claw-free graphs, which we quote. A graph is called \emph{$k$-connected} if $\kappa(G)\ge k$.
+
+\begin{theorem}[\L uczak and Pfender \cite{luczakpfender}]\label{lem:cl-LP}
+Every $3$-connected claw-free graph with no induced $P_{11}$ is Hamiltonian.
+\end{theorem}
+
+\begin{theorem}[Ryj\'a\v{c}ek \cite{ryjacek}]\label{lem:cl-Ryj}
+Every $7$-connected claw-free graph is Hamiltonian.
+\end{theorem}
+
+Theorem~\ref{lem:cl-Ryj} is obtained in \cite{ryjacek} from the closure concept introduced there together with Zhan's theorem \cite{zhan} that $7$-connected line graphs are Hamiltonian.
+
+\begin{lemma}\label{lem:cl-clawpath}
+In a claw-free graph every induced tree is a path. Consequently, for a claw-free graph $G$, $\tree(G)$ is the largest number of vertices of an induced path of $G$.
+\end{lemma}
+
+\begin{proof}
+Let $T\subseteq V(G)$ induce a tree, and suppose that some $t\in T$ has three neighbours $a,b,c$ in $T$. Since $G[T]$ has no triangle, $a,b,c$ are pairwise non-adjacent, so $\{t,a,b,c\}$ induces a $K_{1,3}$ in $G$.
+Hence $G[T]$ is a tree with maximum degree at most two, i.e.\ a path.
+\end{proof}
+
+\begin{proposition}\label{lem:cl-clawfree}
+Let $G$ be a connected claw-free graph with $\tree(G)\le\kappa(G)+2$; equivalently, a connected claw-free graph with no induced path on $\kappa(G)+3$ vertices. Then $G$ is traceable, and Hamiltonian if $\kappa(G)\ge 3$.
+\end{proposition}
+
+\begin{proof}
+The two formulations of the hypothesis are equivalent by Lemma~\ref{lem:cl-clawpath} (an induced path on more than $\kappa+3$ vertices contains one on exactly $\kappa+3$). Let $\kappa=\kappa(G)$.
+If $\kappa\le 1$, $G$ is traceable by Corollary~\ref{lem:cl-k01}, and if $\kappa=2$, by Theorem~\ref{lem:cl-kappa2}; in neither case is claw-freeness needed.
+If $3\le\kappa\le 8$, then $G$ is $3$-connected and has no induced path on $\kappa+3\le 11$ vertices, hence no induced $P_{11}$; so $G$ is Hamiltonian by Theorem~\ref{lem:cl-LP}.
+If $\kappa\ge 9$, then $G$ is $7$-connected and Hamiltonian by Theorem~\ref{lem:cl-Ryj}.
+\end{proof}
+
+\status{Theorem~\ref{lem:cl-LP} is quoted from the abstract of \cite{luczakpfender}. Theorem~\ref{lem:cl-Ryj} is quoted from secondary sources; the original \cite{ryjacek} has not been consulted.
+For $\kappa\ge 3$ the proof of Proposition~\ref{lem:cl-clawfree} uses of the hypothesis only that there is no induced $P_{11}$ (for $\kappa\le 8$) or nothing at all (for $\kappa\ge 9$).}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Interval graphs}\label{sec:cl-interval}
+
+An \emph{interval graph} is the intersection graph of a finite family of intervals of the real line. A \emph{path cover} of a graph is a set of pairwise vertex-disjoint paths that together contain all vertices; its \emph{size} is the number of paths.
+So a graph is traceable if and only if it has a path cover of size one. The \emph{scattering number} of a graph $G$ that is not complete is
+\[
+\operatorname{sc}(G)=\max\{\,c(G-S)-|S| \;:\; S\subseteq V(G),\ c(G-S)\ge 2\,\},
+\]
+and $\operatorname{sc}(G)=-\infty$ if $G$ is complete.
+
+\begin{theorem}[Hung and Chang \cite{hungchang}; see {\cite[Theorem~1.1]{bfgkpp}}]\label{lem:cl-HC}
+Let $G$ be an interval graph and $k\ge 1$ an integer. Then $G$ has a path cover of size at most $k$ if and only if $\operatorname{sc}(G)\le k$.
+\end{theorem}
+
+\begin{proposition}\label{lem:cl-interval}
+Every interval graph $G$ that is connected and satisfies $\tree(G)\le\kappa(G)+2$ is traceable.
+\end{proposition}
+
+\begin{proof}
+If $G$ is complete it is traceable. Otherwise, by Theorem~\ref{thm:components}, $c(G-S)-|S|\le 1$ for every $S\subseteq V(G)$, so $\operatorname{sc}(G)\le 1$. By Theorem~\ref{lem:cl-HC} with $k=1$, $G$ has a path cover of size one, i.e.\ a Hamiltonian path.
+\end{proof}
+
+\begin{remark}\label{lem:cl-cocomp}
+The proof of Proposition~\ref{lem:cl-interval} uses of the class of interval graphs only that $\operatorname{sc}(G)\le 1$ implies traceability.
+In the literature the equivalence of Theorem~\ref{lem:cl-HC} is attributed, for the larger class of cocomparability graphs, to Deogun, Kratsch and Steiner \cite{dks}.
+If this attribution is accurate, then Proposition~\ref{lem:cl-interval} and its proof extend verbatim to cocomparability graphs, and Conjecture~199 holds for that class. We have not verified this statement from the original paper and therefore do not claim the extension.
+\end{remark}
+
+\status{Theorem~\ref{lem:cl-HC} is quoted as it is stated in \cite{bfgkpp} (Theorem~1.1 there), where it is attributed to \cite{hungchang}; the original \cite{hungchang} has not been consulted. Remark~\ref{lem:cl-cocomp} is unverified by design.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Proof of Theorem~\ref{thm:classes}}\label{sec:cl-assembly}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classes}]
+Let $G$ satisfy the hypothesis: $G$ is connected and $\tree(G)\le\kappa(G)+2$.
+If $\kappa(G)\le 1$, then $G$ is traceable by Corollary~\ref{lem:cl-k01}. If $\kappa(G)=2$, then $\tree(G)\le 4$ and $G$ is traceable by Theorem~\ref{lem:cl-kappa2}.
+If $G$ is bipartite, it is traceable by Proposition~\ref{lem:cl-bip}; if $G$ is claw-free, by Proposition~\ref{lem:cl-clawfree}; and if $G$ is an interval graph, by Proposition~\ref{lem:cl-interval}.
+\end{proof}
+
+\status{Dependencies of the four parts of Theorem~\ref{thm:classes}.
+$\kappa\le 2$: self-contained (Chv\'atal--Erd\H{o}s theorem only).
+Bipartite: Theorem~\ref{thm:components}.
+Claw-free: Theorem~\ref{lem:cl-kappa2} and the quoted Theorems~\ref{lem:cl-LP}, \ref{lem:cl-Ryj}; it does not use Theorem~\ref{thm:components}.
+Interval: Theorem~\ref{thm:components} and the quoted Theorem~\ref{lem:cl-HC}.}
+

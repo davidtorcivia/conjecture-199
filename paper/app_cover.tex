@@ -1,0 +1,67 @@
+\section{Details for Sections~\ref{sec:tools}--\ref{sec:cover}}\label{app:cover}
+
+\subsection{The values of \texorpdfstring{$B(k)$}{B(k)} and sharpness}
+
+\begin{lemma}[$=$ Lemma~\ref{lem:comp-B}]\label{lem:app-B}
+For every $k\ge1$, $B(k)=2k-3+\lfloor6/(k+2)\rfloor$ for even $k$ and $B(k)=2k-5+\lfloor16/(k+3)\rfloor$ for odd $k$, with the values listed in Lemma~\ref{lem:comp-B}.
+\end{lemma}
+
+\begin{proof}
+Since $(2k-3)(k+2)=2k^2+k-6$ and $(2k-5)(k+3)=2k^2+k-15$,
+\[
+\frac{2k^2+k}{k+2}=2k-3+\frac{6}{k+2},\qquad\frac{2k^2+k+1}{k+3}=2k-5+\frac{16}{k+3},
+\]
+and taking integer parts gives the formula. For even $k$, $\lfloor6/(k+2)\rfloor$ is $1$ for $k\in\{2,4\}$ and $0$ for $k\ge6$; for odd $k$, $\lfloor16/(k+3)\rfloor$ is $4,2,2$ for $k=1,3,5$, $1$ for $7\le k\le13$, and $0$ for $k\ge15$.
+\end{proof}
+
+\begin{example}\label{ex:app-split12}
+Let $G$ be the split graph consisting of the clique $\{c_1,\dots,c_5\}$, the independent set $\{x_1,\dots,x_7\}$, and the edges given by
+\[N(x_i)=\{c_1,\dots,c_5\}\setminus\{c_i\}\ (i\le5),\qquad N(x_6)=\{c_1,\dots,c_4\},\qquad N(x_7)=\{c_5\}.\]
+Then $\tree(G)=6$. With $k=4$, $S$ the clique, and the seven singletons $\{x_i\}$ as pieces, we get $\Xi=6\cdot4+1-4\cdot5=5$; by Lemma~\ref{lem:cover-sharp} this is the largest possible value for $k=4$.
+
+Indeed, an induced tree contains at most two clique vertices. With none it is a single vertex. With exactly one, $c_i$, its other vertices are independent neighbours of $c_i$, of which there are five (for $i\le4$: the $x_j$ with $j\le5$, $j\ne i$, and $x_6$; for $i=5$: $x_1,\dots,x_4,x_7$); this gives order at most $6$, attained. With two, $c_i,c_j$, every other vertex is adjacent to exactly one of them, and there are $2$ such vertices if $i,j\le4$ (namely $x_i,x_j$) and $4$ if $j=5$ (namely $x_i,x_5,x_6,x_7$); so the order is at most $6$.
+\end{example}
+
+\begin{proof}[Proof of Lemma~\ref{lem:cover-sharp}]
+We use Lemma~\ref{lem:comp-chain}. Let $(k,\iota,\Xi_0)$ be $(4,3,6)$ or $(5,4,7)$; then $\Xi_0=B(k)$, so it suffices to exclude $\Xi=\Xi_0$. Suppose $\Xi=\Xi_0$. By \eqref{eq:comp-d}, $a\ge\Xi_0$, and by \eqref{eq:comp-f}, $2(a-1)\le10$ for $k=4$ and $3(a-1)\le18$ for $k=5$; so $a=\Xi_0$. Then by \eqref{eq:comp-d} $\sigma_P=0$, i.e.\ $|N_S(P)|\le k$, for all $P$. The two ends of \eqref{eq:comp-e} are $(k+1)+(a-1)\iota$ and $k(k+1)$, and these are equal ($5+15=20$, $6+24=30$); so for every saturated $u$ all inequalities in \eqref{eq:comp-e} are equalities. Equality in the third gives $\sum_{P\in\mathcal{D}(u)}|N_S(P)|=k(k+1)$, so $|N_S(P)|=k$ for each of the $k+1$ members of $\mathcal{D}(u)$; equality in the second gives $a_P=|N_S(P)|=k$. Let $\mathcal{P}^*$ be the set of pieces lying in $\mathcal{D}(u)$ for some saturated $u$. Counting pairs $(u,P)$ with $u$ saturated and $P\in\mathcal{D}(u)$ gives $a(k+1)=\sum_{P\in\mathcal{P}^*}a_P=k|\mathcal{P}^*|$, that is $30=4|\mathcal{P}^*|$ or $42=5|\mathcal{P}^*|$, which is impossible.
+\end{proof}
+
+\subsection{Tight pairs}
+
+\begin{remark}\label{rem:cover-tight}
+Since $\delta\ge\delta^*$, Lemma~\ref{lem:ncstar} contains $\delta(S,T)\ge-2$, which by Lemma~\ref{lem:cover-plus}\ref{it:cover-plus2} is Tutte's condition for $G^+$ on the pairs $(S\cup\{\hat x\},T)$. The identity \eqref{eq:cover-tight} holds for every Hamiltonian path $Q$ and all disjoint $S,T$. Hence if $\delta^*(S,T)=-2$, every Hamiltonian path of $G$ contains all edges of $G$ inside $T$, has no edge inside $S$ and no end in $S$, and meets every component $C$ of $G-S-T$ with equality in \eqref{eq:cover-xy}.
+\end{remark}
+
+\subsection{The trees of Step 5 for \texorpdfstring{$k=3$}{k=3}}
+
+Table~\ref{tab:app-step5} lists, for each case of Step~5 of the proof of Proposition~\ref{prop:cover-2factor} for $k=3$, the six vertices, the five edges, and the reasons for the ten non-edges. In each row the six vertices are distinct (they lie in distinct sets among $S^*$, the $D_t$, and the remaining vertices $w_3$, $y$), and the five edges form a connected graph on them; so each set induces a tree of order $6$. Notation: (N1)--(N3) as in Step~4; (W) is \eqref{eq:cover-w3}; (H) is the hypothesis of the row; $y\not\sim t_3$ and the fact that $y$ has no neighbour in $D_1\cup D_2$ are shown in Case~(ii). In (A), (B), (C) the vertex $x_3\in D_3$ is a neighbour of $w_3$; in (C), $x_i\in D_i$; in (i), $y\in D_{t_6}$ with $t_6\notin\mathcal{D}(s_1)$. The vertices $t_1,t_2,t_3,t_4,t_5,x_3,x_i,y$ (in (i)) lie in pairwise different sets $D_t$ whenever they occur together, so are pairwise non-adjacent by (N1).
+
+\begin{table}[ht]
+\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{The six-vertex trees of Step 5.}\label{tab:app-step5}
+\begin{tabular}{@{}llll@{}}
+\toprule
+case & vertices & edges & non-edges (besides (N1)) \\
+\midrule
+(A) & $s_1,t_1,t_2,t_4,x_3,w_3$ & $s_1t_1,s_1t_2,s_1t_4,s_1x_3$ (N2); $x_3w_3$ & $w_3s_1,w_3t_4$ (H); $w_3t_1,w_3t_2$ (N3)\\
+(A$'$) & $s_2,t_1,t_2,t_5,x_3,w_3$ & $s_2t_1,s_2t_2,s_2t_5,s_2x_3$ (N2); $x_3w_3$ & $w_3s_2,w_3t_5$ (H); $w_3t_1,w_3t_2$ (N3)\\
+(B) & $s_3,t_1,t_2,t_j,w_3,x_3$ & $s_3t_1,s_3t_2,s_3t_j$ (N2); $s_3w_3$ (H); $w_3x_3$ & $w_3t_j$ (H); $w_3t_1,w_3t_2$ (N3); $x_3s_3$ (N2)\\
+(C) & $s_3,t_1,t_2,t_j,x_i,w_3$ & $s_3t_1,s_3t_2,s_3t_j,s_3x_i$ (N2); $x_iw_3$ & $w_3s_3,w_3t_j$ (H); $w_3t_1,w_3t_2$ (N3)\\
+(i) & $s_1,t_1,t_2,t_4,w_3,y$ & $s_1t_1,s_1t_2,s_1t_4$ (N2); $s_1w_3$ (W); $w_3y$ & $w_3t_1,w_3t_2,w_3t_4$ (W); $ys_1$ (N2)\\
+(ii-a) & $s_2,t_1,t_2,t_3,t_5,y$ & $s_2t_1,s_2t_2,s_2t_3,s_2t_5$ (N2); $s_2y$ (H) & $yt_5$ (H); $yt_3$; $yt_1,yt_2$\\
+(ii-b) & $s_2,t_1,t_2,t_5,w_3,y$ & $s_2t_1,s_2t_2,s_2t_5$ (N2); $s_2w_3$ (W); $w_3y$ & $ys_2,yt_5$ (H); $yt_1,yt_2$; $w_3t_1,w_3t_2,w_3t_5$ (W)\\
+(ii-c) & $t_3,w_3,y,s_3,t_1,t_2$ & $t_3w_3,w_3y$; $ys_3$ (H); $s_3t_1,s_3t_2$ (N2) & $t_3y$; $t_3s_3$ (N2); $w_3s_3,w_3t_1,w_3t_2$ (W); $yt_1,yt_2$\\
+(ii-d) & $s_3,t_5,y,w_3,t_1,t_2$ & $s_3t_5,s_3t_1,s_3t_2$ (N2); $t_5y$; $yw_3$ & $s_3y$ (H); $s_3w_3,w_3t_5,w_3t_1,w_3t_2$ (W); $yt_1,yt_2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Rows (ii-a), (ii-b) are the two cases of ``$y\sim t_5$'' in Case~(ii) ($y\not\sim t_5$ is the hypothesis); rows (ii-c), (ii-d) are the final two sets ($y\sim s_3$, resp.\ $y\not\sim s_3$; (ii-d) uses $y\sim t_5$). In rows (A), (A$'$), (B), (C) the hypothesis that $w_3$ has no neighbour in $D_4$, $D_5$, $D_j$, $D_j$ gives the non-edge to $t_4$, $t_5$, $t_j$, $t_j$; in rows (ii-a)--(ii-d), $x_3=t_3$; in rows (ii-a) and (ii-b), $y\not\sim t_5$ means that $y$ has no neighbour in $D_5$.
+
+\subsection{Even \texorpdfstring{$k$}{k}}
+
+\begin{remark}[What remains for even $\kappa$]\label{rem:cover-even}
+Let $k\ge4$ be even and let $G$ be $1$-tough with $\kappa(G)\ge k$, $\tree(G)\le k+2$ and no $2$-factor. Lemma~\ref{lem:cover-setup} does not use the parity of $k$, so \ref{it:cover-B5} gives $\Xi_k(S,\mathcal{P})\ge2k-3$; and $\Xi_k(S,\mathcal{P})\le B(k)=2k-3$ by Theorem~\ref{thm:piece} and Lemma~\ref{lem:comp-B} for $k\ge6$ and by Lemma~\ref{lem:cover-sharp} for $k=4$. So equality holds in \ref{it:cover-B5}. A member of $\mathcal{C}_0$ would add $k$, a second member of $\mathcal{C}_+$ at least $k-3\ge1$, and a member of $\mathcal{C}_+$ with $k_C\ge5$ at least $2k-5>k-3$. Hence $\mathcal{C}_0=\emptyset$; $\mathcal{C}_+$ consists of one component $C^*$, with $|C^*|\ge2$ and exactly three edges to $T$, ending in three different vertices of $T$ \ref{it:cover-T1}; $|T|=|S|+2$; and equality holds termwise in \eqref{eq:cover-Xi-lower}, so the three pieces $D_t$ attached to $C^*$ have exactly $k-1$ neighbours in $S$ and every other $D_t$ has at least $k$. We have not excluded this configuration. Counting incidences between saturated vertices and pieces does not seem to suffice: for $k=6$, the nine $7$-sets
+$\{0,1,2,4,5,8,10\}$, $\{0,3,4,5,6,9,10\}$, $\{0,1,3,5,7,8,9\}$, $\{2,3,5,7,8,9,10\}$, $\{1,3,4,6,7,8,10\}$, $\{0,2,6,7,8,9,10\}$, $\{0,2,3,4,5,6,7\}$, $\{1,4,5,6,7,9,10\}$, $\{1,2,3,4,6,8,9\}$
+of an $11$-set pairwise share at least $4=\iota(6)$ elements (three points lie in five of the sets and eight in six), so they are compatible with Lemma~\ref{lem:tools-saturated} as the sets $\mathcal{D}(u)$ of nine saturated vertices. Excluding the configuration would require an analysis of $C^*$ as in Steps~5 and~6 for $k=3$; since a $2$-factor of $G$ is not needed for a Hamiltonian path, we have not pursued this.
+\end{remark}

@@ -1,0 +1,8 @@
+== start A9x1 k=7
+UNSAT base=A9x1 k=7 n=26 after 331 iterations (9900 tree clauses, 0 other) 146s
+-- end A9x1 k=7 (finished or 900 s timeout)
+== start A4x2 k=5
+-- end A4x2 k=5 (finished or 900 s timeout)
+== start A2x5 k=6
+-- end A2x5 k=6 (finished or 900 s timeout)
+DONE

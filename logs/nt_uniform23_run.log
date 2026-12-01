@@ -1,0 +1,44 @@
+nt_uniform23.py  (python 3.9.6)
+==============================================================================
+1. (N1) on T_kappa, 13 <= kappa <= 22   [on the proof path]
+   kappa=12  |T|=  192  tuples failing (N1): 0   min g = 504 at (19, 0, 6, 6)   (kappa = 12 is covered by hand; informational)
+   kappa=13  |T|=  286  tuples failing (N1): 0   min g = 492 at (20, 0, 7, 7)
+   kappa=14  |T|=  410  tuples failing (N1): 0   min g = 588 at (22, 0, 7, 7)
+   kappa=15  |T|=  570  tuples failing (N1): 0   min g = 538 at (23, 0, 8, 8)
+   kappa=16  |T|=  772  tuples failing (N1): 0   min g = 640 at (25, 0, 8, 8)
+   kappa=17  |T|= 1023  tuples failing (N1): 0   min g = 542 at (26, 0, 9, 9)
+   kappa=18  |T|= 1330  tuples failing (N1): 0   min g = 648 at (28, 0, 9, 9)
+   kappa=19  |T|= 1701  tuples failing (N1): 0   min g = 492 at (29, 0, 10, 10)
+   kappa=20  |T|= 2144  tuples failing (N1): 0   min g = 600 at (31, 0, 10, 10)
+   kappa=21  |T|= 2668  tuples failing (N1): 0   min g = 376 at (32, 0, 11, 11)
+   kappa=22  |T|= 3282  tuples failing (N1): 0   min g = 484 at (34, 0, 11, 11)
+   total |T_kappa| for 13 <= kappa <= 22: 14186; every tuple satisfies (N1).
+==============================================================================
+2. Case B (sigma = 4) certificate at kappa0 = 23   [on the proof path]
+   triples (Gamma, j', beta): 6 <= Gamma <= 17, 0 <= j' <= Gamma-5, max(6, 2j'+5) <= beta <= Gamma+j'.  Number: 442
+   min c2 = 1/2 at (17, 0, 17)
+   min Q'(23) = 2*23*c2 + c1 = 114 at (17, 0, 17)
+   min Q(23) = 2324 at (16, 0, 16)
+   => for all 442 triples: c2 > 0, Q'(23) > 0, Q(23) > 0, hence Q > 0 on [23, oo).
+==============================================================================
+3. Confirmations for kappa >= 23 (not on the proof path)
+   Case A: F(0) > (3/4)kappa(kappa-22) and F(j') >= F(0) for kappa=23..40, 0 <= p <= kappa/2, 6 <= beta <= kappa+1, 0 <= j' <= 11, 2j'+5 <= beta: 65044 cases, no violation
+   inequality (4), all integers p >= 0, j' >= 0, beta >= 6, 2j'+5 <= beta <= Gamma+j', 4 <= sigma <= kappa+2, 9 sigma > 2 Gamma, kappa=23..40: 1323942 cases, no violation
+==============================================================================
+4. Independent check of 23 <= kappa <= 31 by (N1) and (N2) (for the remark)
+   kappa=23  |T|= 3996  fail (N1):  0   fail (N1) and (N2): 0   fail (N1) and (N2+): 0
+   kappa=24  |T|= 4820  fail (N1):  0   fail (N1) and (N2): 0   fail (N1) and (N2+): 0
+   kappa=25  |T|= 5765  fail (N1):  1   fail (N1) and (N2): 0   fail (N1) and (N2+): 0
+   kappa=26  |T|= 6842  fail (N1):  1   fail (N1) and (N2): 0   fail (N1) and (N2+): 0
+   kappa=27  |T|= 8063  fail (N1):  1   fail (N1) and (N2): 0   fail (N1) and (N2+): 0
+   kappa=28  |T|= 9440  fail (N1):  3   fail (N1) and (N2): 0   fail (N1) and (N2+): 0
+   kappa=29  |T|=10986  fail (N1):  7   fail (N1) and (N2): 0   fail (N1) and (N2+): 0
+   kappa=30  |T|=12714  fail (N1): 12   fail (N1) and (N2): 0   fail (N1) and (N2+): 0
+   kappa=31  |T|=14638  fail (N1):  8   fail (N1) and (N2): 0   fail (N1) and (N2+): 0
+   total |T_kappa| for 23 <= kappa <= 31: 77264; 33 tuples fail (N1), all satisfy (N2).
+   among them: max j' = 0, max q = 2, max Delta-p = 3
+==============================================================================
+5. Comparison with nt_tuples_run.log (program nt_tuples.py)
+   |T_kappa| (12..22), (N1)-failures (23..31), min Q(23) = 2324, min Q'(23) = 114: AGREE
+==============================================================================
+ALL CHECKS PASSED.

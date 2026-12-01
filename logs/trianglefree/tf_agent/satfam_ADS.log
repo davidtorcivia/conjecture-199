@@ -1,0 +1,7 @@
+UNSAT k=3 n=10 fam=ADS after 60 iterations (752 tree clauses, 0 bip, 0 conn) 0s
+UNSAT k=3 n=11 fam=ADS after 158 iterations (2197 tree clauses, 0 bip, 0 conn) 0s
+UNSAT k=3 n=12 fam=ADS after 1077 iterations (6941 tree clauses, 200 bip, 28 conn) 4s
+UNSAT k=3 n=13 fam=ADS after 10129 iterations (33239 tree clauses, 400 bip, 477 conn) 120s
+FOUND k=3 n=14 fam=ADS it=1141 1s
+UNSAT k=4 n=12 fam=ADS after 132 iterations (1133 tree clauses, 0 bip, 0 conn) 0s
+UNSAT k=4 n=13 fam=ADS after 890 iterations (12737 tree clauses, 0 bip, 0 conn) 7s

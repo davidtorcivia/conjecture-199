@@ -1,0 +1,26 @@
+base grotzsch: n=11 deg=3..5 tf=1 bip=0 kappa=3 alpha=5 3-colourable=0
+  induced trees with >=3 vertices: 476; profile leaves->max non-leaves: 2->3 3->3 4->3 5->1
+  t=1: lemma predicts tree=7 alpha=5 kappa=3; hypothesis(tree<=kappa+2): no
+       direct (n=11, roots=all): tree=7 alpha=5 kappa=3  [allroots-check no tree of size 8: ok] 0.0s MATCH
+  t=2: lemma predicts tree=11 alpha=10 kappa=6; hypothesis(tree<=kappa+2): no
+       direct (n=22, roots=all): tree=11 alpha=10 kappa=6  [allroots-check no tree of size 12: ok] 0.0s MATCH
+  t=3: lemma predicts tree=16 alpha=15 kappa=9; hypothesis(tree<=kappa+2): no
+       direct (n=33, roots=all): tree=16 alpha=15 kappa=9  [allroots-check no tree of size 17: ok] 0.0s MATCH
+base clebsch: n=16 deg=5..5 tf=1 bip=0 kappa=5 alpha=5 3-colourable=0
+  induced trees with >=3 vertices: 5056; profile leaves->max non-leaves: 2->3 3->4 4->5 5->1
+  t=1: lemma predicts tree=9 alpha=5 kappa=5; hypothesis(tree<=kappa+2): no
+       direct (n=16, roots=0): tree=9 alpha=5 kappa=5  [allroots-check no tree of size 10: ok] 0.0s MATCH
+  t=2: lemma predicts tree=13 alpha=10 kappa=10; hypothesis(tree<=kappa+2): no
+       direct (n=32, roots=0): tree=13 alpha=10 kappa=10  [allroots-check no tree of size 14: ok] 0.0s MATCH
+  t=3: lemma predicts tree=17 alpha=15 kappa=15; hypothesis(tree<=kappa+2): yes
+       direct (n=48, roots=0): tree=17 alpha=15 kappa=15  [allroots-check no tree of size 18: ok] 0.1s MATCH
+  t=4: lemma predicts tree=21 alpha=20 kappa=20; hypothesis(tree<=kappa+2): yes
+base c20: n=20 deg=6..6 tf=1 bip=0 kappa=6 alpha=8 3-colourable=1
+  induced trees with >=3 vertices: 28260; profile leaves->max non-leaves: 2->7 3->5 4->5 5->4 6->2
+  t=1: lemma predicts tree=9 alpha=8 kappa=6; hypothesis(tree<=kappa+2): no
+       direct (n=20, roots=0): tree=9 alpha=8 kappa=6  [allroots-check no tree of size 10: ok] 0.0s MATCH
+  t=2: lemma predicts tree=14 alpha=16 kappa=12; hypothesis(tree<=kappa+2): yes
+       direct (n=40, roots=0): tree=14 alpha=16 kappa=12  [allroots-check no tree of size 15: ok] 0.0s MATCH
+  t=3: lemma predicts tree=20 alpha=24 kappa=18; hypothesis(tree<=kappa+2): yes
+       direct (n=60, roots=0): tree=20 alpha=24 kappa=18  [allroots-check no tree of size 21: ok] 0.3s MATCH
+  t=4: lemma predicts tree=26 alpha=32 kappa=24; hypothesis(tree<=kappa+2): yes

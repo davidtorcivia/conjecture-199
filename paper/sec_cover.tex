@@ -1,0 +1,239 @@
+\section{Counting obstructions, path-and-cycles covers and \texorpdfstring{$2$}{2}-factors}\label{sec:cover}
+
+We prove Theorems~\ref{thm:pcstar}, \ref{thm:pc} and~\ref{thm:fodd}, using Tutte's $2$-factor theorem, the piece inequality and a description of the barriers with fewest vertices in $T$.
+
+\subsection{Tutte's theorem}\label{subsec:cover-tutte}
+
+Let $H$ be a graph and $S,T\subseteq V(H)$ disjoint. Let $\mathcal{C}(S,T)$ be the set of vertex sets of the components of $H-S-T$, and $k_C=e(C,T)$ for $C\in\mathcal{C}(S,T)$. Let $o_H(S,T)$ and $z_H(S,T)$ be the numbers of $C$ with $k_C$ odd and with $k_C=0$, and
+\[
+\delta_H(S,T)=2|S|-2|T|+\sum_{t\in T}d_{H-S}(t)-o_H(S,T),\qquad\delta^*_H(S,T)=\delta_H(S,T)-2z_H(S,T).
+\]
+We omit the subscript for $H=G$; then $\delta^*$ is the function of the introduction.
+
+\begin{lemma}\label{lem:cover-parity}
+$\delta_H(S,T)=2|S|-2|T|+2e(T)+\sum_{C\in\mathcal{C}(S,T)}2\lfloor k_C/2\rfloor$; in particular $\delta_H$ and $\delta^*_H$ are even.
+\end{lemma}
+
+\begin{proof}
+$\sum_{t\in T}d_{H-S}(t)=2e(T)+\sum_Ck_C$, and $k_C-[k_C\text{ odd}]=2\lfloor k_C/2\rfloor$.
+\end{proof}
+
+\begin{theorem}[Tutte \cite{tutte52}]\label{thm:cover-tutte}
+$H$ has a $2$-factor if and only if $\delta_H(S,T)\ge0$ for all disjoint $S,T\subseteq V(H)$.
+\end{theorem}
+
+This is the case $f\equiv2$ of Tutte's $f$-factor theorem, which asserts that $H$ has a spanning subgraph with all degrees $f(v)$ if and only if $\sum_{s\in S}f(s)+\sum_{t\in T}(d_{H-S}(t)-f(t))-q_f(S,T)\ge0$ for all disjoint $S,T$, where $q_f(S,T)$ counts the components $C$ of $H-S-T$ with $e(C,T)+\sum_{v\in C}f(v)$ odd. A pair with $\delta_H(S,T)<0$, hence $\le-2$, is a \emph{barrier}. Let $G^+$ be $G$ with one new vertex $\hat x$ joined to every vertex of $G$.
+
+\subsection{The necessary condition}
+
+\begin{lemma}\label{lem:ncstar}
+If $G$ is traceable, then $\delta^*(S,T)\ge-2$ for all disjoint $S,T\subseteq V(G)$.
+\end{lemma}
+
+\begin{proof}
+For $n=1$ the three pairs give $\delta^*=-2,2,-2$. Let $n\ge2$; a Hamiltonian path of $G$ together with $\hat x$ gives a Hamiltonian cycle $F$ of $G^+$. Let $e_F(\cdot)$, $e_F(\cdot,\cdot)$ count edges of $F$. Fix $S,T$, put $S^+=S\cup\{\hat x\}$, $\mathcal{C}=\mathcal{C}(S,T)$ (also the components of $G^+-S^+-T$), and for $C\in\mathcal{C}$ let $x_C=e_F(C,T)$, $y_C=e_F(C,S^+)$. Summing $F$-degrees over $C$, over $T$ and over $S^+$:
+\begin{equation}\label{eq:cover-FC}
+\begin{gathered}
+2|C|=2e_F(C)+x_C+y_C,\qquad 2|T|=2e_F(T)+e_F(T,S^+)+\textstyle\sum_Cx_C,\\
+2|S|+2=2e_F(S^+)+e_F(T,S^+)+\textstyle\sum_Cy_C .
+\end{gathered}
+\end{equation}
+So $x_C+y_C$ is even, and positive because $F$ is connected and $\emptyset\ne C\ne V(G^+)$; also $x_C\le k_C$. Hence
+\begin{equation}\label{eq:cover-xy}
+x_C-y_C\le2\lfloor k_C/2\rfloor-2[k_C=0]:
+\end{equation}
+if $k_C=0$ then $x_C=0<2\le y_C$, and otherwise $x_C-y_C$ is even and at most $k_C$. Subtracting the third equation of \eqref{eq:cover-FC} from the second and adding Lemma~\ref{lem:cover-parity},
+\begin{equation}\label{eq:cover-tight}
+\delta^*(S,T)+2=2\bigl(e(T)-e_F(T)\bigr)+2e_F(S^+)+\sum_{C\in\mathcal{C}}\Bigl(2\lfloor k_C/2\rfloor-2[k_C=0]-(x_C-y_C)\Bigr),
+\end{equation}
+and the right side is non-negative: edges of $F$ inside $T$ are edges of $G$, and each summand is non-negative by \eqref{eq:cover-xy}.
+\end{proof}
+
+For $T=\emptyset$ the lemma is the condition $c(G-S)\le|S|+1$. Further consequences of \eqref{eq:cover-tight} are recorded in Appendix~\ref{app:cover}, Remark~\ref{rem:cover-tight}.
+
+\subsection{Minimal barriers}\label{subsec:cover-barriers}
+
+For $\theta\in\{0,2\}$ put $\delta^\theta(S,T)=\delta(S,T)-\theta z(S,T)$ (so $\delta^0=\delta$, $\delta^2=\delta^*$), and let $\mathcal{C}_0,\mathcal{C}_1,\mathcal{C}_+$ be the sets of $C\in\mathcal{C}=\mathcal{C}(S,T)$ with $k_C=0$, $k_C=1$, $k_C\ge2$.
+
+\begin{lemma}[Minimal barriers]\label{lem:cover-barrier}
+Let $\theta\in\{0,2\}$, $m$ even, and $S,T$ disjoint with $\delta^\theta(S,T)<m$ and $\delta^\theta(S,T\setminus\{t\})\ge m$ for every $t\in T$ \textup{(}e.g.\ $|T|$ minimum with $\delta^\theta(S,T)<m$\textup{)}. Then:
+\begin{enumerate}[label=\textup{(T\arabic*)}]
+\item\label{it:cover-T1} $T$ is independent, each $t\in T$ has at most one neighbour in each $C\in\mathcal{C}$, and $k_C$ is odd whenever $k_C\ge1$; so $k_C\ge3$ is odd for $C\in\mathcal{C}_+$.
+\item\label{it:cover-T2}
+$\delta^\theta(S,T)=2|S|-2|T|+\sum_{C\in\mathcal{C}_+}(k_C-1)-\theta|\mathcal{C}_0|$, and $\delta^\theta(S,T)=m-2$ if $T\ne\emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $t\in T$, $T'=T\setminus\{t\}$, $\mathcal{C}_t$ the set of $C\in\mathcal{C}$ in which $t$ has a neighbour, and $o_t$ the number of those with $k_C$ odd. The components of $G-S-T'$ are $C_t=\{t\}\cup\bigcup\mathcal{C}_t$ and the members of $\mathcal{C}\setminus\mathcal{C}_t$ (with unchanged $k_C$). Write $\varphi(j)=[j\text{ odd}]+\theta[j=0]\ge0$, so that $o+\theta z$ is the sum of $\varphi(k_C)$ over the components. Passing from $T$ to $T'$, the term $-2|T|$ rises by $2$; the summand $d_{G-S}(t)$ leaves $\sum d_{G-S}$ and the other summands are unchanged; in $o+\theta z$ the members of $\mathcal{C}_t$, which contributed exactly $o_t$ (as $k_C\ge1$ there), are replaced by $C_t$, contributing $\varphi(e(C_t,T'))$. Hence
+\begin{equation}\label{eq:cover-move}
+\delta^\theta(S,T')=\delta^\theta(S,T)+2-d_{G-S}(t)+o_t-\varphi\bigl(e(C_t,T')\bigr)\le\delta^\theta(S,T)+2-d_{G-S}(t)+o_t .
+\end{equation}
+As $\delta^\theta(S,T)\le m-2$ (it is even) and $\delta^\theta(S,T')\ge m$, this gives $d_{G-S}(t)\le o_t$. But $d_{G-S}(t)=|N_T(t)|+\sum_{C\in\mathcal{C}_t}e(t,C)\ge|\mathcal{C}_t|\ge o_t$. So equality holds throughout: $N_T(t)=\emptyset$, $e(t,C)=1$ and $k_C$ odd for $C\in\mathcal{C}_t$; and \eqref{eq:cover-move} then gives $m\le\delta^\theta(S,T)+2$. This proves (T1) and the last claim, and the formula in (T2) follows from Lemma~\ref{lem:cover-parity}, as $e(T)=0$ and $2\lfloor k_C/2\rfloor$ is $0$ on $\mathcal{C}_0\cup\mathcal{C}_1$ and $k_C-1$ on $\mathcal{C}_+$.
+\end{proof}
+
+\begin{lemma}[The pieces of a barrier]\label{lem:cover-pieces}
+Let $S,T$ be disjoint and satisfy \ref{it:cover-T1}. For $t\in T$ let $D_t=\{t\}\cup\bigcup\{C\in\mathcal{C}_1:e(t,C)=1\}$ and $c_t=|N(t)\cap\bigcup\mathcal{C}_+|$, and let $\mathcal{P}=\{D_t:t\in T\}\cup\mathcal{C}_0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{it:cover-p1} $\mathcal{P}$ is a family of pieces over $S$, $|\mathcal{P}|=|T|+|\mathcal{C}_0|$, and $V(G)\setminus S$ is the disjoint union of the members of $\mathcal{P}$ and of $\mathcal{C}_+$.
+\item\label{it:cover-p2} $N(D_t)$ is the disjoint union of $N_S(D_t)$ and $N(t)\cap\bigcup\mathcal{C}_+$, so $|N(D_t)|=|N_S(D_t)|+c_t$; $N(C)\subseteq S$ for $C\in\mathcal{C}_0$; and $\sum_tc_t=\sum_{C\in\mathcal{C}_+}k_C$.
+\item\label{it:cover-p3} If $|\mathcal{P}|\ge2$, then $|N(P)|\ge\kappa(G)$ for every $P\in\mathcal{P}$, and for $1\le k\le\kappa(G)$
+\begin{equation}\label{eq:cover-Xi-lower}
+\Xi_k(S,\mathcal{P})\ \ge\ k\bigl(|T|+|\mathcal{C}_0|-|S|\bigr)-\sum_{C\in\mathcal{C}_+}k_C .
+\end{equation}
+\item\label{it:cover-p4} If $\mathcal{C}_+=\emptyset$, the members of $\mathcal{P}$ are the vertex sets of the components of $G-S$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Each $C\in\mathcal{C}_1$ lies in exactly one $D_t$, and $D_t$ is connected. Distinct members of $\mathcal{P}$ are anticomplete: $T$ is independent, distinct components of $G-S-T$ are anticomplete, a vertex $t'\in T$ has no neighbour in a member of $\mathcal{C}_0$ nor in a member of $\mathcal{C}_1$ inside $D_t$, $t\ne t'$. (ii) A vertex of $N(D_t)\setminus S$ lies, by (i), in some $C'\in\mathcal{C}_+$, and its neighbour in $D_t$ must be $t$ (the other vertices of $D_t$ lie in components other than $C'$). Both $\sum_tc_t$ and $\sum_{\mathcal{C}_+}k_C$ count the edges between $T$ and $\bigcup\mathcal{C}_+$. (iii) A second member $P'$ of $\mathcal{P}$ lies outside $P\cup N(P)$, so $N(P)$ separates and $|N(P)|\ge\kappa(G)$. Hence $\min\{|N_S(D_t)|,k\}\ge k-c_t$ and $\min\{|N_S(C)|,k\}=k$ for $C\in\mathcal{C}_0$; sum and use (ii). (iv) is immediate from (i).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:pcstar}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pcstar}]
+Suppose $\delta^*(S,T)<-2$, with $|T|$ minimum. By Lemma~\ref{lem:cover-barrier} ($\theta=2$, $m=-2$), \ref{it:cover-T1} holds and $\delta^*(S,T)\le-4$ gives
+\begin{equation}\label{eq:cover-pcstar-count}
+|T|+|\mathcal{C}_0|\ge|S|+2+\sum_{C\in\mathcal{C}_+}\tfrac{k_C-1}{2} .
+\end{equation}
+So $|\mathcal{P}|\ge2$ for the family of Lemma~\ref{lem:cover-pieces}, and \eqref{eq:cover-Xi-lower} with $k=\kappa$ gives
+\[
+\Xi_\kappa(S,\mathcal{P})\ge2\kappa+\sum_{C\in\mathcal{C}_+}\Bigl(\kappa\tfrac{k_C-1}2-k_C\Bigr)\ge2\kappa ,
+\]
+since $\kappa\frac{k_C-1}2-k_C=(\kappa-2)\frac{k_C-1}2-1\ge\kappa-3\ge0$ for odd $k_C\ge3$ (the only use of $\kappa\ge3$). This contradicts Theorem~\ref{thm:piece}, which gives $\Xi_\kappa(S,\mathcal{P})\le B(\kappa)<2\kappa$.
+\end{proof}
+
+For $T=\emptyset$ the argument reduces to the proof of Theorem~\ref{thm:components} (the family $\mathcal{C}_+$ is empty and the assumption $\kappa\ge3$ is not used). For $\kappa\le2$ the conclusion of Theorem~\ref{thm:pcstar} also holds, by Theorem~\ref{thm:classes} and Lemma~\ref{lem:ncstar}, but the argument above does not apply.
+
+\subsection{Path-and-cycles covers}
+
+A \emph{path-and-cycles cover} of $G$ is a spanning subgraph whose components are one path (possibly a single vertex) and cycles.
+
+\begin{lemma}\label{lem:cover-plus}
+Let $G$ be connected with $n\ge2$ vertices, and $S,T\subseteq V(G)$ disjoint.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{it:cover-plus1} $G$ has a path-and-cycles cover if and only if $G^+$ has a $2$-factor.
+\item\label{it:cover-plus2} $\delta_{G^+}(S\cup\{\hat x\},T)=\delta_G(S,T)+2$ and $\delta_{G^+}(S,T\cup\{\hat x\})\ge0$.
+\item\label{it:cover-plus3} If for some $k\ge1$ all degrees of $G$ are at least $k$ and no vertex has $k+2$ pairwise non-adjacent neighbours, then $\delta_{G^+}(S,T)\ge0$. Consequently $G^+$ has a $2$-factor if and only if $\delta_G\ge-2$ on all disjoint pairs.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) In a $2$-factor of $G^+$, the cycle through $\hat x$ minus $\hat x$ is a path. Conversely, given a cover whose path is a single vertex $v$, let $u$ be a neighbour of $v$, on a cycle $Z$, and $u'$ a neighbour of $u$ on $Z$; replace $\{v\}$ and $Z$ by the path $v$, $Z-uu'$. A path with at least two vertices closes through $\hat x$ to a cycle.
+
+(ii) $G^+-(S\cup\{\hat x\})=G-S$, which gives the first claim. For the second put $T^+=T\cup\{\hat x\}$; the components of $G^+-S-T^+$ are the $C\in\mathcal{C}(S,T)$, now with $k_C+|C|$ edges to $T^+$; $d_{G^+-S}(\hat x)=n-|S|=|T|+\sum_C|C|$ and $d_{G^+-S}(t)=d_{G-S}(t)+1$. Hence
+\[
+\delta_{G^+}(S,T^+)=2|S|-2+2e_G(T)+\sum_{C}\bigl(|C|+k_C-[\,|C|+k_C\text{ odd}\,]\bigr).
+\]
+Each summand is $\ge0$, and $\ge2$ if $|C|+k_C\ge2$. If $S\ne\emptyset$ we are done. If $S=\emptyset$: for $T=\emptyset$ the only $C$ is $V(G)$ with $|C|\ge2$; for $T\ne\emptyset$ any $C$ has $k_C\ge1$ since $G$ is connected; and if $\mathcal{C}=\emptyset$ then $2e_G(T)=2e(G)\ge2$.
+
+(iii) $G^+-S-T$ is connected (it contains $\hat x$), so $o_{G^+}(S,T)\le1$ and $\delta_{G^+}(S,T)=2|S|+\sum_{t\in T}(d_{G-S}(t)-1)-o_{G^+}(S,T)\ge2|S|-|T_0|-1$, where $T_0=\{t\in T:N(t)\subseteq S\}$. The set $T_0$ is independent, each $t\in T_0$ has at least $k$ neighbours in $S$, and each $s\in S$ has at most $k+1$ in $T_0$; so $k|T_0|\le(k+1)|S|$ and $|T_0|\le2|S|$. Thus $\delta_{G^+}(S,T)\ge-1$, hence $\ge0$ by parity. The last claim follows from (ii) and Theorem~\ref{thm:cover-tutte}, since every pair in $G^+$ is $(S,T)$, $(S,T\cup\{\hat x\})$ or $(S\cup\{\hat x\},T)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pc}]
+If $n=1$ the vertex is a cover; for $n\ge2$ the two formulations are equivalent by Lemma~\ref{lem:cover-plus}\ref{it:cover-plus1}. If $\kappa\le2$, $G$ is traceable by Theorem~\ref{thm:classes} (whose proof in Section~\ref{sec:classes} does not use the present theorem). Let $\kappa\ge3$. Every vertex has degree at least $\kappa$ (a vertex $v$ with a non-neighbour is separated from it by $N(v)$; otherwise $d(v)=n-1\ge\kappa$), no vertex has $\kappa+2$ pairwise non-adjacent neighbours (Corollary~\ref{lem:tools-bounds}), and $\delta\ge\delta^*\ge-2$ by Theorem~\ref{thm:pcstar}. Lemma~\ref{lem:cover-plus}\ref{it:cover-plus3} with $k=\kappa$ applies.
+\end{proof}
+
+\subsection{\texorpdfstring{$2$}{2}-factors in \texorpdfstring{$1$}{1}-tough graphs}
+
+A $2$-factor needs $\delta\ge0$, not only $\delta\ge-2$, and some assumption such as $1$-toughness is necessary. We use the following sharpening of the piece inequality; its proof, a divisibility argument on the equality case of Lemma~\ref{lem:comp-chain}, is in Appendix~\ref{app:cover}.
+
+\begin{lemma}[Sharpening for $k=4,5$]\label{lem:cover-sharp}
+In the situation of Theorem~\ref{thm:piece}, $\Xi\le5$ if $k=4$ and $\Xi\le6$ if $k=5$.
+\end{lemma}
+
+\begin{lemma}[Barriers in $1$-tough graphs]\label{lem:cover-setup}
+Let $k\ge3$ and let $G$ be $1$-tough with $\kappa(G)\ge k$, $\tree(G)\le k+2$ and no $2$-factor. Choose $(S,T)$ with $\delta(S,T)\le-2$, first with $|T|$ minimum, then with $|S|$ maximum. Then, with the notation of Lemma~\ref{lem:cover-pieces}:
+\begin{enumerate}[label=\textup{(B\arabic*)}]
+\item\label{it:cover-B1} \ref{it:cover-T1} holds and $|T|=|S|+1+\sum_{C\in\mathcal{C}_+}\frac{k_C-1}2$;
+\item\label{it:cover-B2} $|T|\ge2$; so $|N_S(D_t)|+c_t\ge k$ for $t\in T$ and $|N_S(C)|\ge k$ for $C\in\mathcal{C}_0$;
+\item\label{it:cover-B3} $\mathcal{C}_+\ne\emptyset$;
+\item\label{it:cover-B4} every $C\in\mathcal{C}_+$ has at least two vertices;
+\item\label{it:cover-B5} $\Xi_k(S,\mathcal{P})\ge k+k|\mathcal{C}_0|+\sum_{C\in\mathcal{C}_+}\bigl((k-2)\frac{k_C-1}2-1\bigr)\ge2k-3$, each summand being at least $k-3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Such pairs exist by Theorem~\ref{thm:cover-tutte} and parity; $G$ is connected with minimum degree at least $k$. (B1) $T\ne\emptyset$ as $\delta(S,\emptyset)=2|S|$; apply Lemma~\ref{lem:cover-barrier} with $\theta=m=0$. (B2) If $T=\{t\}$, (B1) forces $S=\emptyset=\mathcal{C}_+$; as $G$ is connected, every component of $G-t$ is in $\mathcal{C}_1$ and contains exactly one neighbour of $t$, so $G-t$ has $d(t)\ge3$ components, contradicting $\kappa(G)\ge2$. Then apply Lemma~\ref{lem:cover-pieces}\ref{it:cover-p3}. (B3) Otherwise $G-S$ has $|T|+|\mathcal{C}_0|\ge\max\{2,|S|+1\}$ components (Lemma~\ref{lem:cover-pieces}\ref{it:cover-p4}), contradicting $1$-toughness. (B4) If $C=\{w\}\in\mathcal{C}_+$, then for $S'=S\cup\{w\}$ the degree sum drops by $k_C$ and $o$ by $1$, so $\delta(S',T)=\delta(S,T)+3-k_C\le-2$, contradicting the maximality of $|S|$. (B5) Insert (B1) into \eqref{eq:cover-Xi-lower} and use $k\frac{k_C-1}2-k_C=(k-2)\frac{k_C-1}2-1\ge k-3\ge 0$ and (B3).
+\end{proof}
+
+\begin{proposition}\label{prop:cover-2factor}
+Let $k\ge3$ be odd. Every $1$-tough graph $G$ with $\kappa(G)\ge k$ and $\tree(G)\le k+2$ has a $2$-factor.
+\end{proposition}
+
+For $k=3$ this is the statement used in Theorem~\ref{thm:k3}, and Theorem~\ref{thm:fodd} is the case $k=\kappa(G)$:
+
+\begin{proof}[Proof of Theorem~\ref{thm:fodd}]
+Apply Proposition~\ref{prop:cover-2factor} with $k=\kappa(G)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cover-2factor} for $k\ge5$]
+Otherwise take $(S,T)$, $\mathcal{P}$ as in Lemma~\ref{lem:cover-setup}, so $\Xi_k(S,\mathcal{P})\ge2k-3$. But $\Xi_5\le6<7$ by Lemma~\ref{lem:cover-sharp}, and for odd $k\ge7$, $\Xi_k\le B(k)=2k-5+\lfloor16/(k+3)\rfloor\le2k-4$ by Theorem~\ref{thm:piece} and Lemma~\ref{lem:comp-B}.
+\end{proof}
+
+For even $k$ the same computation leaves exactly one rigid configuration, which we have not excluded (Appendix~\ref{app:cover}, Remark~\ref{rem:cover-even}); nothing is claimed for even $\kappa$. For $k=3$, $B(3)=3=2k-3$, and a closer look at the barrier is needed.
+
+\begin{proof}[Proof of Proposition~\ref{prop:cover-2factor} for $k=3$]
+Suppose not, and take $(S,T)$ as in Lemma~\ref{lem:cover-setup} with $k=3$. We use the family of pieces $\{D_t:t\in T\}$ and write $\mathcal{D}(s)=\{t\in T:s\text{ has a neighbour in }D_t\}$. By Lemma~\ref{lem:tools-saturated}, $|\mathcal{D}(s)|\le4$; the set $S^*$ of saturated vertices ($|\mathcal{D}(s)|=4$) consists of vertices complete to $D_t$ for each $t\in\mathcal{D}(s)$; and $|\mathcal{D}(u)\cap\mathcal{D}(v)|\ge3$ for $u,v\in S^*$. Let $a=|S^*|$, $m(t)=|N_S(D_t)\cap S^*|$,
+\[
+\sigma(t)=|N_S(D_t)|+c_t-3\ge0\ \text{(by \ref{it:cover-B2})},\qquad d=\sum_{s\in S\setminus S^*}\bigl(3-|\mathcal{D}(s)|\bigr)\ge0,
+\]
+so that $|N(D_t)|=3+\sigma(t)$ and
+\begin{equation}\label{eq:cover-mt}
+m(t)\le|N_S(D_t)|=3+\sigma(t)-c_t .
+\end{equation}
+We use repeatedly: \emph{if $A\supseteq N(D_t)$ is disjoint from $D_t$, then $D_t$ is a component of $G-A$.}
+
+\emph{Step 1.} Counting pairs $(s,t)$ with $t\in\mathcal{D}(s)$ gives $\sum_t|N_S(D_t)|=3|S|+a-d$; the left side is $3|T|+\sum_t\sigma(t)-\sum_{\mathcal{C}_+}k_C$ by Lemma~\ref{lem:cover-pieces}\ref{it:cover-p2}. Inserting \ref{it:cover-B1},
+\begin{equation}\label{eq:cover-E}
+a=3+\sum_{t\in T}\sigma(t)+d+\sum_{C\in\mathcal{C}_+}\tfrac{k_C-3}{2},
+\end{equation}
+all terms non-negative. So $a\ge3$, and by \ref{it:cover-B1}, \ref{it:cover-B3}
+\begin{equation}\label{eq:cover-T5}
+|T|\ge|S|+2\ge5 .
+\end{equation}
+
+\emph{Step 2: $a\le4$.} For $u\in S^*$, counting pairs $(v,t)$ with $v\in S^*$, $t\in\mathcal{D}(u)\cap\mathcal{D}(v)$, and using \eqref{eq:cover-mt}, \eqref{eq:cover-E},
+\begin{equation}\label{eq:cover-chain3}
+\begin{aligned}
+4+3(a-1)&\le\sum_{v\in S^*}|\mathcal{D}(u)\cap\mathcal{D}(v)|=\sum_{t\in\mathcal{D}(u)}m(t)\le\sum_{t\in\mathcal{D}(u)}\bigl(3+\sigma(t)-c_t\bigr)\\
+&\le12+\sum_{t\in T}\sigma(t)\le9+a ,
+\end{aligned}
+\end{equation}
+so $3a+1\le a+9$, that is, $a\le4$.
+
+\emph{Step 3: $a\ne4$.} If $a=4$, both ends of \eqref{eq:cover-chain3} equal $13$, so it is an equality for every $u\in S^*$: distinct $u,v\in S^*$ have $|\mathcal{D}(u)\cap\mathcal{D}(v)|=3$, and for $t\in T_A=\bigcup_{u\in S^*}\mathcal{D}(u)$ we have $c_t=0$ and $m(t)=|N_S(D_t)|$, i.e.\ $N(D_t)\subseteq S^*$. As the four sets $\mathcal{D}(u)$ are distinct $4$-sets, $|T_A|\ge5$, and $G-S^*$ has at least $5>|S^*|$ components, contradicting $1$-toughness.
+
+\emph{Step 4: the configuration.} So $a=3$, $S^*=\{s_1,s_2,s_3\}$, and by \eqref{eq:cover-E}
+\begin{equation}\label{eq:cover-a3}
+\sigma(t)=0\ (t\in T),\qquad d=0,\qquad k_C=3\ (C\in\mathcal{C}_+);
+\end{equation}
+so $|N(D_t)|=3$ for all $t$ and $|\mathcal{D}(s)|=3$ for $s\in S\setminus S^*$. Let $M=\bigcap_i\mathcal{D}(s_i)$. For $t\in M$, $N(D_t)=S^*$, so $D_t$ is a component of $G-S^*$; if $|M|\ge3$ then, as $|T|\ge5$, $G-S^*$ has at least $4$ components (a fourth one contains a vertex of $T\setminus M$ if $|M|=3$), contradicting $1$-toughness. On the other hand $|M|\ge|\mathcal{D}(s_1)\cap\mathcal{D}(s_2)|+|\mathcal{D}(s_1)\cap\mathcal{D}(s_3)|-4\ge2$. Hence $|M|=2$ and $|\mathcal{D}(s_1)\cap\mathcal{D}(s_j)|=3$ for $j=2,3$; likewise $|\mathcal{D}(s_2)\cap\mathcal{D}(s_3)|=3$. Write $\mathcal{D}(s_1)\cap\mathcal{D}(s_2)=M\cup\{t_3\}$, $\mathcal{D}(s_1)\cap\mathcal{D}(s_3)=M\cup\{t_4\}$, $\mathcal{D}(s_2)\cap\mathcal{D}(s_3)=M\cup\{t_5\}$; then $t_3\notin\mathcal{D}(s_3)$, $t_4\notin\mathcal{D}(s_2)$, $t_5\notin\mathcal{D}(s_1)$, so $t_3,t_4,t_5$ are distinct and, comparing sizes,
+\[
+\mathcal{D}(s_1)=\{t_1,t_2,t_3,t_4\},\quad\mathcal{D}(s_2)=\{t_1,t_2,t_3,t_5\},\quad\mathcal{D}(s_3)=\{t_1,t_2,t_4,t_5\}.
+\]
+Write $D_i=D_{t_i}$. Then:
+\begin{enumerate}[label=\textup{(N\arabic*)}]
+\item\label{it:cover-N1} vertices of different sets $D_t$ are non-adjacent;
+\item\label{it:cover-N2} $s_i$ is complete to $D_j$ for $t_j\in\mathcal{D}(s_i)$ and has no neighbour in $D_t$ for $t\notin\mathcal{D}(s_i)$;
+\item\label{it:cover-N3} $N(D_1)=N(D_2)=S^*$, and for $i=3,4,5$, $N(D_i)$ consists of the two vertices of $S^*$ seeing $D_i$ and one vertex $w_i\notin S^*$. So a vertex outside $S^*\cup D_1\cup D_2$ has no neighbour in $D_1\cup D_2$, and a vertex outside $S^*\cup D_i$ with a neighbour in $D_i$ is $w_i$.
+\end{enumerate}
+
+\emph{Step 5: $w_3$ has a neighbour in $D_4$ and one in $D_5$.} Suppose not, and let $x_3\in D_3$ be a neighbour of $w_3$. By \ref{it:cover-N3} and \ref{it:cover-N1}, $w_3\notin S^*$, $w_3$ lies in no $D_t$, and $w_3$ has no neighbour in $D_1\cup D_2$. In each case below a set of six vertices induces a tree, contradicting $\tree(G)\le5$; the five edges and ten non-edges of each tree, with reasons, are listed in Table~\ref{tab:app-step5} in Appendix~\ref{app:cover}.
+\begin{itemize}[leftmargin=2.5em]
+\item[(A)] If $w_3\not\sim s_1$ and $w_3$ has no neighbour in $D_4$: $\{s_1,t_1,t_2,t_4,x_3,w_3\}$. Symmetrically (A$'$): if $w_3\not\sim s_2$ and $w_3$ has no neighbour in $D_5$: $\{s_2,t_1,t_2,t_5,x_3,w_3\}$.
+\item[(B)] If $w_3\sim s_3$ and $w_3$ has no neighbour in $D_j$, $j\in\{4,5\}$: $\{s_3,t_1,t_2,t_j,w_3,x_3\}$.
+\item[(C)] If $w_3\not\sim s_3$, and for $\{i,j\}=\{4,5\}$ $w_3$ has a neighbour $x_i\in D_i$ and none in $D_j$: the set $\{s_3,t_1,t_2,t_j,x_i,w_3\}$.
+\end{itemize}
+By (B), $w_3\not\sim s_3$; by (C), $w_3$ has no neighbour in $D_4\cup D_5$; by (A), (A$'$), $w_3\sim s_1,s_2$. Thus
+\begin{equation}\label{eq:cover-w3}
+w_3\sim s_1,\ w_3\sim s_2,\ w_3\not\sim s_3,\ \text{and $w_3$ has no neighbour in }D_1\cup D_2\cup D_4\cup D_5 .
+\end{equation}
+By Lemma~\ref{lem:cover-pieces}\ref{it:cover-p2}, $w_3\in S\setminus S^*$ or $w_3\in C\in\mathcal{C}_+$.
+
+\emph{Case (i): $w_3\in S\setminus S^*$.} Then $|\mathcal{D}(w_3)|=3$ by \eqref{eq:cover-a3} and $\mathcal{D}(w_3)\cap\{t_1,\dots,t_5\}=\{t_3\}$, so $w_3$ has a neighbour $y\in D_{t_6}$ with $t_6\notin\{t_1,\dots,t_5\}$, and $\{s_1,t_1,t_2,t_4,w_3,y\}$ induces a tree.
+
+\emph{Case (ii): $w_3\in C\in\mathcal{C}_+$.} Vertices of $D_3\setminus\{t_3\}$ lie in components other than $C$, so $x_3=t_3$, and $w_3$ is the only neighbour of $t_3$ in $C$ by \ref{it:cover-T1}. By \ref{it:cover-B4} $w_3$ has a neighbour $y\in C$. Then $y\notin S^*$, $y$ lies in no $D_t$, $y\not\sim t_3$, $y$ has no neighbour in $D_1\cup D_2$, and the only possible neighbour of $y$ in any $D_t$ is $t$. First, $y\sim t_5$: otherwise $\{s_2,t_1,t_2,t_3,t_5,y\}$ (if $y\sim s_2$) or $\{s_2,t_1,t_2,t_5,w_3,y\}$ (if $y\not\sim s_2$) induces a tree. Now $\{t_3,w_3,y,s_3,t_1,t_2\}$ (if $y\sim s_3$) or $\{s_3,t_5,y,w_3,t_1,t_2\}$ (if $y\not\sim s_3$) induces a tree.
+
+\emph{Step 6.} By Step 5 and \ref{it:cover-N3}, $w_3=w_4=w_5$. For $A=S^*\cup\{w_3\}$ we get $N(D_i)\subseteq A$ for $i=1,\dots,5$, so $G-A$ has at least $5>|A|$ components, contradicting $1$-toughness.
+\end{proof}

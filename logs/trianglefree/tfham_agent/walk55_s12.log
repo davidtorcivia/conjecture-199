@@ -1,0 +1,18 @@
+accepted 200 / proposed 567 / steps 21068, alpha now 22 (range 22..22), noHC 0, 27s
+accepted 400 / proposed 1122 / steps 42638, alpha now 22 (range 22..22), noHC 0, 55s
+accepted 600 / proposed 1674 / steps 63172, alpha now 22 (range 22..22), noHC 0, 82s
+accepted 800 / proposed 2211 / steps 84938, alpha now 22 (range 22..22), noHC 0, 109s
+accepted 1000 / proposed 2858 / steps 109523, alpha now 22 (range 22..22), noHC 0, 136s
+accepted 1200 / proposed 3411 / steps 131632, alpha now 22 (range 22..22), noHC 0, 163s
+accepted 1400 / proposed 3994 / steps 153907, alpha now 22 (range 22..22), noHC 0, 190s
+accepted 1600 / proposed 4624 / steps 179090, alpha now 22 (range 22..22), noHC 0, 217s
+accepted 1800 / proposed 5169 / steps 203659, alpha now 22 (range 22..22), noHC 0, 244s
+accepted 2000 / proposed 5761 / steps 226136, alpha now 22 (range 22..22), noHC 0, 271s
+accepted 2200 / proposed 6342 / steps 247549, alpha now 22 (range 22..22), noHC 0, 297s
+accepted 2400 / proposed 6925 / steps 270936, alpha now 22 (range 22..22), noHC 0, 324s
+accepted 2600 / proposed 7447 / steps 292674, alpha now 22 (range 22..22), noHC 0, 351s
+accepted 2800 / proposed 8037 / steps 314677, alpha now 22 (range 22..22), noHC 0, 378s
+accepted 3000 / proposed 8631 / steps 338630, alpha now 22 (range 22..22), noHC 0, 405s
+accepted 3200 / proposed 9209 / steps 359806, alpha now 22 (range 22..22), noHC 0, 432s
+accepted 3400 / proposed 9825 / steps 383363, alpha now 22 (range 22..22), noHC 0, 459s
+FINAL C55_2_3_8_12_13_17_22_23 seed 12: accepted 3555, proposed(triangle-free) 10255, steps 400000, no-Hamilton-cycle-found 0, last graph full recheck member=1, 480s

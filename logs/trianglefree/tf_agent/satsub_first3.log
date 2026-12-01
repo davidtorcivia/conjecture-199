@@ -1,0 +1,4 @@
+UNSAT base=A2x3 k=4 n=15 after 63 iterations (1852 tree clauses, 0 other) 0s
+UNSAT base=A2x4 k=6 n=20 after 287 iterations (7810 tree clauses, 0 other) 6s
+FOUND base=A2x5 k=8 n=25 it=395 5s: kappa=8 alpha=10 degs=[8] tree=10 g6=X???????Bo\?m?{?Z?F\_nw@zoFm_Ez_?Ev_@vo?NZ??^s?@]w?
+ removed edges: [(0, 10), (0, 17), (1, 12), (1, 16), (2, 14), (2, 19), (3, 11), (3, 15), (4, 13), (4, 18), (5, 17), (5, 23), (6, 19), (6, 24), (7, 15), (7, 20), (8, 18), (8, 21), (9, 16), (9, 22), (10, 20), (11, 24), (12, 22), (13, 23), (14, 21)]

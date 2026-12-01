@@ -1,0 +1,5 @@
+UNSAT k=4 n=12 slack=0 after 79 iterations (428 tree clauses, 0 bip, 0 conn) 0s
+UNSAT k=4 n=13 slack=0 after 1297 iterations (19729 tree clauses, 0 bip, 0 conn) 4s
+UNSAT k=4 n=14 slack=0 after 2599 iterations (87336 tree clauses, 0 bip, 0 conn) 538s
+UNSAT k=5 n=14 slack=0 after 40 iterations (175 tree clauses, 0 bip, 0 conn) 0s
+UNSAT k=5 n=15 slack=0 after 1236 iterations (8663 tree clauses, 2 bip, 0 conn) 7s

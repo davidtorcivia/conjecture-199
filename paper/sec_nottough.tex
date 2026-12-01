@@ -1,0 +1,559 @@
+\section{Graphs that are not 1-tough}\label{sec:nottough}
+
+Throughout this section $G$ satisfies the hypothesis and $\kappa=\kappa(G)$. We prove Theorem~\ref{thm:nottough}.
+The case $\kappa=1$ is part of Theorem~\ref{thm:classes}; from now on $\kappa\ge2$.
+If $G$ is not $1$-tough it has a set $S$ with $c(G-S)=|S|+1$ (a \emph{critical set}).
+We first determine the structure of critical sets (Theorem~\ref{thm:W}, valid for all $\kappa\ge2$) and show that $G$ is traceable if some critical set has at most $2\kappa$ vertices (Proposition~\ref{prop:nt-red}).
+It then remains to show that no critical set has $2\kappa+1$ or more vertices. This is done by hand for $\kappa\le12$ (Lemma~\ref{lem:nt-small}), by a finite computer check of integer parameter tuples for $13\le\kappa\le22$ (Lemma~\ref{lem:nt-finite}), and by a uniform argument for $\kappa\ge23$ (Proposition~\ref{prop:nt-uniform}), which contains one finite exact check of $442$ parameter triples. Routine algebra, the finite checks and the proof of a classical lemma are in Appendix~\ref{app:nottough}.
+
+\subsection{Critical sets}\label{ssec:nt-critical}
+
+\begin{definition}[Critical sets and notation]\label{def:nt-notation}
+A set $S\subseteq V(G)$ is \emph{critical} if $G-S$ is disconnected and $c(G-S)=|S|+1$. For a critical set $S$ we use the notation of Table~\ref{tab:nt-notation}.
+A vertex $x$ \emph{meets} a component $D\in\mathcal C$ if $x\in D$, or $x\in S$ and $D\in\mathcal C(x)$; since $N(D)\subseteq D\cup S$, a vertex that does not meet $D$ is not in $D$ and has no neighbour in $D$.
+Two distinct vertices $x,y\in S$ \emph{overlap} if $\mathcal C(x)\cap\mathcal C(y)\ne\emptyset$, and \emph{touch} if they overlap or are adjacent.
+If every component is a clique (which is always the case, by Theorem~\ref{thm:W}), an attachment $v$ of $C$ is \emph{full} if $v$ is adjacent to every vertex of $C$ and \emph{partial} otherwise; $\pi(v)$ is the number of components of which $v$ is a partial attachment.
+\end{definition}
+
+\begin{table}[ht]\small
+\caption{Notation for a critical set $S$.}\label{tab:nt-notation}
+\begin{tabular}{@{}lp{0.66\textwidth}@{}}
+\toprule
+$s=|S|$; $\mathcal C$ & the set of components of $G-S$ (as vertex sets); $|\mathcal C|=s+1$\\
+$\mathcal C(v)$, $d(v)$, $\sigma_v$ & for $v\in S$: the components containing a neighbour of $v$; $d(v)=|\mathcal C(v)|$; $\sigma_v=\kappa+1-d(v)$\\
+$N_S(C)$, $d_S(C)$, $e_C$; $E$ & for $C\in\mathcal C$: its \emph{attachments} $\{v\in S:C\in\mathcal C(v)\}$; $d_S(C)=|N_S(C)|$; $e_C=d_S(C)-\kappa$; $E=\sum_Ce_C$\\
+$S_{\mathrm{sat}}$, $U_\kappa$, $S_{\mathrm{low}}$ & the vertices of $S$ with $d(v)=\kappa+1$ (\emph{saturated}), $d(v)=\kappa$, $d(v)\le\kappa-1$ (\emph{low})\\
+$r$, $q$, $p$; $W$, $w$ & $r=|S_{\mathrm{sat}}|$, $q=|U_\kappa|$, $p=|S_{\mathrm{low}}|$; $W=S_{\mathrm{sat}}\cup U_\kappa$, $w=|W|=r+q$\\
+$\Delta$ & $\sum_{z\in S_{\mathrm{low}}}(\sigma_z-1)$; as $\sigma_z\ge2$ for low $z$, $\Delta\ge p$, and $\Delta=0$ iff $p=0$\\
+$a_C$, $b_C$, $t_C$; $w_C$ & numbers of attachments of $C$ in $S_{\mathrm{sat}}$, $U_\kappa$, $S_{\mathrm{low}}$; $w_C=a_C+b_C$, so $w_C+t_C=\kappa+e_C$\\
+$\rho_C$ & for a fixed $R\subseteq S$: $\rho_C=|R\cap N_S(C)|$\\
+$h$, $\ell$ & $h=\lceil\kappa/2\rceil$, $\ell=\lfloor\kappa/2\rfloor$; so $h+\ell=\kappa$, $h-\ell\in\{0,1\}$, and $h+1=\iota(\kappa)$ of Lemma~\ref{lem:tools-saturated}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+By Lemma~\ref{lem:nt-basic}\,(b) below, $S_{\mathrm{sat}}$, $U_\kappa$, $S_{\mathrm{low}}$ partition $S$, so $s=r+q+p$.
+By Theorem~\ref{thm:components}, a set $A$ with $G-A$ disconnected and $c(G-A)>|A|$ has $c(G-A)=|A|+1$. Hence
+\begin{equation}\label{eq:nt-crit}
+G\text{ is not $1$-tough}\iff G\text{ has a critical set.}
+\end{equation}
+
+All induced trees in this section come from the following instance of Lemma~\ref{lem:tools-leaves}.
+
+\begin{lemma}[Attaching leaves]\label{lem:nt-leaves}
+Let $S$ be a critical set, let $F\subseteq V(G)$ induce a tree, and let $\mathcal D\subseteq\mathcal C$ be such that every $D\in\mathcal D$ is met by exactly one vertex of $F$, and this vertex lies in $S$. Then $|F|+|\mathcal D|\le\kappa+2$.
+\end{lemma}
+\begin{proof}
+For $D\in\mathcal D$ let $v_D\in F\cap S$ be the vertex of $F$ meeting $D$ and choose a neighbour $y_D$ of $v_D$ in $D$. No vertex of $F$ lies in $D$, so $y_D\notin F$; the $y_D$ lie in distinct components of $G-S$, so they are distinct and pairwise non-adjacent; and a neighbour of $y_D$ meets $D$, so $v_D$ is the only neighbour of $y_D$ in $F$. By Lemma~\ref{lem:tools-leaves}, $F\cup\{y_D:D\in\mathcal D\}$ induces a tree of order $|F|+|\mathcal D|\le\tree(G)\le\kappa+2$.
+\end{proof}
+
+\begin{lemma}[First properties]\label{lem:nt-basic}
+Let $S$ be a critical set.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $d_S(C)\ge\kappa$, that is $e_C\ge 0$, for every $C\in\mathcal C$; in particular $s\ge\kappa$.
+\item $2\le d(v)\le\kappa+1$ for every $v\in S$.
+\item Counting identities:
+\begin{gather}
+E=r-\kappa-\Delta,\qquad\text{so that } r\ge\kappa+\Delta\ge\kappa+p; \label{eq:nt-E}\\
+\sum_{C}a_C=r(\kappa+1),\qquad \sum_{C}b_C=q\kappa,\qquad \sum_{C}t_C=p\kappa-\Delta,\qquad \sum_{C}w_C=w\kappa+r. \label{eq:nt-sums}
+\end{gather}
+\item Let $x,y\in S$ be distinct. If $xy\in E(G)$ then $|\mathcal C(x)\symdiff\mathcal C(y)|\le\kappa$. If $xy\notin E(G)$ and $x,y$ overlap then $|\mathcal C(x)\symdiff\mathcal C(y)|\le\kappa-1$. Consequently, if $x$ and $y$ touch, then
+\[
+|\mathcal C(x)\cap\mathcal C(y)|\ \ge\ \tfrac12\bigl(d(x)+d(y)-\kappa\bigr),
+\]
+and $|\mathcal C(x)\cap\mathcal C(y)|\ge\tfrac12(d(x)+d(y)-\kappa+1)$ if moreover $xy\notin E(G)$.
+In every case $|\mathcal C(x)\symdiff\mathcal C(y)|\equiv d(x)+d(y)\pmod 2$.
+\item If $u\in S_{\mathrm{sat}}$ and $C\in\mathcal C(u)$, then $C$ is a clique and $u$ is adjacent to every vertex of $C$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Every path from $C$ to another component leaves $C$ through $N(C)=N_S(C)$, so $G-N_S(C)$ is disconnected and $d_S(C)\ge\kappa$.
+
+(b) The upper bound is Lemma~\ref{lem:tools-saturated}\,(a) for the components of $G-S$ as pieces. For the lower bound put $S'=S\setminus\{v\}$. The components of $G-S'$ are the $s+1-d(v)$ members of $\mathcal C\setminus\mathcal C(v)$ and one component consisting of $v$ and the members of $\mathcal C(v)$; so $c(G-S')=s+2-d(v)$, and Theorem~\ref{thm:components} gives $s+2-d(v)\le s$.
+
+(c) Count the pairs $(v,C)$ with $C\in\mathcal C(v)$. By vertices, using $d(z)=\kappa-(\sigma_z-1)$ for low $z$, the number is $(\kappa+1)r+\kappa q+(p\kappa-\Delta)$, which also gives \eqref{eq:nt-sums}; by components it is $\kappa(s+1)+E=\kappa(r+q+p+1)+E$. Compare, and use $E\ge0$ from (a).
+
+(d) If $xy\in E(G)$, apply Lemma~\ref{lem:nt-leaves} to $F=\{x,y\}$ and $\mathcal D=\mathcal C(x)\symdiff\mathcal C(y)$. If $xy\notin E(G)$ and $C\in\mathcal C(x)\cap\mathcal C(y)$, let $x,c_1,\dots,c_\nu,y$ be a shortest $x$--$y$ path in the connected graph $G[C\cup\{x,y\}]$; it is an induced path, $\nu\ge1$ and $c_i\in C$. A member of $\mathcal D=\mathcal C(x)\symdiff\mathcal C(y)$ differs from $C$, so it is met by none of the $c_i$ and by exactly one of $x,y$; Lemma~\ref{lem:nt-leaves} gives $2+\nu+|\mathcal D|\le\kappa+2$. The rest follows from $|\mathcal C(x)\cap\mathcal C(y)|=\frac12\bigl(d(x)+d(y)-|\mathcal C(x)\symdiff\mathcal C(y)|\bigr)$.
+
+(e) $u$ is adjacent to every vertex of $C$ by Lemma~\ref{lem:tools-saturated}\,(b). If $a,a'\in C$ were non-adjacent, $F=\{a,u,a'\}$ would induce a path, and every $D\in\mathcal C(u)\setminus\{C\}$ is met by $u$ only; Lemma~\ref{lem:nt-leaves} would give $3+\kappa\le\kappa+2$.
+\end{proof}
+
+We use (d) mostly in this form: \emph{if $u$ is saturated and $y\in S\setminus\{u\}$ touches $u$, then $|\mathcal C(u)\cap\mathcal C(y)|\ge\frac12(d(y)+1)$; if $v\in U_\kappa$ and $y$ touches $v$, then $|\mathcal C(v)\cap\mathcal C(y)|\ge\frac12 d(y)$.}
+For $R\subseteq S$, counting for each $C$ the pairs $\{x,y\}\subseteq R$ of which exactly one is an attachment of $C$ gives the \emph{double count on $R$}:
+\begin{equation}\label{eq:nt-plotkin}
+\sum_{C\in\mathcal C}\rho_C\bigl(|R|-\rho_C\bigr)=\sum_{\{x,y\}\subseteq R}|\mathcal C(x)\symdiff\mathcal C(y)|.
+\end{equation}
+
+\subsection{The structure theorem}\label{ssec:nt-W}
+
+\begin{theorem}[Theorem W: structure of a critical set]\label{thm:W}
+Assume the hypothesis with $\kappa\ge 2$, and let $S$ be a critical set of $G$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Pairwise intersection on $W$.} Any two distinct $u,v\in W$ overlap and satisfy $|\mathcal C(u)\symdiff\mathcal C(v)|\le\kappa$; more precisely $|\mathcal C(u)\symdiff\mathcal C(v)|\le2\ell$ if $u,v$ are both in $S_{\mathrm{sat}}$ or both in $U_\kappa$, and $\le2h-1$ otherwise.
+Equivalently: two saturated vertices share at least $h+1$ components and each misses at most $\ell$ components of the other; a saturated $u$ and $x\in U_\kappa$ share at least $\ell+1$ components, $|\mathcal C(u)\setminus\mathcal C(x)|\le h$ and $|\mathcal C(x)\setminus\mathcal C(u)|\le h-1$; two vertices of $U_\kappa$ share at least $h$ components.
+\item \emph{Size bounds.} $\kappa(r+q)+2\Delta\le 2\kappa^2-\kappa$, and this inequality is strict if $p\ge1$.
+Consequently $r+q\le 2\kappa-1$, and $r+q\le 2\kappa-2$ if $p\ge 1$; $q+p\le q+\Delta\le\kappa-1$, and $q+\Delta\le\kappa-2$ if $p\ge 1$; $\Delta\le\kappa-2$, and $\Delta\le\kappa-3$ if $\kappa\ge 4$ (by the strict inequality when $p\ge1$; if $p=0$ then $\Delta=0$).
+\item \emph{Components are cliques.} Every component has at least one saturated attachment, and at least two if $p\ge 1$. Every component is a clique, and its saturated attachments are full. Every $v\in S$ satisfies $\pi(v)\le\sigma_v$.
+\item \emph{The double count on $W$.}
+\begin{equation}\label{eq:nt-W2}
+\kappa w^2-(2\kappa^2-3\kappa-2\Delta)\,w-2\kappa r+2\sum_{C\in\mathcal C}w_Ct_C\ \le\ 0 .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The equivalence of the two forms of (1) is a size count: if $|X|=|Y|$ then $|X\setminus Y|=\frac12|X\symdiff Y|$, and if $|X|=|Y|+1$ then $|X\setminus Y|=|Y\setminus X|+1$. The two-saturated case of (1) is also Lemma~\ref{lem:tools-saturated}\,(c). The heart of (1) is the following lemma.
+
+\begin{lemma}\label{lem:nt-satW}
+Let $S$ be critical, $u\in S_{\mathrm{sat}}$ and $v\in W\setminus\{u\}$. Then $u$ and $v$ overlap.
+\end{lemma}
+\begin{proof}
+Suppose $\mathcal C(u)\cap\mathcal C(v)=\emptyset$; recall $d(u)=\kappa+1$, $d(v)\ge\kappa$. Then $uv\notin E(G)$, since otherwise Lemma~\ref{lem:nt-basic}\,(d) would give $\kappa+1+d(v)\le\kappa$.
+
+\smallskip\noindent\emph{Claim 1. No $x\in S\setminus\{u,v\}$ touches both $u$ and $v$.}
+Otherwise, by Lemma~\ref{lem:nt-basic}\,(d), $|\mathcal C(x)\cap\mathcal C(u)|\ge\frac12(d(x)+1)$ and $|\mathcal C(x)\cap\mathcal C(v)|\ge\frac12(d(x)+d(v)-\kappa)\ge\frac12d(x)$; these are disjoint subsets of $\mathcal C(x)$, so $d(x)\ge d(x)+\frac12$.
+
+\smallskip
+Let $P=(x_0,\dots,x_\lambda)$ be a shortest $u$--$v$ path; $\lambda\ge2$ and $P$ is induced. For every such path:
+(i) no component is met by both $u$ and $v$;
+(ii) if $x_i$ lies in a component $D$, then $x_{i-1}$ and $x_{i+1}$ meet $D$;
+(iii) if $i\ge1$ and $x_i$ meets some $D\in\mathcal C(u)$, then $i\le2$, and $x_2\in S$ if $i=2$. For (iii): every vertex of $D$ is adjacent to $u$ (Lemma~\ref{lem:nt-basic}\,(e)), so $x_i\in D$ forces $i=1$, and $x_i\in S$ with a neighbour $y\in D$ gives the path $u,y,x_i$.
+
+\smallskip\noindent\emph{Normalising the start.}
+If $x_2$ meets some $C_0\in\mathcal C(u)$, then $x_2\in S$ by (iii) and $x_2\ne v$ by (i); replace $x_1$ by a neighbour of $x_2$ in $C_0$ (it is adjacent to $u$, so the path stays shortest) and put $i_0=2$. The new $x_1$ is distinct from $x_3,\dots,x_\lambda$, since by (iii) for the original path no $x_i$ with $i\ge3$ meets $C_0$; so the new sequence is again a shortest $u$--$v$ path, and from now on (i)--(iii), which hold for every such path, are applied to it. Now $x_1\in C_0\in\mathcal C(u)\cap\mathcal C(x_2)$.
+Otherwise put $i_0=1$; then $x_1\in S$, since a vertex $x_1\notin S$ lies in some $D\in\mathcal C(u)$, which $x_2$ would meet by (ii). In both cases, by (iii),
+\begin{equation}\label{eq:nt-left}
+x_{i_0}\in S,\qquad\text{and no $x_i$ with $i>i_0$ meets a member of $\mathcal C(u)$.}
+\end{equation}
+The vertex $x_{i_0}\notin\{u,v\}$ touches $u$, so by Claim~1 it does not touch $v$: $x_{i_0}v\notin E(G)$ and $\mathcal C(x_{i_0})\cap\mathcal C(v)=\emptyset$.
+
+\smallskip\noindent\emph{The first vertex meeting $\mathcal C(v)$.}
+The vertex $x_{\lambda-1}$ meets a member of $\mathcal C(v)$: if it lies in a component, that component contains the neighbour $x_{\lambda-1}$ of $v$; if $x_{\lambda-1}\in S$, it is adjacent to $v$, and $|\mathcal C(x_{\lambda-1})\cap\mathcal C(v)|\ge\frac12d(x_{\lambda-1})>0$ by Lemma~\ref{lem:nt-basic}\,(b),\,(d). Let $j^*\ge1$ be the smallest index such that $x_{j^*}$ meets a member of $\mathcal C(v)$. Then $x_{j^*}\in S$ (otherwise $x_{j^*-1}$ would meet the same component by (ii), contradicting minimality or (i)), and
+\begin{equation}\label{eq:nt-jstar}
+j^*\ \ge\ i_0+1,
+\end{equation}
+because $x_{i_0}$ meets no member of $\mathcal C(v)$, and if $i_0=2$ then $x_1\in C_0\notin\mathcal C(v)$. Since $x_{i_0}$ is not adjacent to $v$, $x_{i_0+1}\ne v$, so $\lambda\ge i_0+2$, and $i_0+1\le j^*\le\lambda-1$; thus $x_{j^*}\ne v$ and $P^*$ below is well defined in both cases.
+
+\smallskip\noindent\emph{The path $P^*$.}
+If $j^*=\lambda-1$ put $\nu=0$ and $P^*=P$. If $j^*\le\lambda-2$, then $x_{j^*}v\notin E(G)$; choose $C\in\mathcal C(x_{j^*})\cap\mathcal C(v)$, a shortest path $x_{j^*},c_1,\dots,c_\nu,v$ in $G[C\cup\{x_{j^*},v\}]$ ($\nu\ge1$, $c_k\in C$), and put $P^*=(x_0,\dots,x_{j^*},c_1,\dots,c_\nu,v)$. It is an induced path on $j^*+\nu+2$ vertices: $x_0,\dots,x_{j^*}$ induce a path none of whose vertices is adjacent to $v$; $x_{j^*},c_1,\dots,c_\nu,v$ induce a path; and $x_i$ with $i<j^*$ does not meet $C$ (minimality of $j^*$, or (i) for $i=0$), so it is not adjacent to any $c_k$.
+
+\smallskip\noindent\emph{Two trees.}
+Put $\alpha_L=|\mathcal C(u)\cap\mathcal C(x_{i_0})|$ and $\alpha_R=|\mathcal C(v)\cap\mathcal C(x_{j^*})|$.
+\emph{Tree 1:} $F=V(P^*)$ and $\mathcal D=\bigl(\mathcal C(u)\setminus\mathcal C(x_{i_0})\bigr)\cup\bigl(\mathcal C(v)\setminus\mathcal C(x_{j^*})\bigr)$. A member $D$ of the first family is met by $u$, and by no vertex of $V(P^*)\setminus\{u\}$, namely not by $x_{i_0}$, by $x_1\in C_0$ when $i_0=2$ (as $C_0\in\mathcal C(x_2)$), by $x_i$ with $i>i_0$ \eqref{eq:nt-left}, by the $c_k\in C\in\mathcal C(v)$, or by $v$ (i). A member $D'$ of the second family is met by $v$, and not by $u$ (i), by $x_i$ with $1\le i\le j^*$ (minimality of $j^*$; $D'\notin\mathcal C(x_{j^*})$), or by the $c_k\in C\in\mathcal C(x_{j^*})$. Lemma~\ref{lem:nt-leaves} gives
+\begin{equation}\label{eq:nt-T1}
+(j^*+\nu+2)+(\kappa+1-\alpha_L)+(d(v)-\alpha_R)\ \le\ \kappa+2 .
+\end{equation}
+\emph{Tree 2:} $F=\{x_{i_0},\dots,x_{j^*}\}$, a path with $j^*-i_0+1\ge2$ vertices, and $\mathcal D=\bigl(\mathcal C(u)\cap\mathcal C(x_{i_0})\bigr)\cup\bigl(\mathcal C(v)\cap\mathcal C(x_{j^*})\bigr)$, a disjoint union by (i). A member of the first family is met by $x_{i_0}\in S$ and by no later $x_i$ \eqref{eq:nt-left}; a member of the second is met by $x_{j^*}\in S$ and by no $x_i$ with $i_0\le i<j^*$. Hence
+\begin{equation}\label{eq:nt-T2}
+(j^*-i_0+1)+\alpha_L+\alpha_R\ \le\ \kappa+2 .
+\end{equation}
+Adding \eqref{eq:nt-T1} and \eqref{eq:nt-T2} gives $2j^*+\nu\le i_0+\kappa-d(v)\le i_0$, and with \eqref{eq:nt-jstar}, $2j^*+\nu\le j^*-1$, which is absurd.
+\end{proof}
+
+\begin{lemma}\label{lem:nt-UU}
+Let $S$ be critical and $v_1,v_2\in U_\kappa$ distinct. Then $v_1$ and $v_2$ overlap.
+\end{lemma}
+\begin{proof}
+Suppose $A_1\cap A_2=\emptyset$, where $A_i=\mathcal C(v_i)$, $|A_i|=\kappa$. By \eqref{eq:nt-E}, $r\ge\kappa\ge2$. By Lemma~\ref{lem:nt-satW} a saturated $u$ and a vertex $x\in U_\kappa$ overlap, so by Lemma~\ref{lem:nt-basic}\,(d) $|\mathcal C(u)\symdiff\mathcal C(x)|$ is odd and at most $\kappa$, hence at most $2h-1$, and
+\begin{equation}\label{eq:nt-UU0}
+|\mathcal C(u)\cap\mathcal C(x)|\ \ge\ \ell+1\qquad(u\in S_{\mathrm{sat}},\ x\in U_\kappa).
+\end{equation}
+
+\emph{$\kappa$ even.} Then $\ell+1=\frac{\kappa+2}2$, and \eqref{eq:nt-UU0} for $x=v_1,v_2$ gives $d(u)\ge\kappa+2$ for a saturated $u$, a contradiction.
+
+\emph{$\kappa$ odd.} Then $\ell+1=\frac{\kappa+1}2$. For $x,x'\in U_\kappa$ with $\mathcal C(x)\cap\mathcal C(x')=\emptyset$ and every saturated $u$, \eqref{eq:nt-UU0} and $d(u)=\kappa+1$ give
+\begin{equation}\label{eq:nt-UU1}
+|\mathcal C(u)\cap\mathcal C(x)|=|\mathcal C(u)\cap\mathcal C(x')|=\tfrac{\kappa+1}2\quad\text{and}\quad\mathcal C(u)\subseteq\mathcal C(x)\cup\mathcal C(x').
+\end{equation}
+In particular $\mathcal C(u)\subseteq A_1\cup A_2$ and $|\mathcal C(u)\cap A_i|=\frac{\kappa+1}2$.
+
+\smallskip\noindent\emph{Step 1: $U_\kappa$ splits.}
+Let $x\in U_\kappa$. If $x\ne v_i$ and $\mathcal C(x)\cap A_i\ne\emptyset$, then by Lemma~\ref{lem:nt-basic}\,(d) $|\mathcal C(x)\symdiff A_i|$ is even and at most $\kappa$, hence at most $\kappa-1$, so $|\mathcal C(x)\cap A_i|\ge\frac{\kappa+1}2$; this also holds for $x=v_i$. So $\mathcal C(x)$ does not meet both $A_1$ and $A_2$. It meets one of them, because $x$ overlaps a saturated vertex (Lemma~\ref{lem:nt-satW}), all of whose components lie in $A_1\cup A_2$ by \eqref{eq:nt-UU1}. Hence $U_\kappa=U^{(1)}\sqcup U^{(2)}$, where $U^{(i)}$ consists of the $x$ with $\mathcal C(x)\cap A_{3-i}=\emptyset$; put $q^{(i)}=|U^{(i)}|\ge1$.
+Let $B_i=A_i\cap\bigcup_{u\in S_{\mathrm{sat}}}\mathcal C(u)$. For $x\in U^{(1)}$, \eqref{eq:nt-UU1} for the pair $x,v_2$ gives $\mathcal C(u)\subseteq\mathcal C(x)\cup A_2$, so $\mathcal C(u)\cap A_1\subseteq\mathcal C(x)$, for every saturated $u$. Hence
+\begin{equation}\label{eq:nt-UU2}
+B_1\subseteq\mathcal C(x)\ \ (x\in U^{(1)}),\qquad B_2\subseteq\mathcal C(y)\ \ (y\in U^{(2)}).
+\end{equation}
+
+\smallskip\noindent\emph{Step 2: a double count on $S_{\mathrm{sat}}$.}
+Every $C$ with $a_C\ge1$ lies in $B_1\cup B_2$. For $C\in B_i$, all of $U^{(i)}$ attaches to $C$ by \eqref{eq:nt-UU2}, so $a_C+q^{(i)}\le\kappa+e_C$, and
+\[
+a_C(r-a_C)\ \ge\ a_C(r-\kappa+q^{(i)})-r\,e_C ,
+\]
+since the difference is $a_C(\kappa-q^{(i)}-a_C)+re_C$ (identity~\ref{id:nt-UUa} of Appendix~\ref{app:nt-ident}), which is non-negative if $a_C\le\kappa-q^{(i)}$, and otherwise $0<a_C-(\kappa-q^{(i)})\le e_C$ and $a_C\le r$. Summing, with $\sum_{C\in B_i}a_C=r\frac{\kappa+1}2$ and $\sum e_C\le E$,
+$\sum_Ca_C(r-a_C)\ge r\frac{\kappa+1}2(2r-2\kappa+q)-rE$.
+Two saturated vertices overlap (Lemma~\ref{lem:nt-satW}), so by Lemma~\ref{lem:nt-basic}\,(d) their symmetric difference is even and at most $\kappa$, hence at most $\kappa-1$, so the double count \eqref{eq:nt-plotkin} on $R=S_{\mathrm{sat}}$ gives $\sum_Ca_C(r-a_C)\le(\kappa-1)\frac{r(r-1)}2$. Dividing by $r/2$ and inserting $E=r-\kappa-\Delta$ gives (identity~\ref{id:nt-UU2})
+$(\kappa+1)(r+q)+2\Delta\le2\kappa^2-\kappa+1$.
+With $r\ge\kappa+\Delta\ge\kappa+p$ this gives $(\kappa+1)(p+q)+2p\le(\kappa-1)^2<(\kappa+1)(\kappa-1)$, so
+\begin{equation}\label{eq:nt-UU3}
+p+q\ \le\ \kappa-2 .
+\end{equation}
+
+\smallskip\noindent\emph{Step 3: collapse.}
+A component $C\in A_i\setminus B_i$ has no saturated attachment and none in $U^{(3-i)}$, so $d_S(C)\le q^{(i)}+p\le q-1+p<\kappa$ by \eqref{eq:nt-UU3}, contradicting Lemma~\ref{lem:nt-basic}\,(a). So $B_i=A_i$, and $\mathcal C(x)=A_i$ for $x\in U^{(i)}$ by \eqref{eq:nt-UU2}. A component outside $A_1\cup A_2$ would have no attachment in $W$ and $d_S\le p<\kappa$. Hence $\mathcal C=A_1\sqcup A_2$, $s+1=2\kappa$, and
+\begin{equation}\label{eq:nt-UU4}
+r+q+p=2\kappa-1,\qquad r\le2\kappa-3 .
+\end{equation}
+
+\smallskip\noindent\emph{Step 4: $S_{\mathrm{low}}$ splits.}
+$v_1v_2\notin E(G)$, since otherwise $2\kappa=|A_1\symdiff A_2|\le\kappa$. Suppose a low $z$ has $\theta_i:=|\mathcal C(z)\cap A_i|\ge1$ for $i=1,2$. As $z$ overlaps $v_i$, Lemma~\ref{lem:nt-basic}\,(d) gives $\theta_i\ge\frac12d(z)$, strictly if $zv_i\notin E(G)$; as $\theta_1+\theta_2=d(z)$, both $zv_1,zv_2$ are edges. Then $F=\{v_1,z,v_2\}$ induces a path, and every $D\in(A_1\cup A_2)\setminus\mathcal C(z)$ is met by exactly one vertex of $F$ ($v_1$ or $v_2$). Lemma~\ref{lem:nt-leaves} gives $3+2\kappa-d(z)\le\kappa+2$, i.e.\ $d(z)\ge\kappa+1$, a contradiction. Hence $S_{\mathrm{low}}=S^{(1)}\sqcup S^{(2)}$ with $\mathcal C(z)\subseteq A_i$ for $z\in S^{(i)}$. Let $p^{(i)}=|S^{(i)}|$, $\Delta^{(i)}=\sum_{z\in S^{(i)}}(\sigma_z-1)$, $E^{(i)}=\sum_{C\in A_i}e_C$.
+
+\smallskip\noindent\emph{Step 5: balance.}
+Counting the pairs $(x,C)$ with $C\in A_i$ and $x\in N_S(C)$, by components and by vertices,
+$\kappa^2+E^{(i)}=r\frac{\kappa+1}2+\kappa(q^{(i)}+p^{(i)})-\Delta^{(i)}$.
+Subtracting the two equations, $\kappa\bigl((q^{(1)}+p^{(1)})-(q^{(2)}+p^{(2)})\bigr)=(E^{(1)}+\Delta^{(1)})-(E^{(2)}+\Delta^{(2)})$, whose absolute value is at most $E+\Delta=r-\kappa\le\kappa-3$ by \eqref{eq:nt-UU4}. So $q^{(1)}+p^{(1)}=q^{(2)}+p^{(2)}=:\bar m$ and $r=2\kappa-1-2\bar m$.
+
+\smallskip\noindent\emph{Step 6: a second double count on $S_{\mathrm{sat}}$.}
+Put $L_0=\kappa-\bar m=\frac{r+1}2$ and $\Lambda_i=\kappa-q^{(i)}\ge L_0$. For $C\in A_i$, $a_C+q^{(i)}+t_C=\kappa+e_C$ with $t_C\le p^{(i)}$, so $a_C\ge L_0$ and $a_C-\Lambda_i\le e_C$. Hence
+\[
+a_C(r-a_C)\ \ge\ (r-L_0-\Lambda_i)\,a_C+L_0\Lambda_i-(r-L_0)\,e_C ,
+\]
+because the difference of the first two terms is $(a_C-L_0)(\Lambda_i-a_C)$ (identity~\ref{id:nt-UUb}), which is non-negative if $a_C\le\Lambda_i$ and at least $-(r-L_0)e_C$ otherwise.
+Summing over $\mathcal C=A_1\sqcup A_2$, with $|A_i|=\kappa$, $r-L_0=\frac{r-1}2$ and $\Lambda_1+\Lambda_2=2\kappa-q=r+1+p$ by \eqref{eq:nt-UU4}, so that $\sum_i(r-L_0-\Lambda_i)=-(2+p)$:
+\[
+2\sum_{C}a_C(r-a_C)\ \ge\ -(2+p)\,r(\kappa+1)+\kappa(r+1)(r+1+p)-(r-1)E .
+\]
+As in Step~2, $2\sum_Ca_C(r-a_C)\le(\kappa-1)r(r-1)$. Subtracting and inserting $E=r-\kappa-\Delta$ gives (identity~\ref{id:nt-UU6})
+$0\ge(\kappa-1)(2r+p)+(r-1)(\Delta-p)$, which is false since $\kappa\ge2$, $r\ge1$ and $\Delta\ge p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:W}]
+(1) Distinct $u,v\in W$ overlap by Lemma~\ref{lem:nt-satW} or~\ref{lem:nt-UU}. By Lemma~\ref{lem:nt-basic}\,(d), $|\mathcal C(u)\symdiff\mathcal C(v)|\le\kappa$, with the parity of $d(u)+d(v)$; the largest even and odd integers not exceeding $\kappa$ are $2\ell$ and $2h-1$.
+
+(4) For every $C$, since $\kappa-w_C=t_C-e_C$ and $0\le w_C\le w$,
+\begin{equation}\label{eq:nt-W1}
+w_C(w-w_C)=w_C(w-\kappa)+w_C(t_C-e_C)\ \ge\ w_C(w-\kappa)+w_Ct_C-w\,e_C .
+\end{equation}
+Sum over $C$, use \eqref{eq:nt-sums} and the double count \eqref{eq:nt-plotkin} on $R=W$ with (1):
+$(w-\kappa)(w\kappa+r)-wE+\sum_Cw_Ct_C\le\sum_Cw_C(w-w_C)\le\kappa\binom w2$.
+Multiplying by $2$ and inserting $E=r-\kappa-\Delta$ gives \eqref{eq:nt-W2} (identity~\ref{id:nt-W2} of Appendix~\ref{app:nt-ident}).
+
+(2) Use $r\le w$ in \eqref{eq:nt-W2} and divide by $w>0$:
+\begin{equation}\label{eq:nt-kw}
+\kappa w+2\Delta\ \le\ 2\kappa^2-\kappa-\frac2w\sum_{C\in\mathcal C}w_Ct_C .
+\end{equation}
+So $\kappa(r+q)+2\Delta\le2\kappa^2-\kappa$; hence $w\le2\kappa-1$. With $w\ge r\ge\kappa+\Delta$ \eqref{eq:nt-E} this gives $(\kappa+2)\Delta\le\kappa(\kappa-1)<(\kappa+2)(\kappa-1)$, so $\Delta\le\kappa-2$.
+Now let $p\ge1$, take a low $z$ and $C\in\mathcal C(z)$. Then $1\le t_C\le p\le\Delta\le\kappa-2$ and $w_C\ge\kappa-t_C\ge2$, so $\sum_Cw_Ct_C>0$ and \eqref{eq:nt-kw} is strict: $\kappa(r+q)+2\Delta<2\kappa^2-\kappa$. With $\Delta\ge1$ this gives $w\le2\kappa-2$; and with $w\ge\kappa+\Delta$ it gives $(\kappa+2)\Delta<\kappa(\kappa-1)=(\kappa+2)(\kappa-3)+6$ (identity~\ref{id:nt-W2b}), so $\Delta\le\kappa-3$ when $\kappa\ge4$ (if $p=0$ then $\Delta=0$).
+Finally $q+\Delta=w-r+\Delta\le w-\kappa$ by \eqref{eq:nt-E}, which is at most $\kappa-1$, and at most $\kappa-2$ if $p\ge1$.
+
+(3) Let $C\in\mathcal C$. By Lemma~\ref{lem:nt-basic}\,(a) and (2), $a_C\ge\kappa-b_C-t_C\ge\kappa-(q+p)\ge1$, and $\ge2$ if $p\ge1$. By Lemma~\ref{lem:nt-basic}\,(e) for a saturated attachment, $C$ is a clique and its saturated attachments are full.
+Let $v\in S$ and let $\mathcal P\subseteq\mathcal C(v)$ be the components of which $v$ is a partial attachment. For $C\in\mathcal P$ choose $y^+_C\in N_C(v)$ and $y^-_C\in C\setminus N_C(v)$; they are adjacent. The set $F=\{v\}\cup\{y^\pm_C:C\in\mathcal P\}$ induces a tree (a subdivided star), and each $D\in\mathcal C(v)\setminus\mathcal P$ is met by $v$ only. Lemma~\ref{lem:nt-leaves} gives $1+2\pi(v)+d(v)-\pi(v)\le\kappa+2$, that is $\pi(v)\le\sigma_v$.
+\end{proof}
+
+\begin{lemma}\label{lem:nt-setup}
+Let $\kappa\ge2$ and let $S$ be a critical set. Then $d(v)\ge3$ for every $v\in S$. Consequently $\sigma_z\le\kappa-2$ for every $z\in S$, every low vertex $z$ has $3\le d(z)\le\kappa-1$, and $S_{\mathrm{low}}=\emptyset$ if $\kappa\le3$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:nt-basic}\,(b) it suffices to exclude $d(v)=2$, say $\mathcal C(v)=\{C_1,C_2\}$. Then $S'=S\setminus\{v\}$ has $c(G-S')=s+2-d(v)=|S'|+1$ (proof of Lemma~\ref{lem:nt-basic}\,(b)), and $G-S'$ has $s\ge\kappa\ge2$ components, so $S'$ is critical. Its component $\{v\}\cup C_1\cup C_2$ is not a clique, since a neighbour of $v$ in $C_1$ and one in $C_2$ are non-adjacent. This contradicts Theorem~\ref{thm:W}\,(3) for $S'$.
+\end{proof}
+
+\subsection{The reduction to large critical sets}\label{ssec:nt-red}
+
+We need the bipartite form of Chv\'atal's degree-sequence theorem \cite{chvatal72}; since only the contrapositive below is used, we prove it in Appendix~\ref{app:nt-chvatal} by the closure argument of Bondy and Chv\'atal \cite{bondychvatal}.
+
+\begin{lemma}[Bipartite degree criterion]\label{lem:nt-chvatal}
+Let $H$ be a bipartite graph with sides $X$ and $Y$, $|X|=|Y|=n\ge2$. If $H$ has no Hamiltonian cycle, then there are integers $i,j\ge1$ with $i+j=n$ such that at least $i$ vertices of $X$ have degree at most $i$ and at least $j$ vertices of $Y$ have degree at most $j$.
+\end{lemma}
+
+The \emph{incidence graph} $B(S,\mathcal C)$ of a critical set $S$ is the bipartite graph with sides $S$ and $\mathcal C$ in which $v$ is adjacent to $C$ if $C\in\mathcal C(v)$. Its edges are \emph{full} or \emph{partial} according to the attachment (Theorem~\ref{thm:W}\,(3)).
+
+\begin{lemma}[Lifting]\label{lem:nt-lift}
+Let $\kappa\ge2$ and $S$ be critical. Let $B'$ be a spanning subgraph of $B(S,\mathcal C)$ in which every $C\in\mathcal C$ is incident with at most one partial edge, and let $B''$ be obtained from $B'$ by adding a vertex $u_0$ adjacent to all of $\mathcal C$. If $B''$ has a Hamiltonian cycle, then $G$ has a Hamiltonian path.
+\end{lemma}
+\begin{proof}
+Both sides of $B''$ have $s+1$ vertices. Deleting $u_0$ from a Hamiltonian cycle leaves a Hamiltonian path $C_1,v_1,C_2,\dots,v_s,C_{s+1}$ of $B'$.
+Choose $\alpha_k,\beta_k\in C_k$ with $\alpha_k\sim v_{k-1}$ ($k\ge2$), $\beta_k\sim v_k$ ($k\le s$), and $\alpha_k\ne\beta_k$ unless $|C_k|=1$. For $k=1$ take $\beta_1\in N_{C_1}(v_1)$ and $\alpha_1$ any other vertex of $C_1$ (if there is one), similarly for $k=s+1$. For $2\le k\le s$ at most one of the edges $v_{k-1}C_k$, $v_kC_k$ of $B'$ is partial. If $v_kC_k$ is full, choose $\alpha_k\in N_{C_k}(v_{k-1})$ and then $\beta_k\in C_k\setminus\{\alpha_k\}$ (or $\beta_k=\alpha_k$ if $|C_k|=1$); $\beta_k$ is adjacent to $v_k$ because the attachment is full. If $v_{k-1}C_k$ is full, choose $\beta_k\in N_{C_k}(v_k)$ first and $\alpha_k$ in the same way.
+As $C_k$ is a clique (Theorem~\ref{thm:W}\,(3)), it has a Hamiltonian path $Q_k$ from $\alpha_k$ to $\beta_k$, and $Q_1,v_1,Q_2,\dots,v_s,Q_{s+1}$ is a Hamiltonian path of $G$.
+\end{proof}
+
+\begin{proposition}[Reduction]\label{prop:nt-red}
+Assume the hypothesis with $\kappa\ge2$, and let $S$ be a critical set of $G$. If $|S|\le 2\kappa$, then $G$ is traceable.
+\end{proposition}
+
+\begin{proof}
+Let $n=s+1\ge\kappa+1$. By Theorem~\ref{thm:W}\,(3), $\pi(v)\le\sigma_v$, so $\pi(v)=0$ on $S_{\mathrm{sat}}$ and $\pi(v)\le1$ on $U_\kappa$. Let $k_C$ be the number of partial edges at $C$. Then
+\begin{equation}\label{eq:nt-kC}
+k_C\le b_C+t_C\le q+p,\qquad \sum_{C}k_C=\sum_{v\in S}\pi(v)\le\sum_{v\in S}\sigma_v=q+p+\Delta ,
+\end{equation}
+and if $p\ge1$, then by Lemma~\ref{lem:nt-setup} and Theorem~\ref{thm:W}\,(2)
+\begin{equation}\label{eq:nt-pge1}
+\kappa\ge4,\qquad p\le\Delta\le\kappa-3,\qquad q+p\le q+\Delta\le\kappa-2 .
+\end{equation}
+
+\smallskip\noindent\emph{The pruned graph.}
+At every $C$ with $k_C\ge1$ keep one partial edge and delete the others (whatever $p$ is). If $p\ge1$, we first fix a low vertex $z_1$ with $d(z_1)-\pi(z_1)$ minimum, and at every $C$ such that $z_1C$ is a partial edge the edge kept is $z_1C$. Let $B'$ be the result and $B''$ as in Lemma~\ref{lem:nt-lift}; if $p\ge1$, no edge at $z_1$ is deleted. Writing $\deg$ for degrees in $B''$,
+\begin{equation}\label{eq:nt-degv}
+\deg(v)\ \ge\ d(v)-\pi(v)\ \ge\ \kappa+1-2\sigma_v\ (v\in S),\qquad \deg(z_1)=d(z_1)\ge3,\qquad\deg(u_0)=n\ge\kappa+1,
+\end{equation}
+\begin{equation}\label{eq:nt-degC}
+\deg(C)=1+d_S(C)-\max\{k_C-1,0\}\ \ge\ \kappa+2-\max\{k_C,1\}\qquad(C\in\mathcal C).
+\end{equation}
+
+\smallskip\noindent\emph{Claim Y. For $1\le j\le\kappa$, fewer than $j$ components have $\deg(C)\le j$.}
+Otherwise each of $j$ such components has $k_C\ge\kappa+2-j\ge2$, and by \eqref{eq:nt-kC}, $\kappa+2-j\le q+p$ and $j(\kappa+2-j)\le q+p+\Delta$.
+If $p=0$, then $q\le\kappa-1$ (Theorem~\ref{thm:W}\,(2)), but $j(\kappa+2-j)\ge\kappa+1$ on $1\le j\le\kappa$ (concave, with end values $\kappa+1$ and $2\kappa$).
+If $p\ge1$, then by \eqref{eq:nt-pge1} $j\ge4$ and $j(\kappa+2-j)\le2\kappa-5$, but $j(\kappa+2-j)\ge\min\{4(\kappa-2),2\kappa\}=2\kappa$ on $4\le j\le\kappa$.
+
+\smallskip\noindent\emph{Claim X. For $1\le i\le\kappa$, fewer than $i$ vertices of $S\cup\{u_0\}$ have $\deg\le i$.}
+By \eqref{eq:nt-degv}, $u_0$ and the saturated vertices have degree $\ge\kappa+1$, and vertices of $U_\kappa$ have degree $\ge\kappa-1$.
+\emph{Case $p=0$.} No vertex has degree $\le\kappa-2$. A vertex of degree $\le\kappa-1$ is a vertex of $U_\kappa$ whose partial edge was deleted, and at most $\sum_C\max\{k_C-1,0\}\le\max\{q-1,0\}\le\kappa-2$ edges were deleted. Vertices of degree $\le\kappa$ lie in $U_\kappa$, and $q\le\kappa-1$.
+\emph{Case $p\ge1$.} Vertices of degree $\le\kappa$ lie in $U_\kappa\cup S_{\mathrm{low}}$ and $q+p\le\kappa-2$; those of degree $\le\kappa-2$ lie in $S_{\mathrm{low}}$ and $p\le\kappa-3$. This settles $i\ge\kappa-2$.
+Let $1\le i\le\kappa-3$ and suppose that the set $Z_i$ of vertices of degree $\le i$ has at least $i$ elements. Then $Z_i\subseteq S_{\mathrm{low}}$, and every $z\in Z_i$ satisfies, by \eqref{eq:nt-degv},
+\begin{equation}\label{eq:nt-Zi}
+d(z)-\pi(z)\le i\qquad\text{and}\qquad\sigma_z-1\ \ge\ \tfrac12(\kappa-1-i).
+\end{equation}
+Summing, $\frac12 i(\kappa-1-i)\le\sum_{z\in Z_i}(\sigma_z-1)\le\Delta\le\kappa-3$, i.e.\ $(i-2)(i-\kappa+3)\ge0$ (identity~\ref{id:nt-claimX}), so $i\le2$ or $i=\kappa-3$.
+If $i=1$: for $z\in Z_1$ we have $z\ne z_1$ (as $\deg(z_1)\ge3$) and $d(z_1)-\pi(z_1)\le1$ by the choice of $z_1$; so \eqref{eq:nt-Zi} holds for $z$ and $z_1$, and $\Delta\ge\kappa-2$, contradicting \eqref{eq:nt-pge1}.
+If $i=2\le\kappa-3$: let $z,z'\in Z_2$ be distinct; $z_1\notin Z_2$ as $\deg(z_1)\ge3$, and $d(z_1)-\pi(z_1)\le d(z)-\pi(z)\le2$ by the choice of $z_1$, so \eqref{eq:nt-Zi} holds for the three distinct low vertices $z,z',z_1$, and $\Delta\ge\frac32(\kappa-3)>\kappa-3$.
+If $i=\kappa-3\ge3$: equality holds throughout, so $|Z_i|=i$, $\sigma_z=2$ on $Z_i$ and $Z_i=S_{\mathrm{low}}$ (every low vertex contributes at least $1$ to $\Delta$). Then $z_1\in Z_i$ and $\deg(z_1)=d(z_1)=\kappa-1>i$, a contradiction.
+
+\smallskip\noindent\emph{Conclusion.}
+If $B''$ has no Hamiltonian cycle, Lemma~\ref{lem:nt-chvatal} gives $i,j\ge1$ with $i+j=n$, at least $i$ vertices of $S\cup\{u_0\}$ of degree $\le i$ and at least $j$ components of degree $\le j$. By Claims~X and~Y, $i,j\ge\kappa+1$, so $s+1=n\ge2\kappa+2$. Hence for $s\le2\kappa$, $B''$ has a Hamiltonian cycle and $G$ is traceable by Lemma~\ref{lem:nt-lift}.
+\end{proof}
+
+\begin{remark}\label{rem:nt-sharp}
+The bound $2\kappa$ is the limit of this method. If $s=2\kappa+1$, both sides of $B''$ have $2\kappa+2$ vertices, all $s$ vertices of $S$ have degree at most $\kappa+1$, and since at most $E\le\kappa-1$ components have $e_C\ge1$ (by \eqref{eq:nt-E} and Theorem~\ref{thm:W}\,(2)), at least $\kappa+3$ components have degree at most $\kappa+1$; so $(i,j)=(\kappa+1,\kappa+1)$ always satisfies the conclusion of Lemma~\ref{lem:nt-chvatal}.
+\end{remark}
+
+\subsection{Large critical sets: parameters and counting lemmas}\label{ssec:nt-large}
+
+\begin{lemma}[Parameters of a large critical set]\label{lem:nt-range}
+Let $\kappa\ge2$ and let $S$ be a critical set with $s=2\kappa+1+j'$, $j'\ge0$. Then
+\[
+p\ge3,\qquad r+q\le2\kappa-2,\qquad r\ge\kappa+\Delta,\qquad p\le\Delta\le\kappa-3,\qquad q+\Delta\le\kappa-2 ;
+\]
+in particular $\kappa\ge6$.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{thm:W}\,(2), $r+q\le2\kappa-1$, so $p\ge2$; then $r+q\le2\kappa-2$, so $p\ge3$, and $q+\Delta\le\kappa-2$. $r\ge\kappa+\Delta$ is \eqref{eq:nt-E}. From $3\le p\le\Delta\le\kappa-2$, $\kappa\ge5$, hence $\Delta\le\kappa-3$ and $\kappa\ge6$.
+\end{proof}
+
+\begin{lemma}[Connectivity at most $12$]\label{lem:nt-small}
+If $2\le\kappa\le12$, every critical set $S$ of $G$ satisfies $|S|\le2\kappa$.
+\end{lemma}
+\begin{proof}
+Suppose $s\ge2\kappa+1$; by Lemma~\ref{lem:nt-range}, $6\le\kappa\le12$ and $3\le p\le\Delta\le\kappa-3$.
+For every $C$, $w_C=\kappa+e_C-t_C\ge\kappa-t_C\ge\kappa-p>0$, so $w_Ct_C\ge(\kappa-p)t_C$ and $\sum_Cw_Ct_C\ge(\kappa-p)(p\kappa-\Delta)$ by \eqref{eq:nt-sums}. With $r\le w$, \eqref{eq:nt-W2} gives $f(w)\le0$, where
+\[
+f(x)=\kappa x^2-(2\kappa^2-\kappa-2\Delta)\,x+2(\kappa-p)(p\kappa-\Delta),
+\]
+which is increasing on $[\kappa,\infty)$ (as $f'(x)=2\kappa x-2\kappa^2+\kappa+2\Delta>0$ there). We show $f(w)>0$.
+If $2p\le\kappa$, then $w=s-p\ge2\kappa+1-p\ge\kappa$ and, by identity~\ref{id:nt-f1} and $\Delta\ge p$,
+$f(w)\ge f(2\kappa+1-p)\ge\kappa(4\kappa+2-p-p^2)+2p>0$, because $p^2+p\le\frac{\kappa^2}4+\frac\kappa2<4\kappa+2$ for $\kappa\le14$.
+If $2p\ge\kappa+1$, then $w\ge r\ge\kappa+\Delta\ge\kappa+p$ and, by identity~\ref{id:nt-f2}, $f(w)\ge f(\kappa+p)\ge g(p)$, where $g(y)=-\kappa^3+\kappa^2+2\kappa^2y+\kappa y-(\kappa-4)y^2$. On $[0,\kappa]$, $g'(y)\ge2\kappa^2+\kappa-2(\kappa-4)\kappa=9\kappa>0$, so $g(p)\ge g(\frac{\kappa+1}2)=\frac14\bigl(\kappa^2(12-\kappa)+9\kappa+4\bigr)>0$ (identity~\ref{id:nt-f3}).
+\end{proof}
+
+From now on, until the end of Subsection~\ref{ssec:nt-uniform}, $S$ is a critical set with
+\[
+s=2\kappa+1+j',\qquad j'\ge0,
+\]
+so that Lemma~\ref{lem:nt-range} applies, and we aim at a contradiction. Put
+\[
+\Omega=\kappa(2+j')+\Delta+p+q .
+\]
+For $u\in S_{\mathrm{sat}}$ let $M(u)$ be the set of low vertices that $u$ does not overlap, $\operatorname{wt}(u)=\sum_{z\in M(u)}(d(z)+1)$ the \emph{weight missed by $u$}, and $\tau(u)=\sum_{C\in\mathcal C(u)}t_C=\sum_{z\in S_{\mathrm{low}}}|\mathcal C(u)\cap\mathcal C(z)|$. By Lemma~\ref{lem:nt-setup}, $4\le d(z)+1=\kappa+2-\sigma_z\le\kappa$ for low $z$. By \eqref{eq:nt-E}, $r\ge\kappa$, so $S_{\mathrm{sat}}\ne\emptyset$; by Theorem~\ref{thm:W}\,(3) every low vertex is overlapped by some saturated vertex.
+
+\begin{lemma}[Row inequality]\label{lem:nt-row}
+For every $u\in S_{\mathrm{sat}}$,
+\begin{equation}\label{eq:nt-star}
+\kappa r+(\kappa+1)q+2\Delta+2\tau(u)\ \le\ 2\kappa^2-\kappa .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Count $\alpha(u)=\sum_{C\in\mathcal C(u)}w_C=\sum_{x\in W}|\mathcal C(u)\cap\mathcal C(x)|$. The term $x=u$ is $\kappa+1$; by Theorem~\ref{thm:W}\,(1) the other saturated terms are at least $\kappa+1-\frac\kappa2$ and the terms with $x\in U_\kappa$ at least $\frac12(2\kappa+1-\kappa)$. On the other hand $w_C=\kappa+e_C-t_C$ and $\sum_{C\in\mathcal C(u)}e_C\le E=r-\kappa-\Delta$. So
+\[
+(\kappa+1)+(r-1)\tfrac{\kappa+2}{2}+q\,\tfrac{\kappa+1}{2}\ \le\ \alpha(u)\ \le\ \kappa(\kappa+1)+r-\kappa-\Delta-\tau(u),
+\]
+which is \eqref{eq:nt-star} (identity~\ref{id:nt-star}).
+\end{proof}
+
+\begin{lemma}[Missed weight]\label{lem:nt-L1}
+\textup{(i)} $\operatorname{wt}(u)\ge\Omega$ for every $u\in S_{\mathrm{sat}}$. \textup{(ii)} $t_C\le p-3-j'$ for every $C\in\mathcal C$.
+\end{lemma}
+\begin{proof}
+(i) By Lemma~\ref{lem:nt-basic}\,(d), $|\mathcal C(u)\cap\mathcal C(z)|\ge\frac12(d(z)+1)$ for every low $z\notin M(u)$, and $\sum_{z\in S_{\mathrm{low}}}(d(z)+1)=p\kappa-\Delta+p$. Hence $2\tau(u)\ge p\kappa-\Delta+p-\operatorname{wt}(u)$, and \eqref{eq:nt-star} with $r+q+p=2\kappa+1+j'$ gives $\operatorname{wt}(u)\ge\Omega$ (identity~\ref{id:nt-L1}).
+(ii) Let $u$ be a saturated attachment of $C$ (Theorem~\ref{thm:W}\,(3)). It overlaps the $t_C$ low attachments of $C$, so $|M(u)|\le p-t_C$, and each low vertex has weight at most $\kappa$. By (i), $(p-t_C)\kappa\ge\Omega>\kappa(2+j')$.
+\end{proof}
+
+\begin{lemma}[Counting pairs in $W$]\label{lem:nt-L2}
+With $w=r+q$ and $j'=r+q+p-2\kappa-1$,
+\begin{equation}\label{eq:nt-g}
+g_\kappa(r,q,p,\Delta):=\kappa w^2-(2\kappa^2-3\kappa-2\Delta)w-2\kappa r+2(\kappa-p+3+j')(p\kappa-\Delta)\ \le\ 0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:nt-L1}\,(ii), $w_C=\kappa+e_C-t_C\ge\kappa-p+3+j'$ for every $C$, so $\sum_Cw_Ct_C\ge(\kappa-p+3+j')(p\kappa-\Delta)$ by \eqref{eq:nt-sums}. Insert this in \eqref{eq:nt-W2}.
+\end{proof}
+
+For $\kappa\ge5$ let $\mathcal T_\kappa$ be the finite set of $(r,q,p,\Delta)\in\mathbb Z^4$ with
+\[
+3\le p\le\Delta\le\kappa-3,\quad r\ge\kappa+\Delta,\quad q\ge0,\quad r+q\le2\kappa-2,\quad q+\Delta\le\kappa-2,\quad r+q+p\ge2\kappa+1 .
+\]
+By Lemmas~\ref{lem:nt-range} and~\ref{lem:nt-L2}, the parameters of $S$ form a tuple of $\mathcal T_\kappa$ that fails the criterion
+\begin{equation*}
+\textup{(N1)}\qquad g_\kappa(r,q,p,\Delta)>0 .
+\end{equation*}
+
+\begin{lemma}[Computer-assisted]\label{lem:nt-finite}
+For $13\le\kappa\le22$ every tuple of $\mathcal T_\kappa$ satisfies \textup{(N1)}. Consequently, for $13\le\kappa\le22$ every critical set has at most $2\kappa$ vertices.
+\end{lemma}
+\begin{proof}
+The first statement is a finite computation in integer arithmetic ($14{,}186$ tuples; program \texttt{nt\_uniform23.py}, cross-checked by \texttt{nt\_tuples.py}), described in Appendix~\ref{app:nt-finite}. The second follows from the preceding paragraph.
+\end{proof}
+
+\subsection{The uniform argument for \texorpdfstring{$\kappa\ge23$}{kappa >= 23}}\label{ssec:nt-uniform}
+
+For $z\in S_{\mathrm{low}}$ let $T_z$ be the set of saturated vertices that overlap $z$ and $V_z=S_{\mathrm{sat}}\setminus T_z$; $n_z=|T_z|\ge1$ and $v_z=|V_z|=r-n_z$. Thus $u\in V_z$ if and only if $z\in M(u)$. Put $\omega_z=\lceil(d(z)+1)/2\rceil$ and $g_z=\ell-\omega_z$; then $g_z\le0$ if $\sigma_z\le3$, because $d(z)+1\ge\kappa-1$ and so $\omega_z\ge\lceil(\kappa-1)/2\rceil\ge\ell$.
+
+\begin{lemma}[Saturated vertices that do not overlap $z$]\label{lem:nt-nontoucher}
+Let $z\in S_{\mathrm{low}}$ with $V_z\ne\emptyset$, and put $d=d(z)$, $\mu_z=\kappa+2-v_z-p-q$. Then
+\textup{(a)} $\omega_z\le|\mathcal C(u)\cap\mathcal C(z)|\le\ell$ for every $u\in T_z$; in particular $g_z\ge0$;
+\textup{(b)} $\mu_z\,(s-d-\kappa)\le\sum_{u\in T_z}\bigl(\ell-|\mathcal C(u)\cap\mathcal C(z)|\bigr)\le n_zg_z$.
+\end{lemma}
+\begin{proof}
+Fix $v_0\in V_z$. (a) The lower bound is Lemma~\ref{lem:nt-basic}\,(d). For the upper bound, $\mathcal C(u)\cap\mathcal C(z)\subseteq\mathcal C(u)\setminus\mathcal C(v_0)$, which has at most $\ell$ elements by Theorem~\ref{thm:W}\,(1).
+
+(b) Write $v=v_z$, $n=n_z$. For $C\notin\mathcal C(z)$ let $\xi_C$, $\eta_C$ be its numbers of attachments in $T_z$ and $V_z$. Over the $s+1-d$ components $C\notin\mathcal C(z)$:
+$\sum\eta_C=v(\kappa+1)$; $\sum\xi_C=\sum_{u\in T_z}(\kappa+1-|\mathcal C(u)\cap\mathcal C(z)|)$; and $\sum\xi_C\eta_C=\sum_{u\in T_z}\sum_{v'\in V_z}|\mathcal C(u)\cap\mathcal C(v')|\ge(h+1)nv$ by Theorem~\ref{thm:W}\,(1) (common components of $u$ and $v'$ are not in $\mathcal C(z)$).
+If $\eta_C<v$, the $d_S(C)\ge\kappa$ attachments of $C$ are $\xi_C$ vertices of $T_z$, at most $v-1$ of $V_z$, at most $q$ of $U_\kappa$ and at most $p-1$ low vertices (not $z$); so $\xi_C\ge\mu_z$. Hence $(\xi_C-\mu_z)(1-\eta_C/v)\ge0$ for every $C\notin\mathcal C(z)$, whatever the sign of $\mu_z$. Summing,
+\[
+\sum\xi_C-\frac1v\sum\xi_C\eta_C\ \ge\ \mu_z\bigl((s+1-d)-(\kappa+1)\bigr),
+\]
+and the left side is at most $\sum_{u\in T_z}(\kappa+1-|\mathcal C(u)\cap\mathcal C(z)|)-(h+1)n=\sum_{u\in T_z}(\ell-|\mathcal C(u)\cap\mathcal C(z)|)$, each summand being at most $g_z$ by (a).
+\end{proof}
+
+Under our assumption $s-d(z)-\kappa=\sigma_z+j'\ge2$.
+
+\begin{lemma}[Low vertices with $\sigma\le3$]\label{lem:nt-pin}
+Let $z\in S_{\mathrm{low}}$ with $\sigma_z\le3$ and $V_z\ne\emptyset$. Then \textup{(i)} $g_z=0$, $\omega_z=\ell$; \textup{(ii)} for every $u\in T_z$, $|\mathcal C(u)\cap\mathcal C(z)|=\ell$, and $O(u):=\mathcal C(u)\setminus\mathcal C(z)$ has $h+1$ elements and is contained in $\mathcal C(v_0)$ for every $v_0\in V_z$; \textup{(iii)} $v_z\ge\kappa+2-p-q$.
+\end{lemma}
+\begin{proof}
+(i) $g_z\le0$ as noted, and $g_z\ge0$ by Lemma~\ref{lem:nt-nontoucher}\,(a). (ii) By Lemma~\ref{lem:nt-nontoucher}\,(a), $|\mathcal C(u)\cap\mathcal C(z)|=\ell$, so $|O(u)|=h+1$; and $\mathcal C(u)\cap\mathcal C(z)$, of size $\ell$, lies in $\mathcal C(u)\setminus\mathcal C(v_0)$, of size at most $\ell$, so they are equal and $O(u)=\mathcal C(u)\cap\mathcal C(v_0)$. (iii) Lemma~\ref{lem:nt-nontoucher}\,(b) with $g_z=0$ and $s-d(z)-\kappa\ge2$ gives $\mu_z\le0$.
+\end{proof}
+
+\begin{lemma}[L3]\label{lem:nt-L3}
+Every low vertex $z$ with $\sigma_z\le3$ is overlapped by every saturated vertex: $V_z=\emptyset$.
+\end{lemma}
+\begin{proof}
+Suppose $V_z\ne\emptyset$; write $v=v_z\ge1$, $n=n_z\ge1$, $n+v=r$, fix $v_0\in V_z$ and let $B_z=\bigcup_{u\in T_z}O(u)$. By Lemma~\ref{lem:nt-pin}\,(ii), $B_z\subseteq\mathcal C(v_0)$ and $B_z\cap\mathcal C(z)=\emptyset$, so
+\begin{equation}\label{eq:nt-Bsize}
+h+1\ \le\ |B_z|\ \le\ \kappa+1 .
+\end{equation}
+Count the pairs $(x,C)$ with $C\in\mathcal C(x)\cap B_z$. Their number is $\sum_{C\in B_z}d_S(C)\le\kappa|B_z|+E$. Each vertex of $V_z$ contributes $|B_z|$ (as $B_z\subseteq\mathcal C(v_0)$ for every $v_0\in V_z$), and each $u\in T_z$ contributes exactly $h+1$ (as $O(u)\subseteq\mathcal C(u)\cap B_z\subseteq\mathcal C(u)\setminus\mathcal C(z)=O(u)$). Hence
+\begin{equation}\label{eq:nt-count}
+v\,|B_z|+n(h+1)+\sum_{x\in U_\kappa}|\mathcal C(x)\cap B_z|\ \le\ \kappa|B_z|+r-\kappa-\Delta .
+\end{equation}
+For $x\in U_\kappa$, $|\mathcal C(v_0)\setminus\mathcal C(x)|\le h$ (Theorem~\ref{thm:W}\,(1)), so $|\mathcal C(x)\cap B_z|\ge|B_z|-h$, and \eqref{eq:nt-count} gives
+$n(h+1)-qh\le(\kappa-v-q)|B_z|+r-\kappa-\Delta$.
+If $v+q>\kappa$, use $|B_z|\ge h+1$: this becomes $(r-\kappa)h+q+\Delta\le0$ (identity~\ref{id:nt-L3a}), which is false.
+If $v+q\le\kappa$, use $|B_z|\le\kappa+1$: this becomes $rh+v\ell+q(\ell+1)\le\kappa^2-\Delta$ (identity~\ref{id:nt-L3b}). If $v\ge2\kappa-r-q$ this would give $(h-\ell)(r-\kappa)+q+\Delta\le0$ (identity~\ref{id:nt-L3c}), which is false; so $v\le2\kappa-r-q-1$. With Lemma~\ref{lem:nt-pin}\,(iii), $\kappa+2-p-q\le2\kappa-r-q-1$, so $r\le\kappa+p-3<\kappa+\Delta\le r$, a contradiction.
+\end{proof}
+
+Put $\beta=\Delta-p=\sum_{z\in S_{\mathrm{low}}}(\sigma_z-2)\ge0$, $\Gamma=\kappa-2p+1$, and let $L_{\mathrm{bad}}=\{z\in S_{\mathrm{low}}:V_z\ne\emptyset\}$; so $M(u)\subseteq L_{\mathrm{bad}}$ for every saturated $u$.
+
+\begin{lemma}[Preliminary bounds]\label{lem:nt-prereq}
+\textup{(i)} $L_{\mathrm{bad}}\ne\emptyset$; every $z\in L_{\mathrm{bad}}$ has $4\le\sigma_z\le\kappa-2$; $|L_{\mathrm{bad}}|\le\lfloor\beta/2\rfloor$.
+\textup{(ii)} $\beta\ge6$ and $\beta\ge2j'+5$.
+\textup{(iii)} $\beta+q\le\Gamma+j'$ and $\Gamma\ge6$; in particular $2p\le\kappa-5$.
+\end{lemma}
+\begin{proof}
+(i) $\operatorname{wt}(u)\ge\Omega>0$ (Lemma~\ref{lem:nt-L1}), so $M(u)\ne\emptyset$. Lemma~\ref{lem:nt-L3} gives $\sigma_z\ge4$ on $L_{\mathrm{bad}}$, Lemma~\ref{lem:nt-setup} gives $\sigma_z\le\kappa-2$, and the terms of $\beta$ are non-negative and at least $2$ on $L_{\mathrm{bad}}$.
+(ii) Each $z\in L_{\mathrm{bad}}$ has weight $\kappa+2-\sigma_z\le\kappa-2$, so for saturated $u$
+\begin{equation}\label{eq:nt-pre}
+\lfloor\beta/2\rfloor(\kappa-2)\ \ge\ \operatorname{wt}(u)\ \ge\ \Omega=\kappa(2+j')+\beta+2p+q\ \ge\ \kappa(2+j')+\beta+6 .
+\end{equation}
+If $\beta\le5$ the left side is less than $2\kappa$; so $\beta\ge6$. And $\frac\beta2(\kappa-4)\ge\kappa(2+j')+6>(\kappa-4)(2+j')$ gives $\beta>2j'+4$.
+(iii) $r\ge\kappa+p+\beta$ and $r+q+p=2\kappa+1+j'$ give $\beta+2p+q\le\kappa+1+j'$. By (ii), $\Gamma\ge\beta-j'\ge(\beta+5)/2\ge11/2$.
+\end{proof}
+
+Fix $z\in L_{\mathrm{bad}}$, $\sigma=\sigma_z$, $d=d(z)$. Let $T^W_z$ be the set of vertices of $W$ that overlap $z$, $V^W_z=W\setminus T^W_z$, $n_W=|T^W_z|$, $v_W=|V^W_z|$; so $n_W+v_W=w=2\kappa+1+j'-p$ and $v_W\ge v_z\ge1$. For $C\in\mathcal C$ let $x_C$, $y_C$ be the numbers of attachments of $C$ in $T^W_z$ and $V^W_z$; $x_C+y_C=w_C$, and $y_C=0$ for $C\in\mathcal C(z)$.
+
+\begin{lemma}[Step 1]\label{lem:nt-step1}
+$n_W>2(\kappa+1-\sigma_z-p)$, and therefore
+\begin{equation}\label{eq:nt-1}
+v_z\ \le\ v_W\ <\ p+2\sigma_z+j'-1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $v_0\in V_z$. For $x\in T^W_z$, $\mathcal C(x)\cap\mathcal C(z)\subseteq\mathcal C(x)\setminus\mathcal C(v_0)$, which has at most $\ell$ elements if $x$ is saturated and at most $h-1\le\ell$ if $x\in U_\kappa$ (Theorem~\ref{thm:W}\,(1)). So $\sum_{C\in\mathcal C(z)}x_C\le n_W\kappa/2$. For $C\in\mathcal C(z)$, every attachment in $W$ overlaps $z$, so $x_C=d_S(C)-t_C\ge\kappa-t_C$. Summing over the $d=\kappa+1-\sigma$ members of $\mathcal C(z)$ and using $\sum_Ct_C=p\kappa-\Delta$: $n_W\kappa/2\ge(\kappa+1-\sigma-p)\kappa+\Delta>(\kappa+1-\sigma-p)\kappa$. Hence $n_W>2(\kappa+1-\sigma-p)$, and $v_W=(2\kappa+1+j'-p)-n_W<p+2\sigma+j'-1$ (identity~\ref{id:nt-st1}).
+\end{proof}
+
+\begin{lemma}[Step 2]\label{lem:nt-step2}
+Let $v_0\in V_z$, $L=\kappa-p+1$, $Y_0=\sum_{C\in\mathcal C(v_0)}y_C$ and $\bar y=Y_0/(\kappa+1)$. Then $0\le\bar y\le v_W$ and
+\begin{equation}\label{eq:nt-2}
+(L-\bar y)(v_W-\bar y)\ <\ \sigma_z\,v_W .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $B_0=\mathcal C(v_0)$ (disjoint from $\mathcal C(z)$), $O=\mathcal C\setminus(\mathcal C(z)\cup B_0)$, $X_0=\sum_{C\in B_0}x_C$, $X_1=\sum_{C\in O}x_C$. As $0\le y_C\le v_W$, $0\le\bar y\le v_W$.
+\emph{Lower bound.} Any $x\in T^W_z$ and $x'\in V^W_z$ share at least $h$ components (Theorem~\ref{thm:W}\,(1)), none in $\mathcal C(z)$; so $\sum_{C\in B_0\cup O}x_Cy_C\ge n_Wv_Wh$.
+\emph{Upper bound for $X_0+X_1$.} By Lemma~\ref{lem:nt-basic}\,(d), $x\in T^W_z$ has at most $(\kappa+\sigma)/2$ components outside $\mathcal C(z)$; as $\kappa/2\le h$, $X_0+X_1\le n_Wh+n_W\sigma/2$.
+\emph{Upper bound for $\sum x_Cy_C$.} For $C\in B_0$, $z\notin N_S(C)$, so $t_C\le p-1$ and $x_C+y_C\ge L$; hence $x_Cy_C\le v_Wx_C-(L-y_C)(v_W-y_C)$. Summing over $B_0$ and using $\sum_{C\in B_0}y_C^2\ge Y_0^2/(\kappa+1)$ (Cauchy--Schwarz; identity~\ref{id:nt-CS}) gives $\sum_{C\in B_0}x_Cy_C\le v_WX_0-(\kappa+1)(L-\bar y)(v_W-\bar y)$; and $\sum_{C\in O}x_Cy_C\le v_WX_1$.
+Combining, $(\kappa+1)(L-\bar y)(v_W-\bar y)\le v_W(X_0+X_1-n_Wh)\le v_Wn_W\sigma/2<(\kappa+1)v_W\sigma$, since $n_W\le w\le2\kappa-2$.
+\end{proof}
+
+\begin{lemma}[Step 3]\label{lem:nt-step3}
+In the situation of Lemma~\ref{lem:nt-step2}:
+\textup{(a)} $\bar y<p+\sigma_z$, hence $L-\bar y>\Gamma-\sigma_z$;
+\textup{(b)} $v_W-\bar y>\frac12\bigl(v_W-\frac32\operatorname{wt}(v_0)/(\kappa+1)\bigr)$;
+\textup{(c)} if $\sigma_z<\Gamma$, then
+\begin{equation}\label{eq:nt-3}
+v_W\Bigl(1-\frac{2\sigma_z}{\Gamma-\sigma_z}\Bigr)\ <\ \frac32\cdot\frac{\operatorname{wt}(v_0)}{\kappa+1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every $x\in T^W_z$ shares at least $\ell+1\ge(\kappa+1)/2$ components with the saturated $v_0$ (Theorem~\ref{thm:W}\,(1)), so $X_0\ge n_W(\kappa+1)/2$ with $n_W=2\kappa+1+j'-p-v_W$; and as in Lemma~\ref{lem:nt-row}, $X_0+Y_0=\sum_{C\in\mathcal C(v_0)}(\kappa+e_C-t_C)\le\kappa(\kappa+1)+E-\tau(v_0)$.
+(a) With $\tau(v_0)\ge0$: $2Y_0\le(p+v_W-1-j')(\kappa+1)+2E$ (identity~\ref{id:nt-st3a}); as $E=r-\kappa-\Delta<\kappa+1$, $2\bar y<p+v_W+1-j'$, and \eqref{eq:nt-1} gives $2\bar y<2p+2\sigma$.
+(b) As in Lemma~\ref{lem:nt-L1}, $2\tau(v_0)\ge p\kappa-\Delta+p-\operatorname{wt}(v_0)$, so $2Y_0\le(v_W-1-j')(\kappa+1)+2E+\Delta+\operatorname{wt}(v_0)$ (identity~\ref{id:nt-st3b}). Here $2E+\Delta=2r-2\kappa-\Delta<2(\kappa+1)$, so, dropping $-j'$ as $j'\ge0$, $v_W-\bar y>\frac12\bigl(v_W-1-\operatorname{wt}(v_0)/(\kappa+1)\bigr)$; and $\operatorname{wt}(v_0)\ge\Omega\ge2\kappa+6$ gives $1<\frac12\operatorname{wt}(v_0)/(\kappa+1)$.
+(c) By (a) and Lemma~\ref{lem:nt-step2}, $L-\bar y>\Gamma-\sigma>0$ and $v_W-\bar y\ge0$, so \eqref{eq:nt-2} gives $v_W-\bar y<\sigma v_W/(\Gamma-\sigma)$; combine with (b).
+\end{proof}
+
+\begin{lemma}[A numerical inequality]\label{lem:nt-ineq4}
+Let $\kappa\ge23$ and let $p,j',\beta,\sigma$ be integers with $p\ge0$, $j'\ge0$, $\beta\ge6$, $2j'+5\le\beta\le\Gamma+j'$, $\sigma\ge4$, $9\sigma>2\Gamma$, where $\Gamma=\kappa-2p+1$. Then for all reals $\Omega'\ge(2+j')\kappa+2p+\beta$ and $r'\ge\kappa+p+\beta$,
+\begin{equation}\label{eq:nt-4}
+\beta\,(p+2\sigma+j'-1)(\kappa+2-\sigma)\ <\ \Omega'\,(\sigma-2)\,r' .
+\end{equation}
+For $\sigma=4$ the proof is computer-assisted.
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{lem:nt-prereq}\,(iii), $\Gamma\ge(\beta+5)/2$, so $\Gamma\ge6$ and $0\le p<\kappa/2$. The right side of \eqref{eq:nt-4} is at least $(\sigma-2)\bigl((2+j')\kappa+2p+\beta\bigr)(\kappa+p+\beta)$, and we may assume $\kappa+2-\sigma>0$.
+
+\emph{Case A: $\sigma\ge5$.} Then $\sigma-2\ge3$ and $\sigma-2\ge\frac35\sigma>\frac2{15}\Gamma$, so $\beta/(\sigma-2)\le(\Gamma+j')/(\sigma-2)<\frac{15}2+\frac{j'}3$. Writing $p+2\sigma+j'-1=2(\sigma-2)+(p+3+j')$ and using $\kappa+2-\sigma\le\kappa-3$, the left side of \eqref{eq:nt-4} divided by $\sigma-2$ is less than $\bigl(2\beta+(\frac{15}{2}+\frac{j'}{3})(p+3+j')\bigr)(\kappa-3)$. So it suffices that
+\[
+F(j')=\bigl((2+j')\kappa+2p+\beta\bigr)(\kappa+p+\beta)-2\beta(\kappa-3)-\Bigl(\tfrac{15}{2}+\tfrac{j'}{3}\Bigr)(p+3+j')(\kappa-3)\ \ge\ 0 .
+\]
+By identity~\ref{id:nt-F0}, $F(0)=(2\kappa^2-\frac72\kappa p+2p^2)+\kappa\beta+(3p+6)\beta+\beta^2-\frac{45}{2}\kappa+\frac{45}{2}p+\frac{135}{2}$. The first bracket decreases in $p$ on $[0,\frac78\kappa]$, so it is at least $\frac34\kappa^2$ for $0\le p\le\kappa/2$; with $\beta\ge6$, $F(0)>\frac34\kappa(\kappa-22)>0$ for $\kappa\ge23$. By identity~\ref{id:nt-Fj}, $F(j')-F(0)=j'\kappa(\kappa+p+\beta)-j'(\kappa-3)\bigl(\frac{17}{2}+\frac{p+j'}{3}\bigr)\ge0$, as $\frac{17}2<\kappa$, $\frac p3\le p$, $\frac{j'}3<\beta$.
+
+\emph{Case B: $\sigma=4$.} Then $\Gamma\le17$, $2p=\kappa+1-\Gamma$, and $j'\le\Gamma-5$; so $(\Gamma,j',\beta)$ is one of the $442$ integer triples with
+\begin{equation}\label{eq:nt-triples}
+6\le\Gamma\le17,\qquad 0\le j'\le\Gamma-5,\qquad \max\{6,\,2j'+5\}\le\beta\le\Gamma+j' .
+\end{equation}
+It suffices to take $\Omega'=(2+j')\kappa+2p+\beta$ and $r'=\kappa+p+\beta$. After substituting $2p=\kappa+1-\Gamma$, the right side minus the left side of \eqref{eq:nt-4} is a quadratic $Q_{\Gamma,j',\beta}(\kappa)=c_2\kappa^2+c_1\kappa+c_0$ with $c_2=9+3j'-\frac\beta2\ge\frac12(1+5j')>0$ (identity~\ref{id:nt-Q}). For each of the $442$ triples, exact arithmetic gives $Q(23)>0$ and $Q'(23)>0$ (program \texttt{nt\_uniform23.py}; Appendix~\ref{app:nt-cert}); as $Q$ is convex, $Q>0$ on $[23,\infty)$.
+\end{proof}
+
+In this subsection the hypothesis $\kappa\ge23$ is used only in the proof of Lemma~\ref{lem:nt-ineq4}: in Case~A, for $F(0)>\frac34\kappa(\kappa-22)>0$ (the other steps of Case~A need only $\kappa>\frac{17}2$), and in the finite certificate of Case~B; every other step of this subsection needs only $\kappa\ge6$, which holds by Lemma~\ref{lem:nt-range}.
+
+\begin{proposition}\label{prop:nt-uniform}
+If $\kappa\ge23$, every critical set has at most $2\kappa$ vertices.
+\end{proposition}
+\begin{proof}
+Suppose not; we are in the situation of this subsection. Split $L_{\mathrm{bad}}=L_{\mathrm{small}}\sqcup L_{\mathrm{big}}$ with $L_{\mathrm{small}}=\{z:9\sigma_z\le2\Gamma\}$, and let $\beta_{\mathrm{small}}$, $\beta_{\mathrm{big}}$ be the sums of $\sigma_z-2$ over the two parts; $\beta_{\mathrm{small}}+\beta_{\mathrm{big}}\le\beta$. For saturated $u$ let $\operatorname{wt}_{\mathrm{small}}(u)$, $\operatorname{wt}_{\mathrm{big}}(u)$ be the sums of $d(z)+1$ over $M(u)\cap L_{\mathrm{small}}$ and $M(u)\cap L_{\mathrm{big}}$. As $M(u)\subseteq L_{\mathrm{bad}}$ and $\operatorname{wt}(u)>0$,
+\begin{equation}\label{eq:nt-avg}
+r=\sum_{u\in S_{\mathrm{sat}}}\frac{\operatorname{wt}_{\mathrm{small}}(u)}{\operatorname{wt}(u)}+\sum_{u\in S_{\mathrm{sat}}}\frac{\operatorname{wt}_{\mathrm{big}}(u)}{\operatorname{wt}(u)} ,
+\end{equation}
+and in both sums we may regroup by $z$, since $z\in M(u)$ iff $u\in V_z$. Below, an inequality said to be strict ``if a set is non-empty'' reads $0=0$ when it is empty.
+
+\emph{The small sum.} Let $z\in L_{\mathrm{small}}$ and $v_0\in V_z$. Then $\sigma_z<\Gamma$ and $2\sigma_z/(\Gamma-\sigma_z)\le\frac47$, so \eqref{eq:nt-3} gives $\frac37v_z\le\frac37v_W<\frac32\operatorname{wt}(v_0)/(\kappa+1)$, hence $(d(z)+1)/\operatorname{wt}(v_0)<\frac7{2v_z}$. Summing over $V_z$ and over $L_{\mathrm{small}}$, the small sum is at most $\frac72|L_{\mathrm{small}}|\le\frac74\beta_{\mathrm{small}}\le\frac r\beta\beta_{\mathrm{small}}$, strictly if $L_{\mathrm{small}}\ne\emptyset$; the last step uses $7\beta<7\Delta<4\Delta+4\kappa\le4r$.
+
+\emph{The big sum.} By Lemma~\ref{lem:nt-L1} and \eqref{eq:nt-1}, the big sum is at most $\frac1\Omega\sum_{z\in L_{\mathrm{big}}}v_z(d(z)+1)\le\sum_{z\in L_{\mathrm{big}}}(p+2\sigma_z+j'-1)(\kappa+2-\sigma_z)/\Omega$, strictly if $L_{\mathrm{big}}\ne\emptyset$. For $z\in L_{\mathrm{big}}$ the hypotheses of Lemma~\ref{lem:nt-ineq4} hold (Lemma~\ref{lem:nt-prereq}), with $\Omega'=\Omega=(2+j')\kappa+2p+\beta+q$ and $r'=r$; so each term is less than $(\sigma_z-2)r/\beta$, and the big sum is at most $\frac r\beta\beta_{\mathrm{big}}$.
+
+Since $L_{\mathrm{bad}}\ne\emptyset$, one estimate is strict, and \eqref{eq:nt-avg} gives $r<\frac r\beta(\beta_{\mathrm{small}}+\beta_{\mathrm{big}})\le r$.
+\end{proof}
+
+\begin{remark}\label{rem:nt-overlap}
+For $23\le\kappa\le31$ the bound $s\le2\kappa$ also follows from the finite criteria alone: every tuple of $\mathcal T_\kappa$ satisfies (N1) or a second criterion (N2), which is valid by a weaker form of Lemma~\ref{lem:nt-L3} and does not use Lemmas~\ref{lem:nt-prereq}--\ref{lem:nt-ineq4}. This independent check is in Appendix~\ref{app:nt-N2} (programs \texttt{nt\_tuples.py} and \texttt{nt\_uniform23.py}).
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:nottough}}\label{ssec:nt-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nottough}]
+Let $G$ satisfy the hypothesis and be not $1$-tough. If $\kappa=1$, $G$ is traceable by Theorem~\ref{thm:classes}. Let $\kappa\ge2$. By \eqref{eq:nt-crit} $G$ has a critical set $S$, and $|S|\le2\kappa$ by Lemma~\ref{lem:nt-small} ($\kappa\le12$), Lemma~\ref{lem:nt-finite} ($13\le\kappa\le22$) or Proposition~\ref{prop:nt-uniform} ($\kappa\ge23$). By Proposition~\ref{prop:nt-red}, $G$ is traceable. The last sentence of the theorem follows, since a graph satisfying the hypothesis is either $1$-tough or not.
+\end{proof}

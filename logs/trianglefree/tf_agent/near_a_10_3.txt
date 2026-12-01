@@ -1,0 +1,2 @@
+n=10 d=3 D=4 kappa=3 alpha=5 tree=6 diam=3 bip=0 nbhd=0 I?AFfP[N?
+n=10 d=3 D=5 kappa=3 alpha=5 tree=6 diam=3 bip=0 nbhd=0 I?B@nrw}?

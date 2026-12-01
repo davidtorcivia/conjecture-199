@@ -1,0 +1,487 @@
+\section{Connectivity two: the case analysis}\label{app:classes}
+
+\providecommand{\cf}[1]{\hyperlink{cf#1}{\textup{(C#1)}}}
+\providecommand{\rc}[1]{\textsuperscript{\textsf{#1}}}
+\providecommand{\cfrow}[4]{\hypertarget{cf#1}{C#1} & #2 & #3 & #4\\}
+\newenvironment{cftab}[1][]{\par\smallskip\noindent\small\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}r@{\hspace{5pt}}p{1.55in}p{1.45in}p{2.70in}@{}}\ifx\relax#1\relax\toprule & configuration & edges & non-adjacent pairs with reason codes\\\midrule\fi}{\bottomrule\end{tabular}\par\smallskip}
+
+This appendix contains the proofs of the results of Section~\ref{sec:cl-prelim} that were only stated there: the four lemmas on induced $5$-cycles, Proposition~\ref{lem:cl-primesplit}, and Claims~\ref{lem:cl-A1}, \ref{lem:cl-A4} and~\ref{lem:cl-A5}. The notation of Section~\ref{sec:classes} is used throughout.
+
+\subsubsection*{Five-vertex configurations}
+Since the trees on five vertices are $P_5$, the chair (obtained from $K_{1,3}$ by subdividing one edge) and $K_{1,4}$, a graph has $\tree\le4$ if and only if no five of its vertices induce one of these three trees. For five distinct vertices we write
+$\mathsf{P}[a,b,c,d,e]$ if they induce the path $a\,b\,c\,d\,e$;
+$\mathsf{Ch}[c;\,a,b;\,d,e]$ if they induce the chair with edges $ca,cb,cd,de$;
+and $\mathsf{K}[c;\,a,b,d,e]$ if they induce the star with centre $c$.
+Each such assertion means that the four edges of the tree are present and the other six pairs are non-adjacent; in a graph with $\tree\le 4$ it is a contradiction.
+All the contradictions of this kind used for Theorem~\ref{lem:cl-kappa2} are numbered \textup{(C1)}--\textup{(C95)} and collected in tables, in the order in which they are used. (The only other induced tree used is the double star in the proof of Claim~\ref{lem:cl-A3}.)
+A row lists the configuration, its four edges (which are present by the hypotheses of the case in which the row is invoked), and its six non-adjacent pairs, each marked with a reason code explained just before the table.
+Three codes have the same meaning in all tables:
+\textsf{i}: both vertices lie in the independent set $I$ (or in the independent set under consideration);
+\textsf{h}: the non-adjacency is a hypothesis of the case in which the row is invoked, or holds by the choice of the vertices named there, or is a standing hypothesis of the argument (such as $u\nsim v$); when the text says ``$X\sim Y$, by (C$k$)'', row (C$k$) is the configuration obtained under the contrary assumption $X\nsim Y$, which is then coded \textsf{h};
+\textsf{e}: the non-adjacency was proved earlier in the same argument, in the sentence that introduces the vertex concerned or after it.
+The program \texttt{classes\_table\_check.py} checks mechanically that every row lists exactly the six pairs that are not edges of its tree and that every code used is explained; it does not check the reasons.
+
+\subsubsection*{Co-connected sets}
+A set $M\subseteq V(G)$ is \emph{co-connected} if $\overline{G}[M]$ is connected. For $W\subseteq V(G)$, the \emph{co-components} of $W$ are the vertex sets of the components of $\overline{G}[W]$. We use two obvious facts:
+\textup{(Co1)} two vertices in different co-components of $W$ are adjacent;
+\textup{(Co2)} if $M$ is co-connected and a vertex $t\notin M$ has both a neighbour and a non-neighbour in $M$, then there are $p,q\in M$ with $p\nsim q$, $t\sim p$ and $t\nsim q$ (some edge of $\overline{G}[M]$ joins $M\cap N(t)$ to $M\setminus N(t)$).
+
+\subsection{Proofs of the lemmas on induced \texorpdfstring{$5$}{5}-cycles}\label{app:cl-c5}
+
+Here $G$, $C=v_0v_1v_2v_3v_4$, $N(C)$, $N_C(x)$ and $R(C)$ are as in Section~\ref{sec:cl-prelim}; indices are modulo $5$, and the rotations and reflections of $C$ are used to normalise positions.
+
+\begin{proof}[Proof of Lemma~\ref{lem:cl-c5-three}]
+Suppose $1\le|N_C(x)|\le 2$. Two distinct vertices of $C$ are consecutive or at distance two on $C$, so up to symmetry $N_C(x)$ is $\{v_0\}$, $\{v_0,v_1\}$ or $\{v_0,v_2\}$; these cases give \cf{1}, \cf{2} and \cf{3} respectively.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:cl-c5-far}]
+Let $y\in R(C)$ be a neighbour of $u$. By Lemma~\ref{lem:cl-c5-three}, $|N_C(u)|\ge 3$. Suppose $|N_C(u)|\le 4$. A set of three vertices of $C$ consists of three consecutive vertices or of two consecutive vertices and the vertex opposite to them, and a set of four vertices is the complement of one vertex;
+so up to symmetry $N_C(u)$ is $\{v_0,v_1,v_2\}$, $\{v_0,v_1,v_3\}$ or $\{v_0,v_1,v_2,v_3\}$, and these cases give \cf{4}, \cf{5} and \cf{6} respectively.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:cl-c5-join}]
+Let $y\in R(C)$ with $u\sim y$. By Lemma~\ref{lem:cl-c5-far}, $u$ is complete to $V(C)$; in particular $x\ne u$. Also $x\nsim y$, since otherwise Lemma~\ref{lem:cl-c5-far}, applied to $x$, would make $x$ complete to $V(C)$.
+Let $v_i$ be a vertex of $C$ with $x\nsim v_i$. By Lemma~\ref{lem:cl-c5-three}, $x$ has at most two non-neighbours on $C$, so $x$ is adjacent to $v_{i+2}$ or to $v_{i+3}$; by the reflection of $C$ fixing $v_i$ we may assume $x\sim v_{i+2}$.
+If $u\nsim x$, we have \cf{7}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:cl-c5-dom}]
+Suppose that $G$ has an independent set of four vertices, and choose one, $I$, with $|I\cap V(C)|$ maximum. Since $\alpha(C)=2$, $|I\cap V(C)|\le 2$.
+By the assumption and Lemma~\ref{lem:cl-c5-three}, every vertex of $I\setminus V(C)$ has at least three neighbours on $C$.
+
+\emph{Case $|I\cap V(C)|=2$.} We may assume $I\cap V(C)=\{v_0,v_2\}$; let $I\setminus V(C)=\{x,y\}$. Both $x$ and $y$ are non-adjacent to $v_0,v_2$ and have at least three neighbours on $C$, so $N_C(x)=N_C(y)=\{v_1,v_3,v_4\}$, and we have \cf{8}.
+
+\emph{Case $|I\cap V(C)|=1$.} We may assume $I\cap V(C)=\{v_0\}$; let $I\setminus V(C)=\{x_1,x_2,x_3\}$. Each $x_r$ is non-adjacent to $v_0$ and has at most one non-neighbour among $v_1,\dots,v_4$.
+If $v_1$ were adjacent to $x_1,x_2,x_3$, we would have \cf{9}. So $v_1$ is non-adjacent to some $x_r$, say to $x_1$, and $N_C(x_1)=\{v_2,v_3,v_4\}$.
+In the same way $v_4$ is non-adjacent to some $x_s$, where $s\ne 1$ because $x_1\sim v_4$; say $s=2$, so $N_C(x_2)=\{v_1,v_2,v_3\}$. Now \cf{10}.
+
+\emph{Case $I\cap V(C)=\emptyset$.} For $i\in\mathbb{Z}_5$ let $M_i=I\setminus N(v_i)$.
+We have $|M_i|\ge 1$, since otherwise $\{v_i\}\cup I$ induces a $K_{1,4}$; and $|M_i|\le 2$, since otherwise $v_i$ and three vertices of $M_i$ form an independent set of four vertices meeting $V(C)$, contrary to the choice of $I$.
+Each $x\in I$ has at most two non-neighbours on $C$, so it lies in at most two of the sets $M_i$; hence $\sum_i|M_i|\le 8<10$ and some $M_i$ is a singleton, say $M_0=\{x_1\}$.
+We claim $x_1\in M_2$. Since $|M_0\cup M_2|\le 3<|I|$, there is $x_c\in I$ adjacent to both $v_0$ and $v_2$; in particular $x_c\ne x_1$. Suppose $x_1\sim v_2$, and pick $x_b\in M_2$. Then $x_b\ne x_1$, hence $x_b\notin M_0$ and $x_b\sim v_0$; and $x_b\ne x_c$ because $x_c\sim v_2$. This gives \cf{11}, which proves the claim.
+By the reflection of $C$ fixing $v_0$, also $x_1\in M_3$. Thus $x_1$ is non-adjacent to $v_0,v_2,v_3$, contradicting $|N_C(x_1)|\ge 3$.
+\end{proof}
+
+\noindent Codes in \textup{(C1)}--\textup{(C11)}:
+\textsf{c}: two non-consecutive vertices of $C$ ($C$ is induced);
+\textsf{n}: one vertex is $x$, $u$, $x_1$ or $x_2$, whose set $N_C(\cdot)$ is fixed by the case, and the other is a vertex of $C$ outside that set;
+\textsf{r}: one vertex is $y\in R(C)$, the other is on $C$;
+\textsf{m}: $x\in M_i$ means $x\nsim v_i$.
+
+\begin{cftab}
+\cfrow{1}{$\mathsf{P}[x,v_0,v_1,v_2,v_3]$}{$xv_0$, $v_0v_1$, $v_1v_2$, $v_2v_3$}{$xv_1$\rc{n}, $xv_2$\rc{n}, $xv_3$\rc{n}, $v_0v_2$\rc{c}, $v_0v_3$\rc{c}, $v_1v_3$\rc{c}}
+\cfrow{2}{$\mathsf{P}[x,v_1,v_2,v_3,v_4]$}{$xv_1$, $v_1v_2$, $v_2v_3$, $v_3v_4$}{$xv_2$\rc{n}, $xv_3$\rc{n}, $xv_4$\rc{n}, $v_1v_3$\rc{c}, $v_1v_4$\rc{c}, $v_2v_4$\rc{c}}
+\cfrow{3}{$\mathsf{Ch}[v_0;\,x,v_1;\,v_4,v_3]$}{$v_0x$, $v_0v_1$, $v_0v_4$, $v_4v_3$}{$xv_1$\rc{n}, $xv_4$\rc{n}, $xv_3$\rc{n}, $v_1v_4$\rc{c}, $v_1v_3$\rc{c}, $v_0v_3$\rc{c}}
+\cfrow{4}{$\mathsf{P}[y,u,v_0,v_4,v_3]$}{$yu$, $uv_0$, $v_0v_4$, $v_4v_3$}{$yv_0$\rc{r}, $yv_4$\rc{r}, $yv_3$\rc{r}, $uv_4$\rc{n}, $uv_3$\rc{n}, $v_0v_3$\rc{c}}
+\cfrow{5}{$\mathsf{Ch}[v_3;\,v_2,v_4;\,u,y]$}{$v_3v_2$, $v_3v_4$, $v_3u$, $uy$}{$v_2v_4$\rc{c}, $v_2u$\rc{n}, $v_4u$\rc{n}, $v_2y$\rc{r}, $v_4y$\rc{r}, $v_3y$\rc{r}}
+\cfrow{6}{$\mathsf{Ch}[u;\,y,v_1;\,v_3,v_4]$}{$uy$, $uv_1$, $uv_3$, $v_3v_4$}{$yv_1$\rc{r}, $yv_3$\rc{r}, $yv_4$\rc{r}, $v_1v_3$\rc{c}, $v_1v_4$\rc{c}, $uv_4$\rc{n}}
+\cfrow{7}{$\mathsf{Ch}[u;\,y,v_i;\,v_{i+2},x]$}{$uy$, $uv_i$, $uv_{i+2}$, $v_{i+2}x$}{$yv_i$\rc{r}, $yv_{i+2}$\rc{r}, $yx$\rc{e}, $v_iv_{i+2}$\rc{c}, $v_ix$\rc{h}, $ux$\rc{h}}
+\cfrow{8}{$\mathsf{K}[v_1;\,v_0,v_2,x,y]$}{$v_1v_0$, $v_1v_2$, $v_1x$, $v_1y$}{$v_0v_2$\rc{i}, $v_0x$\rc{i}, $v_0y$\rc{i}, $v_2x$\rc{i}, $v_2y$\rc{i}, $xy$\rc{i}}
+\cfrow{9}{$\mathsf{K}[v_1;\,v_0,x_1,x_2,x_3]$}{$v_1v_0$, $v_1x_1$, $v_1x_2$, $v_1x_3$}{$v_0x_1$\rc{i}, $v_0x_2$\rc{i}, $v_0x_3$\rc{i}, $x_1x_2$\rc{i}, $x_1x_3$\rc{i}, $x_2x_3$\rc{i}}
+\cfrow{10}{$\mathsf{P}[x_1,v_4,v_0,v_1,x_2]$}{$x_1v_4$, $v_4v_0$, $v_0v_1$, $v_1x_2$}{$x_1v_0$\rc{i}, $x_1x_2$\rc{i}, $v_0x_2$\rc{i}, $x_1v_1$\rc{n}, $v_4x_2$\rc{n}, $v_4v_1$\rc{c}}
+\cfrow{11}{$\mathsf{P}[x_1,v_2,x_c,v_0,x_b]$}{$x_1v_2$, $v_2x_c$, $x_cv_0$, $v_0x_b$}{$x_1x_c$\rc{i}, $x_1x_b$\rc{i}, $x_cx_b$\rc{i}, $x_1v_0$\rc{m}, $v_2v_0$\rc{c}, $v_2x_b$\rc{m}}
+\end{cftab}
+
+\subsection{Proof of Proposition~\ref{lem:cl-primesplit}}\label{app:cl-primesplit}
+
+Throughout, $G$ is as in the proposition; no assumption on $\kappa(G)$ is made.
+
+\subsubsection*{Step 1: $G$ has no induced $5$-cycle}
+Suppose $C$ is an induced $5$-cycle of $G$, and let $R=R(C)$. Since $\alpha(G)\ge 4$, Lemma~\ref{lem:cl-c5-dom} gives $R\ne\emptyset$.
+Let $U_0$ be the set of vertices of $N(C)$ that have a neighbour in $R$, and $W=V(G)\setminus(R\cup U_0)=V(C)\cup(N(C)\setminus U_0)$.
+The complement of $C_5$ is $C_5$, so $V(C)$ is co-connected; let $M$ be the co-component of $W$ that contains $V(C)$. Then $5\le|M|<|V(G)|$, and we show that $M$ is a module, contradicting primeness. Let $z\notin M$.
+If $z\in W\setminus M$, then $z$ is complete to $M$ by (Co1).
+If $z\in R$, then $z$ has no neighbour on $C$, and its neighbours in $N(C)$ lie in $U_0$; so $z$ is anticomplete to $W$.
+Let $z\in U_0$, and let $y\in R$ be a neighbour of $z$; by the previous sentence $y$ is anticomplete to $W$. For $p\in M$ let $d(p)$ be the distance from $p$ to $V(C)$ in $\overline{G}[M]$; we show $z\sim p$ by induction on $d(p)$.
+If $d(p)=0$, then $z\sim p$ by Lemma~\ref{lem:cl-c5-far}.
+If $d(p)=1$, then $p\in N(C)\setminus U_0$ is non-adjacent to some vertex of $C$, so $z\sim p$ by Lemma~\ref{lem:cl-c5-join}.
+If $d=d(p)\ge 2$, let $p_0,\dots,p_d=p$ be a shortest path in $\overline{G}[M]$ from $V(C)$ to $p$. Then $z\sim p_{d-2}$ and $z\sim p_{d-1}$ by induction, and $p_{d-2}\sim p_d$ as the path is shortest; if $z\nsim p_d$ we have \cf{12}.
+So $M$ is a module with $2\le|M|<|V(G)|$, a contradiction.
+
+\subsubsection*{Step 2: set-up}
+Let $I$ be a maximum independent set of $G$ chosen so that $G-I$ has as many edges as possible, and let $H=V(G)\setminus I$. Then $|I|=\alpha(G)\ge 4$ and all neighbours of a vertex of $I$ lie in $H$.
+\begin{itemize}
+\item[(F1)] $1\le|N_I(u)|\le 3$ for every $u\in H$: the lower bound by the maximality of $I$, the upper bound by \cf{13}.
+\item[(F2)] If $u\in H$ and $N_I(u)=\{x\}$, then $d_H(u)\ge d(x)-1$. Indeed $I'=(I\setminus\{x\})\cup\{u\}$ is a maximum independent set, and $G-I'$ is obtained from $G-I$ by deleting the $d_H(u)$ edges from $u$ to $H$ and adding the $d(x)-1$ edges from $x$ to $N(x)\setminus\{u\}\subseteq H\setminus\{u\}$; by the choice of $I$, $d(x)-1\le d_H(u)$.
+\end{itemize}
+For non-adjacent $u,v\in H$:
+\begin{itemize}
+\item[(N1)] there are no $x_a\in N_I(u)\setminus N_I(v)$, $x_b\in N_I(v)\setminus N_I(u)$ and $x_c\in N_I(u)\cap N_I(v)$, by \cf{14};
+\item[(N2)] if $N_I(u)\subsetneq N_I(v)$, then $|N_I(v)\setminus N_I(u)|=1$: otherwise take $x_1\in N_I(u)$ (by (F1)) and distinct $x_2,x_3\in N_I(v)\setminus N_I(u)$, and we have \cf{15};
+\item[(N3)] if $N_I(u)=N_I(v)$, then $|N_I(u)|\ge 2$, since $N_I(u)=N_I(v)=\{x\}$ would make $(I\setminus\{x\})\cup\{u,v\}$ independent.
+\end{itemize}
+Consequently, for non-adjacent $u,v\in H$, either $N_I(u)\cap N_I(v)=\emptyset$ (a \emph{disjoint pair}), or the two sets meet and by (N1) one contains the other: then either $N_I(u)=N_I(v)$, of size at least two by (N3), or one is a proper subset of the other (a \emph{nested pair}).
+For a nested pair with $N_I(u)\subsetneq N_I(v)$, (N2) and (F1) give $(|N_I(u)|,|N_I(v)|)\in\{(1,2),(2,3)\}$.
+We show that there is no nested pair (Step 3) and no disjoint pair (Step 4), and conclude in Step 5.
+
+\noindent Codes in \textup{(C12)}--\textup{(C15)}:
+\textsf{w}: one vertex is $y$, which is anticomplete to $W$;
+\textsf{g}: two consecutive vertices of the path $p_{d-2}p_{d-1}p_d$ of $\overline{G}$.
+
+\begin{cftab}
+\cfrow{12}{$\mathsf{Ch}[z;\,y,p_{d-1};\,p_{d-2},p_d]$}{$zy$, $zp_{d-1}$, $zp_{d-2}$, $p_{d-2}p_d$}{$yp_{d-1}$\rc{w}, $yp_{d-2}$\rc{w}, $yp_d$\rc{w}, $p_{d-1}p_{d-2}$\rc{g}, $p_{d-1}p_d$\rc{g}, $zp_d$\rc{h}}
+\cfrow{13}{$\mathsf{K}[u;\,a,b,d,e]$}{$ua$, $ub$, $ud$, $ue$}{$ab$\rc{i}, $ad$\rc{i}, $ae$\rc{i}, $bd$\rc{i}, $be$\rc{i}, $de$\rc{i}}
+\cfrow{14}{$\mathsf{P}[x_a,u,x_c,v,x_b]$}{$x_au$, $ux_c$, $x_cv$, $vx_b$}{$x_ax_c$\rc{i}, $x_ax_b$\rc{i}, $x_cx_b$\rc{i}, $x_av$\rc{h}, $ux_b$\rc{h}, $uv$\rc{h}}
+\cfrow{15}{$\mathsf{Ch}[v;\,x_2,x_3;\,x_1,u]$}{$vx_2$, $vx_3$, $vx_1$, $x_1u$}{$x_2x_3$\rc{i}, $x_2x_1$\rc{i}, $x_3x_1$\rc{i}, $x_2u$\rc{h}, $x_3u$\rc{h}, $vu$\rc{h}}
+\end{cftab}
+
+\subsubsection*{Step 3: there is no nested pair}
+Suppose that $u,v\in H$, $u\nsim v$ and $N_I(u)\subsetneq N_I(v)=N_I(u)\cup\{x_2\}$. Let
+$J=I\setminus N_I(v)$ and $H_J=\{w\in H : N_I(w)\cap J\ne\emptyset\}$.
+Then $J\ne\emptyset$ as $|I|\ge 4>|N_I(v)|$, and $u,v\notin H_J$. For $w\in H_J$ let $x_k$ denote a vertex of $N_I(w)\cap J$; then $x_k\nsim u,v$. We classify $w\in H_J$ by its adjacency to $u$ and $v$.
+\begin{itemize}
+\item[(a)] \emph{If $w\sim u$ and $w\sim v$, then $|N_I(v)|=2$, $N_I(w)=N_I(v)\cup\{x_k\}$, and $w$ is complete to $\{u,v\}\cup N_I(v)$.}
+First $w\sim x_2$, by \cf{16}. Second $w\sim x_1$ for every $x_1\in N_I(u)$, by \cf{17}.
+So $N_I(v)\cup\{x_k\}\subseteq N_I(w)$, and (F1) forces $|N_I(v)|=2$ and equality.
+\item[(b)] \emph{The case $w\sim u$, $w\nsim v$ does not occur.}
+For every $x_1\in N_I(u)$ we have $w\sim x_1$, by \cf{18}.
+So $N_I(w)$ meets $N_I(v)$ and contains $x_k\notin N_I(v)$; by (N1) and (N2) for the pair $w,v$, $N_I(w)=N_I(v)\cup\{x_k\}$, so $w\sim x_2$.
+If $|N_I(v)|=3$ this contradicts (F1); if $|N_I(v)|=2$ we have \cf{19}.
+\item[(c)] \emph{If $w\nsim u$ and $w\sim v$, then $N_I(w)=N_I(u)\cup\{x_k\}$; in particular $w\nsim x_2$.}
+For every $x_1\in N_I(u)$ we have $w\sim x_1$, by \cf{20}. So $N_I(u)\subsetneq N_I(u)\cup\{x_k\}\subseteq N_I(w)$, and (N2) for the pair $u,w$ gives equality.
+\item[(d)] \emph{If $w\nsim u$ and $w\nsim v$, then $N_I(w)\cap N_I(v)=\emptyset$.}
+Otherwise (N1) for $w,v$ gives $N_I(v)\subsetneq N_I(w)$, so $|N_I(w)\setminus N_I(u)|\ge 2$, contradicting (N2) for $u,w$.
+\end{itemize}
+By (b), every $w\in H_J$ is of exactly one \emph{type} (a), (c) or (d).
+
+\medskip\noindent\emph{Subcase $(1,2)$: $N_I(u)=\{x_1\}$, $N_I(v)=\{x_1,x_2\}$.}
+
+\smallskip\noindent\emph{No vertex of $H_J$ is of type \textup{(c)}.} Suppose $w$ is of type (c), so $N_I(w)=\{x_1,x_k\}$.
+The set $N(x_1)\setminus\{u\}$ has $d(x_1)-1$ elements, among them $v$ and $w$, which are not neighbours of $u$. By (F2), $d_H(u)\ge d(x_1)-1$, so at least two neighbours of $u$ in $H$ lie outside $N(x_1)$.
+Let $z\in H$ be one of them; then $z\ne v,w$. If $z\in H_J$, then $z$ is of type (a) by (b), and (a) gives $z\sim x_1$, which is false; so $N_I(z)\subseteq\{x_1,x_2\}$, and $N_I(z)=\{x_2\}$ by (F1).
+Now $z\sim w$ by \cf{21}, and then \cf{22}, a contradiction.
+
+\smallskip\noindent\emph{A non-trivial module.} Let $S=\{u,v,x_1,x_2\}$ and
+$W=V(G)\setminus(J\cup H_J)=\{x_1,x_2\}\cup\{z\in H : N_I(z)\subseteq\{x_1,x_2\}\}$.
+The non-adjacent pairs inside $S$ are $x_1x_2$, $x_2u$ and $uv$, so $\overline{G}[S]$ is the path $x_1\,x_2\,u\,v$ and $S$ is co-connected. Let $M$ be the co-component of $W$ containing $S$; then $4\le|M|<|V(G)|$, as $J\ne\emptyset$.
+We show that $M$ is a module. Let $t\notin M$.
+\begin{itemize}
+\item If $t\in W\setminus M$, then $t$ is complete to $M$ by (Co1).
+\item If $t\in J$, then $t$ is anticomplete to $W$: it is non-adjacent to $x_1,x_2\in I$, and to every $z\in H\cap W$ as $N_I(z)\subseteq\{x_1,x_2\}$.
+\item Let $t\in H_J$ be of type (d), so $t\nsim u,v,x_1,x_2$. We show that $t$ is anticomplete to $W$. Suppose $t\sim z$ for some $z\in W\setminus S$; then $z\in H$, $\emptyset\ne N_I(z)\subseteq\{x_1,x_2\}$, and $x_k\nsim z$ for $x_k\in N_I(t)\cap J$.
+If $z\nsim v$, pick $x_i\in N_I(z)$ (note $x_i\sim v$): \cf{23}.
+If $z\sim v$, $z\nsim u$ and $z\sim x_1$: \cf{24}.
+If $z\sim v$, $z\nsim u$ and $z\nsim x_1$ (so $z\sim x_2$): \cf{25}.
+If $z\sim v$ and $z\sim u$: \cf{26}.
+\item Let $t\in H_J$ be of type (a), so $t$ is complete to $S$ and $N_I(t)=\{x_1,x_2,x_k\}$ with $x_k\in J$; recall that $x_k$ is anticomplete to $W$.
+For $p\in M$ let $d(p)$ be the distance from $p$ to $S$ in $\overline{G}[M]$; we show $t\sim p$ by induction on $d(p)$. For $d(p)=0$ this holds.
+Let $d(p)=1$; then $p\in H$, $\emptyset\ne N_I(p)\subseteq\{x_1,x_2\}$, and $p$ is non-adjacent to some vertex of $S$. Suppose $t\nsim p$.
+If $p\nsim x_1$ (so $p\sim x_2$): \cf{27}. If $p\nsim x_2$ (so $p\sim x_1$): \cf{28}.
+If $p\sim x_1,x_2$ and $p\nsim u$: \cf{29}. If $p\sim x_1,x_2,u$ and $p\nsim v$: \cf{30}.
+Let $d=d(p)\ge 2$, and let $p_0,\dots,p_d=p$ be a shortest path in $\overline{G}[M]$ from $S$ to $p$. As in Step~1, $t\sim p_{d-2},p_{d-1}$ by induction and $p_{d-2}\sim p_d$; if $t\nsim p_d$ we have \cf{31}.
+\end{itemize}
+As no vertex of $H_J$ is of type (c), $M$ is a module with $2\le|M|<|V(G)|$, a contradiction.
+
+\noindent Codes in \textup{(C16)}--\textup{(C31)}:
+\textsf{J}: one vertex is $x_k\in J$, the other is $u$ or $v$;
+\textsf{n}: one vertex has the neighbourhood in $I$ stated in the text ($x_2\notin N_I(u)$; $N_I(u)=\{x_1\}$; $N_I(w)=\{x_1,x_k\}$; $N_I(z)=\{x_2\}$; $N_I(z)\subseteq\{x_1,x_2\}$), the other is a vertex of $I$ outside it;
+\textsf{d}: one vertex is $t$ of type (d), the other is $u$, $v$ or in $N_I(v)$;
+\textsf{w}: one vertex is $x_k\in J$, the other is in $W$;
+\textsf{g}: two consecutive vertices of the path $p_{d-2}p_{d-1}p_d$ of $\overline{G}$.
+
+\begin{cftab}
+\cfrow{16}{$\mathsf{Ch}[w;\,x_k,u;\,v,x_2]$}{$wx_k$, $wu$, $wv$, $vx_2$}{$x_ku$\rc{J}, $x_kv$\rc{J}, $x_kx_2$\rc{i}, $uv$\rc{h}, $ux_2$\rc{n}, $wx_2$\rc{h}}
+\cfrow{17}{$\mathsf{Ch}[w;\,x_k,x_2;\,u,x_1]$}{$wx_k$, $wx_2$, $wu$, $ux_1$}{$x_kx_2$\rc{i}, $x_kx_1$\rc{i}, $x_2x_1$\rc{i}, $x_ku$\rc{J}, $x_2u$\rc{n}, $wx_1$\rc{h}}
+\cfrow{18}{$\mathsf{P}[x_k,w,u,x_1,v]$}{$x_kw$, $wu$, $ux_1$, $x_1v$}{$x_ku$\rc{J}, $x_kv$\rc{J}, $x_kx_1$\rc{i}, $wx_1$\rc{h}, $wv$\rc{h}, $uv$\rc{h}}
+\cfrow{19}{$\mathsf{Ch}[w;\,x_k,u;\,x_2,v]$}{$wx_k$, $wu$, $wx_2$, $x_2v$}{$x_ku$\rc{J}, $x_kv$\rc{J}, $x_kx_2$\rc{i}, $ux_2$\rc{n}, $uv$\rc{h}, $wv$\rc{h}}
+\cfrow{20}{$\mathsf{P}[x_k,w,v,x_1,u]$}{$x_kw$, $wv$, $vx_1$, $x_1u$}{$x_kv$\rc{J}, $x_ku$\rc{J}, $x_kx_1$\rc{i}, $wx_1$\rc{h}, $wu$\rc{h}, $vu$\rc{h}}
+\cfrow{21}{$\mathsf{P}[x_2,z,u,x_1,w]$}{$x_2z$, $zu$, $ux_1$, $x_1w$}{$x_2u$\rc{n}, $x_2x_1$\rc{i}, $x_2w$\rc{n}, $zx_1$\rc{h}, $zw$\rc{h}, $uw$\rc{h}}
+\cfrow{22}{$\mathsf{Ch}[w;\,x_k,x_1;\,z,x_2]$}{$wx_k$, $wx_1$, $wz$, $zx_2$}{$x_kx_1$\rc{i}, $x_kx_2$\rc{i}, $x_1x_2$\rc{i}, $x_kz$\rc{n}, $x_1z$\rc{n}, $wx_2$\rc{n}}
+\cfrow{23}{$\mathsf{P}[x_k,t,z,x_i,v]$}{$x_kt$, $tz$, $zx_i$, $x_iv$}{$x_kz$\rc{n}, $x_kx_i$\rc{i}, $x_kv$\rc{J}, $tx_i$\rc{d}, $tv$\rc{d}, $zv$\rc{h}}
+\cfrow{24}{$\mathsf{P}[x_k,t,z,x_1,u]$}{$x_kt$, $tz$, $zx_1$, $x_1u$}{$x_kz$\rc{n}, $x_kx_1$\rc{i}, $x_ku$\rc{J}, $tx_1$\rc{d}, $tu$\rc{d}, $zu$\rc{h}}
+\cfrow{25}{$\mathsf{P}[x_k,t,z,v,x_1]$}{$x_kt$, $tz$, $zv$, $vx_1$}{$x_kz$\rc{n}, $x_kv$\rc{J}, $x_kx_1$\rc{i}, $tv$\rc{d}, $tx_1$\rc{d}, $zx_1$\rc{h}}
+\cfrow{26}{$\mathsf{Ch}[z;\,u,v;\,t,x_k]$}{$zu$, $zv$, $zt$, $tx_k$}{$uv$\rc{h}, $ut$\rc{d}, $vt$\rc{d}, $ux_k$\rc{J}, $vx_k$\rc{J}, $zx_k$\rc{n}}
+\cfrow{27}{$\mathsf{Ch}[t;\,x_1,x_k;\,x_2,p]$}{$tx_1$, $tx_k$, $tx_2$, $x_2p$}{$x_1x_k$\rc{i}, $x_1x_2$\rc{i}, $x_kx_2$\rc{i}, $x_1p$\rc{h}, $x_kp$\rc{w}, $tp$\rc{h}}
+\end{cftab}
+\begin{cftab}[cont]
+\cfrow{28}{$\mathsf{Ch}[t;\,x_2,x_k;\,x_1,p]$}{$tx_2$, $tx_k$, $tx_1$, $x_1p$}{$x_2x_k$\rc{i}, $x_2x_1$\rc{i}, $x_kx_1$\rc{i}, $x_2p$\rc{h}, $x_kp$\rc{w}, $tp$\rc{h}}
+\cfrow{29}{$\mathsf{Ch}[t;\,x_k,u;\,x_2,p]$}{$tx_k$, $tu$, $tx_2$, $x_2p$}{$x_ku$\rc{J}, $x_kx_2$\rc{i}, $x_kp$\rc{w}, $ux_2$\rc{n}, $up$\rc{h}, $tp$\rc{h}}
+\cfrow{30}{$\mathsf{Ch}[t;\,x_k,v;\,u,p]$}{$tx_k$, $tv$, $tu$, $up$}{$x_kv$\rc{J}, $x_ku$\rc{J}, $x_kp$\rc{w}, $vu$\rc{h}, $vp$\rc{h}, $tp$\rc{h}}
+\cfrow{31}{$\mathsf{Ch}[t;\,x_k,p_{d-1};\,p_{d-2},p_d]$}{$tx_k$, $tp_{d-1}$, $tp_{d-2}$, $p_{d-2}p_d$}{$x_kp_{d-1}$\rc{w}, $x_kp_{d-2}$\rc{w}, $x_kp_d$\rc{w}, $p_{d-1}p_{d-2}$\rc{g}, $p_{d-1}p_d$\rc{g}, $tp_d$\rc{h}}
+\end{cftab}
+
+\medskip\noindent\emph{Subcase $(2,3)$: $N_I(u)=\{x_1,x_3\}$, $N_I(v)=\{x_1,x_2,x_3\}$.}
+By (a) and (b), every vertex of $H_J$ is of type (c) or (d).
+
+\smallskip\noindent\emph{Some vertex of $H_J$ is of type \textup{(c)}.} Suppose not.
+The set $J\cup H_J$ is non-empty and does not contain $u$, and the neighbours of vertices of $J$ lie in $H_J$; as $G$ is connected, there are $w\in H_J$ and $z\notin J\cup H_J$ with $w\sim z$.
+As $w$ is of type (d), $z\notin\{u,v,x_1,x_2,x_3\}$; so $z\in H\setminus H_J$, i.e.\ $\emptyset\ne N_I(z)\subseteq\{x_1,x_2,x_3\}$. Let $x_4\in N_I(w)\cap J$; then $x_4\nsim z$.
+If $z\nsim v$, pick $x_i\in N_I(z)$: \cf{32}.
+If $z\sim v$, $z\nsim u$, and $z\sim x_i$ for some $x_i\in\{x_1,x_3\}$: \cf{33}.
+If $z\sim v$, $z\nsim u$ and $N_I(z)=\{x_2\}$: \cf{34}.
+If $z\sim v$ and $z\sim u$: \cf{35}.
+
+\smallskip\noindent\emph{A non-trivial module.} Let $w\in H_J$ be of type (c): $w\sim v$, $w\nsim u$ and $N_I(w)=\{x_1,x_3,x_4\}$ with $x_4\in J$. Then $P=x_2\,v\,w\,x_4$ is an induced path ($x_2\nsim w$ by (c), $x_2\nsim x_4$ as $I$ is independent, and $v\nsim x_4$ as $x_4\in J$). Let
+$D=(N(v)\cap N(w))\setminus(N[x_2]\cup N[x_4])$.
+Then $D\cap V(P)=\emptyset$, and $x_1,x_3\in D$ with $x_1\nsim x_3$. Let $M$ be the co-component of $D$ containing $x_1$; then $x_3\in M$, so $2\le|M|<|V(G)|$. We show that $M$ is a module.
+Vertices of $D\setminus M$ are complete to $M$ by (Co1); $v,w$ are complete and $x_2,x_4$ anticomplete to $D$.
+Let $t\notin V(P)\cup D$. Then $N_P(t)=N(t)\cap V(P)$ is one of the fifteen subsets of $V(P)$ other than $\{v,w\}$ (a vertex with $N_P(t)=\{v,w\}$ lies in $D$). By (Co2), to show that $t$ is complete or anticomplete to $M$ it suffices to exclude $p,q\in M$ with $p\nsim q$, $t\sim p$, $t\nsim q$. The reversal of $P$ exchanges $x_2\leftrightarrow x_4$, $v\leftrightarrow w$ and preserves $D$ and $M$.
+\begin{itemize}
+\item $N_P(t)=\{x_2\}$: \cf{36}. $N_P(t)=\{x_4\}$: \cf{37}. $N_P(t)=\{v\}$: \cf{38}. $N_P(t)=\{w\}$: \cf{39}.
+\item $N_P(t)=\{x_2,x_4\}$: $t\,x_2\,v\,w\,x_4\,t$ is an induced $5$-cycle, contradicting Step~1.
+\item $N_P(t)=\emptyset$: $p,q$ as above give \cf{40}. So $t$ is complete or anticomplete to $M$.
+This applies to $t=u$: $u\notin D$ as $u\nsim v$, and $N_P(u)=\emptyset$ as $u\nsim v,w$ and $x_2,x_4\notin N_I(u)$. Since $u\sim x_1\in M$, \emph{$u$ is complete to $M$}.
+\item $N_P(t)=\{x_2,v\}$: $p,q$ as above give \cf{41}; $N_P(t)=\{w,x_4\}$: by the reversal, \cf{42}.
+\item $N_P(t)=\{x_2,w\}$ or $\{x_2,v,w\}$: if $t\nsim q\in M$, then \cf{43}. $N_P(t)=\{v,x_4\}$ or $\{v,w,x_4\}$: if $t\nsim q\in M$, then \cf{44}. In these four cases $t$ is complete to $M$.
+\item $N_P(t)=\{x_2,v,x_4\}$: if $t\nsim q\in M$, then \cf{45}. $N_P(t)=\{x_2,w,x_4\}$: if $t\nsim q\in M$, then \cf{46}.
+So in both cases $t\sim x_1,x_3$, and \cf{47}; these cases do not occur.
+\item $N_P(t)=V(P)$: we show that $t$ is anticomplete to $M$. Suppose $t\sim p\in M$; as $M$ is co-connected and $|M|\ge 2$, there is $q\in M$ with $p\nsim q$. If $t\sim q$, then \cf{48}; so $t\nsim q$.
+Recall that $u\notin D$, $u$ is complete to $M$, and $N_P(u)=\emptyset$; so $u\notin\{t,p,q\}$. If $t\sim u$, then \cf{49}; if $t\nsim u$, then \cf{50}.
+\end{itemize}
+The fifteen subsets ($\emptyset$, four singletons, five pairs, four triples, $V(P)$) have all been treated, so $M$ is a module with $2\le|M|<|V(G)|$, a contradiction. This finishes Step~3.
+
+\noindent Codes in \textup{(C32)}--\textup{(C50)}:
+\textsf{J}: one vertex is $x_4\in J$, the other is $u$ or $v$;
+\textsf{n}: one vertex has the neighbourhood stated in the text ($N_I(z)\subseteq\{x_1,x_2,x_3\}$ or $N_I(z)=\{x_2\}$; $N_P(t)$; $N_P(u)=\emptyset$), the other is outside it;
+\textsf{d}: one vertex is $w$ of type (d), the other is $u$, $v$ or in $N_I(v)$;
+\textsf{c}: two non-consecutive vertices of the induced path $P$;
+\textsf{a}: one vertex is $x_2$ or $x_4$, the other is in $D$.
+
+\begin{cftab}
+\cfrow{32}{$\mathsf{P}[x_4,w,z,x_i,v]$}{$x_4w$, $wz$, $zx_i$, $x_iv$}{$x_4z$\rc{n}, $x_4x_i$\rc{i}, $x_4v$\rc{J}, $wx_i$\rc{d}, $wv$\rc{d}, $zv$\rc{h}}
+\cfrow{33}{$\mathsf{P}[x_4,w,z,x_i,u]$}{$x_4w$, $wz$, $zx_i$, $x_iu$}{$x_4z$\rc{n}, $x_4x_i$\rc{i}, $x_4u$\rc{J}, $wx_i$\rc{d}, $wu$\rc{d}, $zu$\rc{h}}
+\cfrow{34}{$\mathsf{P}[x_4,w,z,v,x_1]$}{$x_4w$, $wz$, $zv$, $vx_1$}{$x_4z$\rc{n}, $x_4v$\rc{J}, $x_4x_1$\rc{i}, $wv$\rc{d}, $wx_1$\rc{d}, $zx_1$\rc{n}}
+\cfrow{35}{$\mathsf{Ch}[z;\,u,v;\,w,x_4]$}{$zu$, $zv$, $zw$, $wx_4$}{$uv$\rc{h}, $uw$\rc{d}, $vw$\rc{d}, $ux_4$\rc{J}, $vx_4$\rc{J}, $zx_4$\rc{n}}
+\cfrow{36}{$\mathsf{P}[t,x_2,v,w,x_4]$}{$tx_2$, $x_2v$, $vw$, $wx_4$}{$tv$\rc{n}, $tw$\rc{n}, $tx_4$\rc{n}, $x_2w$\rc{c}, $x_2x_4$\rc{c}, $vx_4$\rc{c}}
+\cfrow{37}{$\mathsf{P}[t,x_4,w,v,x_2]$}{$tx_4$, $x_4w$, $wv$, $vx_2$}{$tw$\rc{n}, $tv$\rc{n}, $tx_2$\rc{n}, $x_4v$\rc{c}, $x_4x_2$\rc{c}, $wx_2$\rc{c}}
+\cfrow{38}{$\mathsf{Ch}[v;\,t,x_2;\,w,x_4]$}{$vt$, $vx_2$, $vw$, $wx_4$}{$tx_2$\rc{n}, $tw$\rc{n}, $tx_4$\rc{n}, $x_2w$\rc{c}, $x_2x_4$\rc{c}, $vx_4$\rc{c}}
+\cfrow{39}{$\mathsf{Ch}[w;\,t,x_4;\,v,x_2]$}{$wt$, $wx_4$, $wv$, $vx_2$}{$tx_4$\rc{n}, $tv$\rc{n}, $tx_2$\rc{n}, $x_4v$\rc{c}, $x_4x_2$\rc{c}, $wx_2$\rc{c}}
+\cfrow{40}{$\mathsf{Ch}[v;\,x_2,q;\,p,t]$}{$vx_2$, $vq$, $vp$, $pt$}{$x_2q$\rc{a}, $x_2p$\rc{a}, $x_2t$\rc{n}, $vt$\rc{n}, $qp$\rc{h}, $qt$\rc{h}}
+\cfrow{41}{$\mathsf{Ch}[w;\,x_4,q;\,p,t]$}{$wx_4$, $wq$, $wp$, $pt$}{$x_4q$\rc{a}, $x_4p$\rc{a}, $x_4t$\rc{n}, $wt$\rc{n}, $qp$\rc{h}, $qt$\rc{h}}
+\cfrow{42}{$\mathsf{Ch}[v;\,x_2,q;\,p,t]$}{$vx_2$, $vq$, $vp$, $pt$}{$x_2q$\rc{a}, $x_2p$\rc{a}, $x_2t$\rc{n}, $vt$\rc{n}, $qp$\rc{h}, $qt$\rc{h}}
+\cfrow{43}{$\mathsf{Ch}[w;\,x_4,q;\,t,x_2]$}{$wx_4$, $wq$, $wt$, $tx_2$}{$x_4q$\rc{a}, $qx_2$\rc{a}, $x_4t$\rc{n}, $x_4x_2$\rc{c}, $wx_2$\rc{c}, $qt$\rc{h}}
+\end{cftab}
+\begin{cftab}[cont]
+\cfrow{44}{$\mathsf{Ch}[v;\,x_2,q;\,t,x_4]$}{$vx_2$, $vq$, $vt$, $tx_4$}{$x_2q$\rc{a}, $qx_4$\rc{a}, $x_2t$\rc{n}, $x_2x_4$\rc{c}, $vx_4$\rc{c}, $qt$\rc{h}}
+\cfrow{45}{$\mathsf{P}[x_2,t,x_4,w,q]$}{$x_2t$, $tx_4$, $x_4w$, $wq$}{$x_2x_4$\rc{c}, $x_2w$\rc{c}, $x_2q$\rc{a}, $x_4q$\rc{a}, $tw$\rc{n}, $tq$\rc{h}}
+\cfrow{46}{$\mathsf{P}[x_4,t,x_2,v,q]$}{$x_4t$, $tx_2$, $x_2v$, $vq$}{$x_4x_2$\rc{c}, $x_4v$\rc{c}, $x_4q$\rc{a}, $x_2q$\rc{a}, $tv$\rc{n}, $tq$\rc{h}}
+\cfrow{47}{$\mathsf{K}[t;\,x_1,x_2,x_3,x_4]$}{$tx_1$, $tx_2$, $tx_3$, $tx_4$}{$x_1x_2$\rc{i}, $x_1x_3$\rc{i}, $x_1x_4$\rc{i}, $x_2x_3$\rc{i}, $x_2x_4$\rc{i}, $x_3x_4$\rc{i}}
+\cfrow{48}{$\mathsf{K}[t;\,x_2,x_4,p,q]$}{$tx_2$, $tx_4$, $tp$, $tq$}{$x_2x_4$\rc{i}, $x_2p$\rc{a}, $x_2q$\rc{a}, $x_4p$\rc{a}, $x_4q$\rc{a}, $pq$\rc{h}}
+\cfrow{49}{$\mathsf{Ch}[t;\,x_2,x_4;\,u,q]$}{$tx_2$, $tx_4$, $tu$, $uq$}{$x_2x_4$\rc{i}, $x_2u$\rc{n}, $x_4u$\rc{n}, $x_2q$\rc{a}, $x_4q$\rc{a}, $tq$\rc{e}}
+\cfrow{50}{$\mathsf{Ch}[t;\,x_2,x_4;\,p,u]$}{$tx_2$, $tx_4$, $tp$, $pu$}{$x_2x_4$\rc{i}, $x_2p$\rc{a}, $x_4p$\rc{a}, $x_2u$\rc{n}, $x_4u$\rc{n}, $tu$\rc{h}}
+\end{cftab}
+
+\medskip
+From now on we may use:
+(NN) \emph{for non-adjacent $a,b\in H$, either $N_I(a)\cap N_I(b)=\emptyset$, or $N_I(a)=N_I(b)$ and $|N_I(a)|\ge 2$.}
+
+\subsubsection*{Step 4: there is no disjoint pair}
+Suppose that $u,v\in H$, $u\nsim v$, and $A=N_I(u)$, $B=N_I(v)$ are disjoint; both are non-empty by (F1). The assumptions are symmetric in $(u,A)$ and $(v,B)$.
+\begin{itemize}
+\item[(B1)] \emph{There is no $w\in H$ with $w\sim u$, $w\nsim v$ and $N_I(w)\cap B\ne\emptyset$} (and symmetrically). Indeed (NN) for $w,v$ would give $N_I(w)=B$ with $|B|\ge 2$, and with distinct $b_1,b_2\in B$ and $a\in A$ we have \cf{51}.
+\item[(B2)] \emph{Let $w\in H$ be a common neighbour of $u$ and $v$.}
+(i) \emph{$w$ is complete to $A$ or to $B$}: if $w\nsim a\in A$ and $w\nsim b\in B$, then \cf{52}.
+(ii) \emph{If $w$ is complete to $A$, then $w$ has at most one non-neighbour in $B$} (and symmetrically): if $w\nsim b_1,b_2$ with $b_1\ne b_2$ in $B$ and $a\in A$, then \cf{53}.
+(iii) \emph{$|A|=1$ or $|B|=1$.} Suppose $|A|,|B|\ge 2$; by (i) and symmetry $w$ is complete to $A$; let $a_1,a_2\in A$ be distinct. By (ii) and (F1), $w$ has exactly one neighbour and exactly one non-neighbour $b_2$ in $B$; then \cf{54}.
+(iv) \emph{If $A=\{x_1\}$ and $|B|\ge 2$, then $w\sim x_1$, and $w$ has at most one non-neighbour in $B$} (and symmetrically). If $w\nsim x_1$, then $w$ is complete to $B$ by (i), and with distinct $b_1,b_2\in B$ we have \cf{55}. The rest is (ii).
+\item[(B3)] \emph{Let $u_0\in H$ with $N_I(u_0)=\{x\}$. Then every neighbour of $x$ other than $u_0$ is adjacent to $u_0$, and there is $z\in H$ with $z\sim u_0$ and $z\nsim x$.}
+If $w\in N(x)\setminus\{u_0\}$ and $w\nsim u_0$, then $w\in H$ and (NN) gives $N_I(w)=N_I(u_0)$ of size at least two, which is false.
+As $G$ is prime and $|V(G)|>2$, $\{u_0,x\}$ is not a module, so some $z\notin\{u_0,x\}$ is adjacent to exactly one of $u_0,x$; by the first part, $z\sim u_0$ and $z\nsim x$; and $z\in H$ because $N_I(u_0)=\{x\}$.
+\end{itemize}
+By (B2)(iii), one of the following three subcases occurs.
+
+\medskip\noindent\emph{Subcase I: $u$ and $v$ have no common neighbour in $H$.}
+Let $X_u=\{u\}\cup A$ and $X_v=\{v\}\cup B$; there is no edge between $X_u$ and $X_v$.
+No vertex $t\notin X_u\cup X_v$ has a neighbour in both $X_u$ and $X_v$: this is clear for $t\in I$; for $t\in H$ adjacent to exactly one of $u,v$ it follows from (B1); $t\sim u,v$ is excluded by the subcase; and if $t\nsim u,v$ had neighbours in $A$ and in $B$, then (NN) for $t,u$ and $t,v$ would give $N_I(t)=A=B$.
+So the distance between $X_u$ and $X_v$ is at least three; a shortest path $p_0p_1\cdots p_\ell$ from $X_u$ to $X_v$ is induced, so $\ell\le 3$ as $G$ has no induced $P_5$, and $\ell=3$.
+By minimality $p_1,p_2\notin X_u\cup X_v$, $p_1$ is anticomplete to $X_v$ and $p_2$ to $X_u$; as vertices of $I\setminus(A\cup B)$ have no neighbour in $X_u\cup X_v$, $p_1,p_2\in H\setminus\{u,v\}$.
+\emph{$p_1\sim u$}: otherwise $p_0\in A$, (NN) for $p_1,u$ gives $N_I(p_1)=A$ with $|A|\ge 2$, and with distinct $a_1,a_2\in A$ we have \cf{56}.
+\emph{$p_1$ is complete to $A$}: if $p_1\nsim a\in A$, then \cf{57}.
+\emph{$|A|=1$}: if $a_1,a_2\in A$ are distinct, then \cf{58}.
+By symmetry, $p_2\sim v$, $p_2$ is complete to $B$, and $|B|=1$. Write $A=\{x_1\}$, $B=\{x_2\}$.
+By (B3) there is $z\in H$ with $z\sim u$, $z\nsim x_1$. Then $z\nsim v$ by the subcase, $z\nsim x_2$ by (B1), $z\ne p_1$ (as $p_1\sim x_1$) and $z\ne p_2$ (as $p_2\nsim u$).
+\emph{$z\nsim p_2$}, by \cf{59}. \emph{$z\sim p_1$}, by \cf{60}.
+Let $x_r\in N_I(z)$; then $x_r\notin\{x_1,x_2\}$, so $x_r\nsim u,v$.
+\emph{$p_2\nsim x_r$}, by \cf{61}. \emph{$p_1\sim x_r$}, by \cf{62}. Finally \cf{63}, a contradiction.
+
+\medskip\noindent\emph{Subcase II: $u,v$ have a common neighbour $w\in H$, and exactly one of $A,B$ is a singleton,} say $A=\{x_1\}$ and $|B|\ge 2$.
+By (B2)(iv), $w\sim x_1$ and $w$ has at most one non-neighbour in $B$; let $b_1\in B$ with $w\sim b_1$.
+By (B3) there is $z\in H$ with $z\sim u$, $z\nsim x_1$. By (B2)(iv), $z$ is not a common neighbour of $u,v$; so $z\nsim v$, $N_I(z)\cap B=\emptyset$ by (B1), and $z\ne w$.
+Let $x_r\in N_I(z)$; then $x_r\notin\{x_1\}\cup B$, so $x_r\nsim u,v$.
+\emph{$w\nsim x_r$.} Otherwise $x_1,x_r\in N_I(w)$, so by (F1) $w$ has at most one neighbour in $B$, hence $B=\{b_1,b_2\}$ with $w\nsim b_2$, and \cf{64}.
+\emph{$z\sim w$}, by \cf{65}. Now \cf{66}, a contradiction.
+
+\noindent Codes in \textup{(C51)}--\textup{(C66)}:
+\textsf{b}: one vertex is $u$ (resp.\ $v$), the other is in $B$ (resp.\ $A$), and $A\cap B=\emptyset$;
+\textsf{n}: one vertex has the neighbourhood in $I$ stated in the text ($N_I(w)=B$; $N_I(u)=A$, $N_I(v)=B$; $N_I(z)\cap B=\emptyset$), the other is in $I$ outside it;
+\textsf{U}: one vertex is $p_2$, the other in $X_u$;
+\textsf{V}: one vertex is $p_1$, the other in $X_v$;
+\textsf{X}: one vertex in $X_u$, the other in $X_v$.
+
+\begin{cftab}
+\cfrow{51}{$\mathsf{Ch}[w;\,b_1,b_2;\,u,a]$}{$wb_1$, $wb_2$, $wu$, $ua$}{$b_1b_2$\rc{i}, $b_1a$\rc{i}, $b_2a$\rc{i}, $b_1u$\rc{b}, $b_2u$\rc{b}, $wa$\rc{n}}
+\cfrow{52}{$\mathsf{P}[a,u,w,v,b]$}{$au$, $uw$, $wv$, $vb$}{$aw$\rc{h}, $wb$\rc{h}, $av$\rc{b}, $ub$\rc{b}, $ab$\rc{i}, $uv$\rc{h}}
+\cfrow{53}{$\mathsf{Ch}[v;\,b_1,b_2;\,w,a]$}{$vb_1$, $vb_2$, $vw$, $wa$}{$b_1b_2$\rc{i}, $b_1a$\rc{i}, $b_2a$\rc{i}, $b_1w$\rc{h}, $b_2w$\rc{h}, $va$\rc{b}}
+\cfrow{54}{$\mathsf{Ch}[w;\,a_1,a_2;\,v,b_2]$}{$wa_1$, $wa_2$, $wv$, $vb_2$}{$a_1a_2$\rc{i}, $a_1b_2$\rc{i}, $a_2b_2$\rc{i}, $a_1v$\rc{b}, $a_2v$\rc{b}, $wb_2$\rc{h}}
+\cfrow{55}{$\mathsf{Ch}[w;\,b_1,b_2;\,u,x_1]$}{$wb_1$, $wb_2$, $wu$, $ux_1$}{$b_1b_2$\rc{i}, $b_1x_1$\rc{i}, $b_2x_1$\rc{i}, $b_1u$\rc{b}, $b_2u$\rc{b}, $wx_1$\rc{h}}
+\cfrow{56}{$\mathsf{Ch}[p_1;\,a_1,a_2;\,p_2,p_3]$}{$p_1a_1$, $p_1a_2$, $p_1p_2$, $p_2p_3$}{$a_1a_2$\rc{i}, $a_1p_2$\rc{U}, $a_2p_2$\rc{U}, $a_1p_3$\rc{X}, $a_2p_3$\rc{X}, $p_1p_3$\rc{V}}
+\cfrow{57}{$\mathsf{P}[a,u,p_1,p_2,p_3]$}{$au$, $up_1$, $p_1p_2$, $p_2p_3$}{$ap_1$\rc{h}, $ap_2$\rc{U}, $up_2$\rc{U}, $ap_3$\rc{X}, $up_3$\rc{X}, $p_1p_3$\rc{V}}
+\cfrow{58}{$\mathsf{Ch}[p_1;\,a_1,a_2;\,p_2,p_3]$}{$p_1a_1$, $p_1a_2$, $p_1p_2$, $p_2p_3$}{$a_1a_2$\rc{i}, $a_1p_2$\rc{U}, $a_2p_2$\rc{U}, $a_1p_3$\rc{X}, $a_2p_3$\rc{X}, $p_1p_3$\rc{V}}
+\cfrow{59}{$\mathsf{P}[x_1,u,z,p_2,x_2]$}{$x_1u$, $uz$, $zp_2$, $p_2x_2$}{$x_1z$\rc{h}, $x_1p_2$\rc{U}, $up_2$\rc{U}, $x_1x_2$\rc{i}, $ux_2$\rc{X}, $zx_2$\rc{e}}
+\cfrow{60}{$\mathsf{P}[z,u,p_1,p_2,x_2]$}{$zu$, $up_1$, $p_1p_2$, $p_2x_2$}{$zp_1$\rc{h}, $zp_2$\rc{e}, $zx_2$\rc{e}, $up_2$\rc{U}, $ux_2$\rc{X}, $p_1x_2$\rc{V}}
+\cfrow{61}{$\mathsf{P}[x_1,u,z,x_r,p_2]$}{$x_1u$, $uz$, $zx_r$, $x_rp_2$}{$x_1z$\rc{h}, $x_1x_r$\rc{i}, $x_1p_2$\rc{U}, $up_2$\rc{U}, $ux_r$\rc{n}, $zp_2$\rc{e}}
+\cfrow{62}{$\mathsf{P}[x_r,z,p_1,p_2,x_2]$}{$x_rz$, $zp_1$, $p_1p_2$, $p_2x_2$}{$x_rp_1$\rc{h}, $x_rp_2$\rc{e}, $x_rx_2$\rc{i}, $zp_2$\rc{e}, $zx_2$\rc{e}, $p_1x_2$\rc{V}}
+\end{cftab}
+\begin{cftab}[cont]
+\cfrow{63}{$\mathsf{Ch}[p_1;\,x_r,x_1;\,p_2,x_2]$}{$p_1x_r$, $p_1x_1$, $p_1p_2$, $p_2x_2$}{$x_rx_1$\rc{i}, $x_rx_2$\rc{i}, $x_1x_2$\rc{i}, $x_rp_2$\rc{e}, $x_1p_2$\rc{U}, $p_1x_2$\rc{V}}
+\cfrow{64}{$\mathsf{Ch}[w;\,x_1,x_r;\,v,b_2]$}{$wx_1$, $wx_r$, $wv$, $vb_2$}{$x_1x_r$\rc{i}, $x_1b_2$\rc{i}, $x_rb_2$\rc{i}, $x_1v$\rc{n}, $x_rv$\rc{n}, $wb_2$\rc{h}}
+\cfrow{65}{$\mathsf{P}[x_r,z,u,w,v]$}{$x_rz$, $zu$, $uw$, $wv$}{$x_ru$\rc{n}, $x_rv$\rc{n}, $x_rw$\rc{e}, $zw$\rc{h}, $zv$\rc{e}, $uv$\rc{h}}
+\cfrow{66}{$\mathsf{Ch}[w;\,x_1,b_1;\,z,x_r]$}{$wx_1$, $wb_1$, $wz$, $zx_r$}{$x_1b_1$\rc{i}, $x_1x_r$\rc{i}, $b_1x_r$\rc{i}, $x_1z$\rc{h}, $b_1z$\rc{n}, $wx_r$\rc{e}}
+\end{cftab}
+
+\medskip\noindent\emph{Subcase III: $u,v$ have a common neighbour in $H$, $A=\{x_1\}$ and $B=\{x_2\}$.}
+Let $J=I\setminus\{x_1,x_2\}$ (so $|J|\ge 2$, and $x_k\nsim u,v$ for $x_k\in J$), $H_J=\{t\in H : N_I(t)\cap J\ne\emptyset\}$ and
+$W=V(G)\setminus(J\cup H_J)=\{x_1,x_2\}\cup\{y\in H : N_I(y)\subseteq\{x_1,x_2\}\}$.
+Then $u,v\in W$. Everything is invariant under the exchange $\sigma$ of $(u,x_1)$ with $(v,x_2)$, which we use freely.
+
+\smallskip\noindent\emph{Claim 1. There is no $t\in H_J$ with $t\sim u$, $t\nsim v$ and $t\nsim x_1$.}
+Suppose $t$ is such a vertex, and let $x_3\in N_I(t)\cap J$. By (B1), $t\nsim x_2$. A second neighbour $x_4\in J$ of $t$ would give \cf{67}; so $N_I(t)=\{x_3\}$.
+Let $w\in H$ be a common neighbour of $u$ and $v$ (so $w\ne t$, as $t\nsim v$); we show that $w\sim t$ and that $N_I(w)$ is $\{x_2\}$ or $\{x_1,x_2,x_3\}$.
+If $w\nsim t$, then $w\nsim x_3$ by (NN), as $|N_I(t)|=1$, and \cf{68}. So $w\sim t$.
+By (B2)(i), $w$ is adjacent to $x_1$ or $x_2$. Let $T=N_I(w)\cap\{x_1,x_2,x_3\}$.
+$T=\{x_1\}$ gives \cf{69}; $T=\{x_1,x_3\}$ gives \cf{70}; $T=\{x_2,x_3\}$ gives \cf{71}; $T=\{x_1,x_2\}$ gives \cf{72};
+$T=\{x_2\}$ with $w\sim x_4$ for some $x_4\in J\setminus\{x_3\}$ gives \cf{73}.
+The remaining possibilities are $N_I(w)=\{x_2\}$ and $N_I(w)=\{x_1,x_2,x_3\}$ (by (F1)).
+In particular, \emph{every common neighbour of $u$ and $v$ in $H$ is adjacent to $x_2$ and to $t$.}
+Fix such a $w$, and apply (B3) to $v$: there is $z'\in H$ with $z'\sim v$, $z'\nsim x_2$. By what was just proved, $z'\nsim u$, and then $z'\nsim x_1$ by (B1).
+So $\emptyset\ne N_I(z')\subseteq J$; $z'\ne t$ (as $t\nsim v$) and $z'\ne w$.
+Two neighbours $x_k,x_l\in J$ of $z'$ would give \cf{74}; so $N_I(z')=\{x_k\}$ with $x_k\in J$.
+Moreover $z'\sim w$: otherwise $w\nsim x_k$ by (NN), and \cf{75}.
+If $x_k=x_3$, then $N_I(z')=N_I(t)=\{x_3\}$, so $z'\sim t$ by (NN), and \cf{76}.
+If $x_k=x_4\ne x_3$ and $N_I(w)=\{x_2\}$: \cf{77} if $z'\nsim t$, and \cf{78} if $z'\sim t$.
+If $x_k=x_4\ne x_3$ and $N_I(w)=\{x_1,x_2,x_3\}$: \cf{79}. This proves Claim~1.
+
+\smallskip\noindent\emph{Claim 2. There is $z\in H$ with $z\sim u$, $z\sim v$ and $N_I(z)=\{x_2\}$; and \textup{(}by $\sigma$\textup{)} there is $z^{*}\in H$ with $z^{*}\sim u$, $z^{*}\sim v$ and $N_I(z^{*})=\{x_1\}$.}
+By (B3) there is $z\in H$ with $z\sim u$, $z\nsim x_1$. If $z\nsim v$, then $z\nsim x_2$ by (B1), so $z\in H_J$ by (F1), contradicting Claim~1. So $z\sim v$, and $z\sim x_2$ by (B2)(i).
+A neighbour $x_k\in J$ of $z$ would give \cf{80}. So $N_I(z)=\{x_2\}$.
+
+\smallskip\noindent\emph{Claim 3. There is no $t\in H_J$ with $t\sim u$, $t\nsim v$ and $t\sim x_1$.}
+Suppose $t$ is such a vertex, let $x_3\in N_I(t)\cap J$, and let $z$ be as in Claim~2; $z\ne t$ as $z\sim v$, and $t\nsim x_2$ by (B1).
+If $t\nsim z$: \cf{81}. If $t\sim z$: \cf{82}.
+
+\smallskip\noindent\emph{Claim 4. $W$ is a module.} This contradicts primeness, since $\{u,v,x_1,x_2\}\subseteq W$ and $J\ne\emptyset$.
+A vertex of $J$ is anticomplete to $W$: it is non-adjacent to $x_1,x_2$, and to every $y\in H\cap W$ as $N_I(y)\subseteq\{x_1,x_2\}$.
+Let $t\in H_J$ and $x_3\in N_I(t)\cap J$. By Claims~1 and~3 and $\sigma$, $t$ is adjacent to both or to neither of $u,v$.
+\emph{Let $t\sim u,v$.} Then $t\sim x_2$: otherwise $t\sim x_1$ by (B2)(i), and \cf{83}. By $\sigma$, $t\sim x_1$, so $N_I(t)=\{x_1,x_2,x_3\}$.
+For $y\in H\cap W$, $N_I(y)$ is non-empty, contained in $\{x_1,x_2\}$, so it meets $N_I(t)$ and differs from it; by (NN), $t\sim y$. Hence $t$ is complete to $W$.
+\emph{Let $t\nsim u,v$.} By the first part of (B3), applied to $u$ and to $v$, $t\nsim x_1,x_2$.
+Let $z,z^{*}$ be as in Claim~2. Then $t\nsim z$, by \cf{84}, and $t\nsim z^{*}$ by $\sigma$.
+Suppose $t\sim y$ for some $y\in H\cap W$; then $\emptyset\ne N_I(y)\subseteq\{x_1,x_2\}$, $y\nsim x_3$, and $y\notin\{u,v,z,z^{*}\}$.
+If $y\sim u,v$: \cf{85}.
+If $y\nsim u,v$: by the first part of (B3), $y\nsim x_1,x_2$, contradicting $N_I(y)\ne\emptyset$.
+If $y\sim u$, $y\nsim v$: \cf{86} if $y\sim z$, and \cf{87} if $y\nsim z$.
+If $y\sim v$, $y\nsim u$: by $\sigma$, \cf{88} if $y\sim z^{*}$, and \cf{89} if $y\nsim z^{*}$.
+So $t$ is anticomplete to $W$. This proves Claim~4 and completes Step~4.
+
+\noindent Codes in \textup{(C67)}--\textup{(C89)}:
+\textsf{J}: one vertex is in $J$, the other is $u$ or $v$;
+\textsf{n}: one vertex has the neighbourhood in $I$ fixed in the text ($N_I(u)=\{x_1\}$, $N_I(v)=\{x_2\}$, $N_I(t)=\{x_3\}$, $T$ or $N_I(w)$, $N_I(z')=\{x_k\}$, $N_I(z)=\{x_2\}$, $N_I(z^{*})=\{x_1\}$, $N_I(y)\subseteq\{x_1,x_2\}$), the other is in $I$ outside it.
+
+\begin{cftab}
+\cfrow{67}{$\mathsf{Ch}[t;\,x_3,x_4;\,u,x_1]$}{$tx_3$, $tx_4$, $tu$, $ux_1$}{$x_3x_4$\rc{i}, $x_3x_1$\rc{i}, $x_4x_1$\rc{i}, $x_3u$\rc{n}, $x_4u$\rc{n}, $tx_1$\rc{h}}
+\cfrow{68}{$\mathsf{P}[x_3,t,u,w,v]$}{$x_3t$, $tu$, $uw$, $wv$}{$x_3u$\rc{J}, $x_3v$\rc{J}, $x_3w$\rc{e}, $tw$\rc{h}, $tv$\rc{h}, $uv$\rc{h}}
+\cfrow{69}{$\mathsf{P}[x_3,t,w,v,x_2]$}{$x_3t$, $tw$, $wv$, $vx_2$}{$x_3w$\rc{n}, $wx_2$\rc{n}, $x_3v$\rc{J}, $x_3x_2$\rc{i}, $tv$\rc{h}, $tx_2$\rc{e}}
+\cfrow{70}{$\mathsf{Ch}[w;\,x_1,x_3;\,v,x_2]$}{$wx_1$, $wx_3$, $wv$, $vx_2$}{$x_1x_3$\rc{i}, $x_1x_2$\rc{i}, $x_3x_2$\rc{i}, $x_1v$\rc{n}, $x_3v$\rc{n}, $wx_2$\rc{n}}
+\cfrow{71}{$\mathsf{Ch}[w;\,x_2,x_3;\,u,x_1]$}{$wx_2$, $wx_3$, $wu$, $ux_1$}{$x_2x_3$\rc{i}, $x_2x_1$\rc{i}, $x_3x_1$\rc{i}, $x_2u$\rc{n}, $x_3u$\rc{n}, $wx_1$\rc{n}}
+\cfrow{72}{$\mathsf{Ch}[w;\,x_1,x_2;\,t,x_3]$}{$wx_1$, $wx_2$, $wt$, $tx_3$}{$x_1x_2$\rc{i}, $x_1x_3$\rc{i}, $x_2x_3$\rc{i}, $x_1t$\rc{n}, $x_2t$\rc{n}, $wx_3$\rc{n}}
+\cfrow{73}{$\mathsf{Ch}[w;\,x_2,x_4;\,u,x_1]$}{$wx_2$, $wx_4$, $wu$, $ux_1$}{$x_2x_4$\rc{i}, $x_2x_1$\rc{i}, $x_4x_1$\rc{i}, $x_2u$\rc{n}, $x_4u$\rc{n}, $wx_1$\rc{n}}
+\cfrow{74}{$\mathsf{Ch}[z';\,x_k,x_l;\,v,x_2]$}{$z'x_k$, $z'x_l$, $z'v$, $vx_2$}{$x_kx_l$\rc{i}, $x_kx_2$\rc{i}, $x_lx_2$\rc{i}, $x_kv$\rc{n}, $x_lv$\rc{n}, $z'x_2$\rc{h}}
+\cfrow{75}{$\mathsf{P}[x_k,z',v,w,u]$}{$x_kz'$, $z'v$, $vw$, $wu$}{$x_kv$\rc{J}, $x_ku$\rc{J}, $x_kw$\rc{e}, $z'w$\rc{h}, $z'u$\rc{e}, $vu$\rc{h}}
+\cfrow{76}{$\mathsf{P}[x_1,u,t,z',v]$}{$x_1u$, $ut$, $tz'$, $z'v$}{$x_1t$\rc{h}, $x_1z'$\rc{e}, $x_1v$\rc{n}, $uz'$\rc{e}, $uv$\rc{h}, $tv$\rc{h}}
+\cfrow{77}{$\mathsf{P}[x_4,z',w,t,x_3]$}{$x_4z'$, $z'w$, $wt$, $tx_3$}{$x_4w$\rc{n}, $wx_3$\rc{n}, $x_4t$\rc{n}, $x_4x_3$\rc{i}, $z't$\rc{h}, $z'x_3$\rc{n}}
+\cfrow{78}{$\mathsf{P}[x_4,z',t,u,x_1]$}{$x_4z'$, $z't$, $tu$, $ux_1$}{$x_4t$\rc{n}, $x_4u$\rc{J}, $x_4x_1$\rc{i}, $z'u$\rc{e}, $z'x_1$\rc{n}, $tx_1$\rc{h}}
+\end{cftab}
+\begin{cftab}[cont]
+\cfrow{79}{$\mathsf{Ch}[w;\,x_1,x_2;\,z',x_4]$}{$wx_1$, $wx_2$, $wz'$, $z'x_4$}{$x_1x_2$\rc{i}, $x_1x_4$\rc{i}, $x_2x_4$\rc{i}, $x_1z'$\rc{n}, $x_2z'$\rc{n}, $wx_4$\rc{n}}
+\cfrow{80}{$\mathsf{Ch}[z;\,x_2,x_k;\,u,x_1]$}{$zx_2$, $zx_k$, $zu$, $ux_1$}{$x_2x_k$\rc{i}, $x_2x_1$\rc{i}, $x_kx_1$\rc{i}, $x_2u$\rc{n}, $x_ku$\rc{n}, $zx_1$\rc{h}}
+\cfrow{81}{$\mathsf{P}[x_3,t,u,z,v]$}{$x_3t$, $tu$, $uz$, $zv$}{$x_3u$\rc{J}, $x_3v$\rc{J}, $x_3z$\rc{n}, $tz$\rc{h}, $tv$\rc{h}, $uv$\rc{h}}
+\cfrow{82}{$\mathsf{Ch}[t;\,x_3,x_1;\,z,x_2]$}{$tx_3$, $tx_1$, $tz$, $zx_2$}{$x_3x_1$\rc{i}, $x_3x_2$\rc{i}, $x_1x_2$\rc{i}, $x_3z$\rc{n}, $x_1z$\rc{n}, $tx_2$\rc{e}}
+\cfrow{83}{$\mathsf{Ch}[t;\,x_1,x_3;\,v,x_2]$}{$tx_1$, $tx_3$, $tv$, $vx_2$}{$x_1x_3$\rc{i}, $x_1x_2$\rc{i}, $x_3x_2$\rc{i}, $x_1v$\rc{n}, $x_3v$\rc{n}, $tx_2$\rc{h}}
+\cfrow{84}{$\mathsf{Ch}[z;\,u,v;\,t,x_3]$}{$zu$, $zv$, $zt$, $tx_3$}{$uv$\rc{h}, $ut$\rc{h}, $vt$\rc{h}, $ux_3$\rc{J}, $vx_3$\rc{J}, $zx_3$\rc{n}}
+\cfrow{85}{$\mathsf{Ch}[y;\,u,v;\,t,x_3]$}{$yu$, $yv$, $yt$, $tx_3$}{$uv$\rc{h}, $ut$\rc{h}, $vt$\rc{h}, $ux_3$\rc{J}, $vx_3$\rc{J}, $yx_3$\rc{n}}
+\cfrow{86}{$\mathsf{P}[x_3,t,y,z,v]$}{$x_3t$, $ty$, $yz$, $zv$}{$x_3y$\rc{n}, $x_3z$\rc{n}, $x_3v$\rc{J}, $tz$\rc{e}, $tv$\rc{h}, $yv$\rc{h}}
+\cfrow{87}{$\mathsf{P}[x_3,t,y,u,z]$}{$x_3t$, $ty$, $yu$, $uz$}{$x_3y$\rc{n}, $x_3u$\rc{J}, $x_3z$\rc{n}, $tu$\rc{h}, $tz$\rc{e}, $yz$\rc{h}}
+\cfrow{88}{$\mathsf{P}[x_3,t,y,z^{*},u]$}{$x_3t$, $ty$, $yz^{*}$, $z^{*}u$}{$x_3y$\rc{n}, $x_3z^{*}$\rc{n}, $x_3u$\rc{J}, $tz^{*}$\rc{e}, $tu$\rc{h}, $yu$\rc{h}}
+\cfrow{89}{$\mathsf{P}[x_3,t,y,v,z^{*}]$}{$x_3t$, $ty$, $yv$, $vz^{*}$}{$x_3y$\rc{n}, $x_3v$\rc{J}, $x_3z^{*}$\rc{n}, $tv$\rc{h}, $tz^{*}$\rc{e}, $yz^{*}$\rc{h}}
+\end{cftab}
+
+\subsubsection*{Step 5: conclusion}
+By Steps 3 and 4, any two non-adjacent vertices of $H$ have the same neighbours in $I$.
+Suppose $H$ is not a clique, and let $M$ be a co-component of $H$ with $|M|\ge 2$. As $M$ is not a module, some $t\notin M$ has a neighbour and a non-neighbour in $M$; by (Co1), $t\in I$.
+By (Co2) there are $p,q\in M$ with $p\nsim q$, $t\sim p$ and $t\nsim q$; then $N_I(p)\ne N_I(q)$, a contradiction.
+Hence $H$ is a clique, which proves Proposition~\ref{lem:cl-primesplit}. \qed
+
+\subsection{Proofs of Claims \ref{lem:cl-A1}, \ref{lem:cl-A4} and \ref{lem:cl-A5}}\label{app:cl-claims}
+
+$G$ is the minimal counterexample fixed in Section~\ref{sec:cl-prelim}: it has $\kappa(G)\ge2$, $\tree(G)\le4$, $\alpha(G)\ge 4$, $n\ge 5$ vertices, no vertex adjacent to all others \cf{90}, and is not traceable; it has the fewest vertices among such graphs and, subject to this, the most edges.
+For a graph with at least three vertices, $\kappa\ge 2$ means that it stays connected after deleting at most one vertex.
+
+\begin{proof}[Proof of Claim~\ref{lem:cl-A1}]
+Let $M\ne V(G)$ be a module that is not a clique, and $u,v\in M$ with $u\nsim v$. Let $N$ be the set of vertices outside $M$ complete to $M$, and $R=V(G)\setminus(M\cup N)$; $R$ is anticomplete to $M$.
+
+(1) \emph{$R\ne\emptyset$.} Otherwise $N\ne\emptyset$ and $M$ is complete to $N$, so an independent set lies in $M$ or in $N$; an independent set of four vertices in one of them, together with a vertex of the other, would give \cf{91}. So $\alpha(G)\le 3$, a contradiction.
+
+(2) \emph{$\alpha(G[M])\le 2$.} As $G$ is connected, there are $c\in N$, $r\in R$ with $c\sim r$; an independent set $\{a_1,a_2,a_3\}\subseteq M$ would give \cf{92}.
+
+(3) \emph{For non-adjacent $a,b\in M$, $d_M(a)+d_M(b)\ge|M|-2$}, as by (2) every vertex of $M\setminus\{a,b\}$ is adjacent to $a$ or to $b$.
+
+(4) \emph{Every component $Q$ of $G[R]$ is a clique, and every vertex of $N$ with a neighbour in $Q$ is complete to $Q$ and has no neighbour in $R\setminus Q$.}
+Let $c\in N$. If $r_1,r_2\in N(c)\cap R$ and $r_1\nsim r_2$, then \cf{93}; and if $r\in N(c)\cap R$ had a neighbour $r'\in R\setminus N(c)$, then \cf{94}.
+So $N(c)\cap R$ is a clique and a union of components of $G[R]$, hence empty or a single component. Every component $Q$ of $G[R]$ has a neighbour outside $Q$, which lies in $N$; so (4) holds.
+
+(5) \emph{Every component of $G[R]$ is a single vertex.} Let $Q$ be a component with $|Q|\ge 2$. By (4) it is a clique, the set $N(Q)$ of vertices outside $Q$ with a neighbour in $Q$ is contained in $N$ and complete to $Q$, and $N(Q)$ lies in one component of $G-Q$ (all its vertices are adjacent to $u\notin Q$).
+By Lemma~\ref{lem:cl-twin}, for $x'\in Q$ we have $\kappa(G-x')\ge 2$; also $\tree(G-x')\le 4$, so $G-x'$ is traceable by minimality, and then so is $G$ by Lemma~\ref{lem:cl-twin}, a contradiction.
+
+By (4) and (5), $R$ is independent, every $r\in R$ has all its neighbours in $N$, and the sets $N(r)$ ($r\in R$) are pairwise disjoint; as $d(r)\ge\kappa(G)\ge 2$, $|N|\ge 2|R|$.
+
+(6) \emph{The contradiction.} For non-adjacent $a,b\in M$, using $d(a)=d_M(a)+|N|$, $n=|M|+|N|+|R|$, (3), $|N|\ge 2|R|$ and (1),
+\[
+d(a)+d(b)-n\ \ge\ 2|N|+|M|-2-(|M|+|N|+|R|)=|N|-|R|-2\ \ge\ |R|-2\ \ge\ -1 .
+\]
+Let $a_1b_1,\dots,a_qb_q$ ($q\ge1$) be the non-adjacent pairs inside $M$, $G_0=G$ and $G_i=G_{i-1}+a_ib_i$, and $G^{*}=G_q$, in which $M$ is a clique. Degrees only grow, so $d_{G_{i-1}}(a_i)+d_{G_{i-1}}(b_i)\ge n-1$, and by Lemma~\ref{lem:cl-closure}, applied to $G_{q-1},\dots,G_0$, $G^{*}$ is not traceable.
+Clearly $\kappa(G^{*})\ge 2$. Let $T$ induce a tree in $G^{*}$. If $|T\cap M|\le 1$, then $G^{*}[T]=G[T]$ and $|T|\le 4$.
+Otherwise $|T\cap M|=2$ and $T\cap N=\emptyset$ ($M$ is a clique of $G^{*}$ complete to $N$, and a tree has no triangle); then $T\subseteq M\cup R$, and as $M$ and $R$ are anticomplete and $G^{*}[T]$ is connected, $T\subseteq M$ and $|T|=2$.
+So $\tree(G^{*})\le 4$, and $G^{*}$ contradicts the choice of $G$ (it has more edges).
+\end{proof}
+
+\noindent Codes in \textup{(C90)}--\textup{(C95)}:
+\textsf{a}: one vertex in $R$, the other in $M$ ($R$ is anticomplete to $M$).
+
+\begin{cftab}
+\cfrow{90}{$\mathsf{K}[u;\,a,b,d,e]$}{$ua$, $ub$, $ud$, $ue$}{$ab$\rc{i}, $ad$\rc{i}, $ae$\rc{i}, $bd$\rc{i}, $be$\rc{i}, $de$\rc{i}}
+\cfrow{91}{$\mathsf{K}[c;\,a,b,d,e]$}{$ca$, $cb$, $cd$, $ce$}{$ab$\rc{i}, $ad$\rc{i}, $ae$\rc{i}, $bd$\rc{i}, $be$\rc{i}, $de$\rc{i}}
+\cfrow{92}{$\mathsf{K}[c;\,r,a_1,a_2,a_3]$}{$cr$, $ca_1$, $ca_2$, $ca_3$}{$ra_1$\rc{a}, $ra_2$\rc{a}, $ra_3$\rc{a}, $a_1a_2$\rc{i}, $a_1a_3$\rc{i}, $a_2a_3$\rc{i}}
+\cfrow{93}{$\mathsf{K}[c;\,u,v,r_1,r_2]$}{$cu$, $cv$, $cr_1$, $cr_2$}{$uv$\rc{h}, $ur_1$\rc{a}, $ur_2$\rc{a}, $vr_1$\rc{a}, $vr_2$\rc{a}, $r_1r_2$\rc{h}}
+\cfrow{94}{$\mathsf{Ch}[c;\,u,v;\,r,r']$}{$cu$, $cv$, $cr$, $rr'$}{$uv$\rc{h}, $ur$\rc{a}, $ur'$\rc{a}, $vr$\rc{a}, $vr'$\rc{a}, $cr'$\rc{h}}
+\cfrow{95}{$\mathsf{K}[u;\,a,b,d,e]$}{$ua$, $ub$, $ud$, $ue$}{$ab$\rc{i}, $ad$\rc{i}, $ae$\rc{i}, $bd$\rc{i}, $be$\rc{i}, $de$\rc{i}}
+\end{cftab}
+
+
+
+\begin{proof}[Proof of Claim~\ref{lem:cl-A4}]
+Suppose $y_1,y_2\in I$ have no common neighbour, and let $N_1=N(y_1)$, $N_2=N(y_2)$: disjoint subsets of $K$, each of size at least two by (S1).
+For $u\in N_1$ and $v\in N_2$, $y_1,y_2\in N_I(u)\symdiff N_I(v)$, so by (S3) $N_I(u)\symdiff N_I(v)=\{y_1,y_2\}$, i.e.\ $N_I(u)\setminus\{y_1\}=N_I(v)\setminus\{y_2\}$.
+Hence there is $C\subseteq I\setminus\{y_1,y_2\}$ with $N_I(u)=C\cup\{y_1\}$ for all $u\in N_1$ and $N_I(v)=C\cup\{y_2\}$ for all $v\in N_2$.
+Let $a_1,b_1\in N_1$ be distinct. Then
+\begin{equation}\label{eq:cl-petal}
+N(a_1)\setminus\{y_1\}=(K\setminus\{a_1\})\cup C\ \subseteq\ N[b_1],\qquad N(y_1)=N_1\subseteq K\subseteq N[b_1].
+\end{equation}
+Let $G'=G-\{y_1,a_1\}$; it has $n-2\ge 3$ vertices and $\tree(G')\le 4$. Suppose $G'-A$ is disconnected for some $A\subseteq V(G')$ with $|A|\le1$.
+If $b_1\notin A$, let $X$ be the component of $G'-A$ containing $b_1$; by \eqref{eq:cl-petal} every neighbour of $a_1$ or $y_1$ in $G-A$, other than $a_1,y_1$, is $b_1$ or a neighbour of $b_1$, so lies in $X$; hence $G-A$ is disconnected, contradicting $\kappa(G)\ge 2$.
+If $A=\{b_1\}$, let $v\in N_2$: every vertex of $N_{G'}(b_1)=(K\setminus\{a_1,b_1\})\cup C$ is $v$ or a neighbour of $v$, so $G'$ is disconnected, and the previous case with $A=\emptyset$ gives a contradiction.
+So $\kappa(G')\ge 2$, and by minimality $G'$ has a Hamiltonian path $P'$. Let $z$ be consecutive to $b_1$ on $P'$; then $z\in(K\setminus\{a_1,b_1\})\cup C\subseteq N(a_1)$, and replacing the edge $b_1z$ by $b_1\,y_1\,a_1\,z$ gives a Hamiltonian path of $G$, a contradiction.
+
+Now suppose $|I|\ge 5$. Choose $u_0\in K$ with $d_I(u_0)$ maximum and let $C_0=N_I(u_0)$; by (S2), $|I\setminus C_0|\ge 2$. Let $y_1,y_2\in I\setminus C_0$ be distinct and $v$ a common neighbour of them; then $v\ne u_0$, $|N_I(v)\setminus C_0|\ge 2$, and as $|N_I(v)|\le|C_0|$, also $|C_0\setminus N_I(v)|\ge 2$; so $|N_I(u_0)\symdiff N_I(v)|\ge 4$, contradicting (S3).
+\end{proof}
+
+\begin{proof}[Proof of Claim~\ref{lem:cl-A5}]
+Write $I=\{x_1,x_2,x_3,x_4\}$. By (S1) and (S2), $8\le\sum_{u\in K}d_I(u)\le 3|K|$, so $|K|\ge 3$. Any ordering of a subset of $K$ is a path.
+
+\emph{Case $|K|=3$}, $K=\{u_1,u_2,u_3\}$. Two of the terms $d_I(u_i)$ equal $3$, say $d_I(u_1)=d_I(u_2)=3$. By (S1) each vertex of $I$ has at most one non-neighbour in $K$, so the non-neighbours of $u_1$ and of $u_2$ in $I$ are distinct, say $x_1$ and $x_2$. Then $x_1,x_2\sim u_3$, $x_3,x_4\sim u_1,u_2$, and $x_1\,u_3\,x_2\,u_1\,x_3\,u_2\,x_4$ is a Hamiltonian path.
+
+\emph{Case $|K|\ge 4$.} By Claim~\ref{lem:cl-A4} there are $u_1\in N(x_1)\cap N(x_2)$ and $u_2\in N(x_3)\cap N(x_4)$, and $u_1\ne u_2$ by (S2). Let $K'=K\setminus\{u_1,u_2\}$ ($|K'|\ge 2$), $K'_{12}=\{w\in K' : w\sim x_1\text{ or }w\sim x_2\}$ and $K'_{34}=\{w\in K' : w\sim x_3\text{ or }w\sim x_4\}$.
+If there are distinct $w_1\in K'_{12}$, $w_2\in K'_{34}$, then after renaming within $\{x_1,x_2\}$ and within $\{x_3,x_4\}$ we have $w_1\sim x_2$, $w_2\sim x_3$, and
+$x_1\,u_1\,x_2\,w_1\cdots w_2\,x_3\,u_2\,x_4$, with the vertices of $K'\setminus\{w_1,w_2\}$ in the middle, is a Hamiltonian path.
+If some $w_0\in K'$ has $d_I(w_0)=0$, then by (S3) $d_I(u)\le 2$ for all $u\ne w_0$ in $K$; by Claim~\ref{lem:cl-A4} there are $w_1\in N(x_1)\cap N(x_3)$ and $w_2\in N(x_2)\cap N(x_4)$, so $N_I(w_1)=\{x_1,x_3\}$, $N_I(w_2)=\{x_2,x_4\}$; these differ from $N_I(u_1)=\{x_1,x_2\}$ and $N_I(u_2)=\{x_3,x_4\}$, so $w_1,w_2$ are distinct vertices of $K'$ with $w_1\in K'_{12}$, $w_2\in K'_{34}$.
+Otherwise $K'=K'_{12}\cup K'_{34}$. Suppose there are no distinct $w_1\in K'_{12}$, $w_2\in K'_{34}$. If both sets were non-empty, they would be the same one-element set, equal to $K'$, contrary to $|K'|\ge2$. So one of them is empty, say $K'_{34}=\emptyset$ (the other case is symmetric); then $N(x_3)=N(x_4)=\{u_1,u_2\}$ by (S1), and $u_1$ would be adjacent to all of $I$, contradicting (S2).
+\end{proof}

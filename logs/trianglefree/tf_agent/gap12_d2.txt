@@ -1,0 +1,10 @@
+n=12 d=2 D=6 alpha=8 tree=8 gap=0 K????A?~FeH{
+n=12 d=2 D=7 alpha=8 tree=8 gap=0 K????A?~BfNw
+n=12 d=2 D=6 alpha=8 tree=8 gap=0 K????A?^fqK{
+n=12 d=2 D=7 alpha=8 tree=8 gap=0 K????B?NNu]w
+n=12 d=2 D=7 alpha=8 tree=8 gap=0 K????B?NH}^W
+n=12 d=2 D=6 alpha=8 tree=8 gap=0 K????B_FMuUw
+n=12 d=2 D=6 alpha=7 tree=7 gap=0 K???C@_f_}No
+n=12 d=2 D=6 alpha=7 tree=7 gap=0 K???CBw]R{No
+n=12 d=2 D=6 alpha=7 tree=7 gap=0 K???CBw\R{No
+n=12 d=2 D=6 alpha=7 tree=7 gap=0 K???E?p~Fs]o

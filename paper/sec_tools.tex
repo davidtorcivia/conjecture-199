@@ -1,0 +1,92 @@
+\section{Building induced trees}\label{sec:tools}
+
+Every argument in this paper produces, from some configuration, a vertex set that induces a tree with more than $\tree(G)$ vertices. This section collects the constructions that do this.
+
+\subsection{Notation}\label{subsec:tools-notation}
+For $v\in V(G)$, $N(v)$ is the set of neighbours of $v$ and $N[v]=N(v)\cup\{v\}$. For $X,S\subseteq V(G)$ we write $N_X(v)=N(v)\cap X$, $N(X)=\bigl(\bigcup_{x\in X}N(x)\bigr)\setminus X$, $N_S(X)=N(X)\cap S$, $G[X]$ for the induced subgraph and $e(X)$ for its number of edges; for disjoint $X,Y$, $e(X,Y)$ is the number of edges between them, and $e(v,Y)=e(\{v\},Y)$. Disjoint sets $X,Y$ are \emph{anticomplete} if $e(X,Y)=0$, and $v\notin X$ is \emph{complete to} $X$ if $X\subseteq N(v)$. A set $X$ is \emph{connected} if $X\ne\emptyset$ and $G[X]$ is connected, and $X$ \emph{induces a tree} if $G[X]$ is a tree. We use freely that a graph on $p\ge1$ vertices is a tree if and only if it is connected with $p-1$ edges, and that a forest with $p$ vertices and $c$ components has $p-c$ edges.
+
+\subsection{Attaching vertices}
+
+\begin{lemma}[Attaching vertices]\label{lem:tools-leaves}\label{lem:tools-attach}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $G[F]$ be a forest and $w\notin F$ a vertex with exactly one neighbour in each component of $G[F]$. Then $F\cup\{w\}$ induces a tree.
+\item Let $T$ induce a tree and let $L\subseteq V(G)\setminus T$ be an independent set each of whose vertices has exactly one neighbour in $T$. Then $T\cup L$ induces a tree of order $|T|+|L|$, in which the vertices of $L$ are leaves.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $G[F]$ has $c$ components, $G[F\cup\{w\}]$ has $(|F|-c)+c=|F|$ edges and is connected. (b) $G[T\cup L]$ has $(|T|-1)+0+|L|$ edges (inside $T$, inside $L$, between $L$ and $T$) and is connected.
+\end{proof}
+
+\begin{corollary}[Stars, double stars, joined stars]\label{lem:tools-stars}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{it:tools-star} If $c$ has pairwise non-adjacent neighbours $x_1,\dots,x_m$, then $\{c,x_1,\dots,x_m\}$ induces a tree \textup{(}a star\textup{)} of order $m+1$.
+\item\label{it:tools-dstar} If $uv$ is an edge, $X\subseteq N(u)\setminus N[v]$, $Y\subseteq N(v)\setminus N[u]$ and $X\cup Y$ is independent, then $\{u,v\}\cup X\cup Y$ induces a tree of order $|X|+|Y|+2$.
+\item\label{it:tools-jstar} If $u,v$ are non-adjacent with a common neighbour $x$, $X\subseteq N(u)\setminus N(v)$, $Y\subseteq N(v)\setminus N(u)$ and $X\cup Y\cup\{x\}$ is independent, then $\{u,x,v\}\cup X\cup Y$ induces a tree of order $|X|+|Y|+3$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:tools-leaves}(b) with $L=X\cup Y$ (resp.\ $L=\{x_1,\dots,x_m\}$) and $T=\{c\}$, $\{u,v\}$, or the induced path $uxv$. In (ii) and (iii), $X\cap Y=\emptyset$ (as $Y\subseteq N(v)$ and $X\cap N(v)=\emptyset$), $L\cap T=\emptyset$ (e.g.\ $x\notin L$ since $x\in N(u)\cap N(v)$), and each vertex of $X$ is adjacent to $u$ and to no other vertex of $T$, each vertex of $Y$ to $v$ only.
+\end{proof}
+
+\begin{corollary}\label{lem:tools-bounds}
+Let $k\ge1$ and $\tree(G)\le k+2$. Then
+\textup{(a)} no vertex of $G$ has $k+2$ pairwise non-adjacent neighbours;
+\textup{(b)} in Corollary~\ref{lem:tools-stars}\ref{it:tools-dstar}, $|X|+|Y|\le k$;
+\textup{(c)} in Corollary~\ref{lem:tools-stars}\ref{it:tools-jstar}, $|X|+|Y|\le k-1$.
+\end{corollary}
+This holds because the trees of Corollary~\ref{lem:tools-stars} have orders $m+1$, $|X|+|Y|+2$ and $|X|+|Y|+3$.
+
+\subsection{The parity lemma and cohesion}
+
+\begin{lemma}[Parity tree-attachment]\label{lem:tools-P}
+Let $T$ induce a tree of order $m\ge1$, and let $w\notin T$ have a neighbour in $T$. Then $T=U_0\cup U_1$ with $U_0\cap U_1=\emptyset$ such that, for $i=0,1$, $w$ has exactly one neighbour in each component of $G[U_i]$, and so $U_i\cup\{w\}$ induces a tree. In particular some $U\subseteq T$ with $|U|\ge\lceil m/2\rceil$ has these properties.
+\end{lemma}
+
+\begin{proof}
+Put $A=N_T(w)$ and root the tree $G[T]$ at some $r\in A$; for $v\ne r$ let $v^-$ be the parent of $v$. Let $p(v)\in\{0,1\}$ be the parity of the number of vertices of $A$ on the path from $r$ to $v$ (ends included), and $U_i=\{v:p(v)=i\}$. Then $p(r)=1$ and, for $v\ne r$,
+\begin{equation}\label{eq:tools-parity}
+p(v)=p(v^-)\iff v\notin A .
+\end{equation}
+Let $C$ be the vertex set of a component of the forest $G[U_i]$ and $c\in C$ a vertex of least depth. For $v\in C\setminus\{c\}$ the path from $v$ to $c$ in $G[C]$ is the path in the tree $G[T]$; it passes through the last common ancestor $b$ of $v$ and $c$, and $b\in C$ is an ancestor of $c$ or $c$ itself, so $b=c$ by the choice of $c$. Thus the path ascends from $v$, its second vertex $v^-$ lies in $C$, and $v\notin A$ by \eqref{eq:tools-parity}. On the other hand $c\in A$: either $c=r$, or $c^-\notin C$ (it has smaller depth) is adjacent to $c$, so $c^-\notin U_i$ and $c\in A$ by \eqref{eq:tools-parity}. So $|C\cap A|=1$, and Lemma~\ref{lem:tools-leaves}(a) applies (for $U_i=\emptyset$ trivially). One of $U_0,U_1$ has at least $\lceil m/2\rceil$ elements.
+\end{proof}
+
+\begin{corollary}[Separation of anticomplete trees]\label{lem:tools-sep}
+Let $G$ be connected and let $T_1,T_2$ be anticomplete sets inducing trees of orders $m_1,m_2\ge1$, at distance $\ell$ \textup{(}so $\ell\ge2$\textup{)}. Then $\tree(G)\ge\lceil m_1/2\rceil+\lceil m_2/2\rceil+\ell-1$.
+\end{corollary}
+
+\begin{proof}
+Let $w_0w_1\cdots w_\ell$ be a shortest path with $w_0\in T_1$, $w_\ell\in T_2$, and $W=\{w_1,\dots,w_{\ell-1}\}$. By minimality, $W\cap(T_1\cup T_2)=\emptyset$, $G[W]$ is the path $w_1\cdots w_{\ell-1}$, $w_j$ has no neighbour in $T_1$ for $j\ge2$ and none in $T_2$ for $j\le\ell-2$. Lemma~\ref{lem:tools-P}, applied to $(T_1,w_1)$ and $(T_2,w_{\ell-1})$, gives $U_j\subseteq T_j$ with $|U_j|\ge\lceil m_j/2\rceil$ such that $w_1$ (resp.\ $w_{\ell-1}$) has exactly one neighbour in each of the $c_1$ (resp.\ $c_2$) components of $G[U_1]$ (resp.\ $G[U_2]$). The set $R=U_1\cup W\cup U_2$ induces a connected graph with $(|U_1|-c_1)+(|U_2|-c_2)+(\ell-2)+c_1+c_2=|R|-1$ edges (there are none between $U_1$ and $U_2$; if $\ell=2$ the single vertex of $W$ accounts for both $c_1$ and $c_2$), hence a tree.
+\end{proof}
+
+\begin{corollary}[$(k+1,k)$-cohesion]\label{lem:tools-cohesion}
+Let $k\ge1$ and let $G$ be connected with $\tree(G)\le k+2$. There are no vertices $u,v$ and disjoint sets $X\subseteq N(u)$, $Y\subseteq N(v)$ with $|X|=k+1$, $|Y|=k$, $X\cup Y$ independent, $u\notin Y$, $v\notin X$ and $N(u)\cap Y=\emptyset=N(v)\cap X$.
+\end{corollary}
+
+\begin{proof}
+Suppose there are. Then $u\ne v$, as $X\subseteq N(u)\setminus N(v)$ is non-empty. If $uv$ is an edge, Corollary~\ref{lem:tools-stars}\ref{it:tools-dstar} gives an induced tree of order $2k+3$. Otherwise $T_1=\{u\}\cup X$ and $T_2=\{v\}\cup Y$ are anticomplete and induce stars of orders $k+2$ and $k+1$, and Corollary~\ref{lem:tools-sep} gives $\tree(G)\ge\lceil\frac{k+2}2\rceil+\lceil\frac{k+1}2\rceil+1=k+3$ (one of $k+1,k+2$ is even).
+\end{proof}
+
+\subsection{Pieces and saturated vertices}\label{subsec:tools-pieces}
+
+\begin{definition}\label{def:tools-pieces}
+Let $S\subseteq V(G)$. A \emph{family of pieces over $S$} is a finite family $\mathcal{P}$ of pairwise anticomplete connected subsets of $V(G)\setminus S$. For $s\in S$ let $\mathcal{D}(s)=\{P\in\mathcal{P}:s\text{ has a neighbour in }P\}$; thus $P\in\mathcal{D}(s)$ if and only if $s\in N_S(P)$.
+\end{definition}
+
+\begin{lemma}[Saturated vertices]\label{lem:tools-saturated}
+Let $k\ge1$, $\tree(G)\le k+2$, and let $\mathcal{P}$ be a family of pieces over $S$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{it:tools-sat-a} $|\mathcal{D}(s)|\le k+1$ for every $s\in S$; $s$ is \emph{saturated} if equality holds.
+\item\label{it:tools-sat-b} A saturated $s$ is complete to every $P\in\mathcal{D}(s)$.
+\item\label{it:tools-sat-c} If $G$ is connected and $u,v\in S$ are saturated, then $\mathcal{D}(u)\cap\mathcal{D}(v)\ne\emptyset$, $|\mathcal{D}(u)\symdiff\mathcal{D}(v)|\le k$, and $|\mathcal{D}(u)\cap\mathcal{D}(v)|\ge\iota(k):=\lceil k/2\rceil+1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Neighbours of $s$ in distinct pieces are distinct and non-adjacent. (a) is therefore Corollary~\ref{lem:tools-bounds}(a). (b) If not, as $G[P]$ is connected there is an edge $xy$ in $P$ with $x\sim s$, $y\not\sim s$; with one neighbour $x_Q$ of $s$ in each $Q\in\mathcal{D}(s)\setminus\{P\}$, the set $\{s,x\}\cup\{x_Q\}$ induces a star of order $k+2$, and $y$ is adjacent to $x$ only, giving a tree of order $k+3$ (Lemma~\ref{lem:tools-leaves}(b)).
+
+(c) Let $u\ne v$. If $\mathcal{D}(u)\cap\mathcal{D}(v)=\emptyset$, take one neighbour of $u$ in each member of $\mathcal{D}(u)$ ($k+1$ vertices, forming $X$) and one neighbour of $v$ in each of $k$ members of $\mathcal{D}(v)$ (forming $Y$): this contradicts Corollary~\ref{lem:tools-cohesion}, since $X\cup Y$ lies in distinct pieces, $u,v\in S$ lie in no piece, and $u$ (resp.\ $v$) has no neighbour in a piece outside $\mathcal{D}(u)$ (resp.\ $\mathcal{D}(v)$). Now take one neighbour of $u$ in each member of $\mathcal{D}(u)\setminus\mathcal{D}(v)$ (forming $X$) and of $v$ in each member of $\mathcal{D}(v)\setminus\mathcal{D}(u)$ (forming $Y$). Then $X\cup Y$ is independent, $X\subseteq N(u)\setminus N[v]$ and $Y\subseteq N(v)\setminus N[u]$. If $u\sim v$, Corollary~\ref{lem:tools-bounds}(b) gives $|X|+|Y|\le k$. If not, pick $x$ in some $P_0\in\mathcal{D}(u)\cap\mathcal{D}(v)$; by (b) $x$ is a common neighbour, $X\cup Y\cup\{x\}$ is independent, and Corollary~\ref{lem:tools-bounds}(c) gives $|X|+|Y|\le k-1$. Finally $|\mathcal{D}(u)\cap\mathcal{D}(v)|=k+1-\frac12|\mathcal{D}(u)\symdiff\mathcal{D}(v)|\ge\frac k2+1$.
+\end{proof}
+
+Thus $\iota(k)=\frac{k+2}2$ for even $k$ and $\iota(k)=\frac{k+3}2$ for odd $k$.

@@ -1,0 +1,21 @@
+static tree clauses added
+symmetry breaking added
+it 200 4s
+it 400 8s
+it 600 12s
+it 800 16s
+it 1000 20s
+it 1200 26s
+it 1400 31s
+it 1600 38s
+it 1800 47s
+it 2000 60s
+it 2200 75s
+it 2400 96s
+it 2600 119s
+it 2800 152s
+it 3000 209s
+it 3200 257s
+it 3400 283s
+it 3600 362s
+UNSAT n=19 after 3703 iterations, 409s

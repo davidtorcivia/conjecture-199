@@ -1,0 +1,9 @@
+n 25 degrees [8] edges 100
+triangle-free: True
+bipartite: False
+connected: True
+kappa (max-flow, all nonadjacent pairs): 8
+alpha (branch&bound): 10
+independent set of size 10 exists: True  of size 11 exists: False
+explicit independent set (residues 0,1 mod 5): [0, 1, 5, 6, 10, 11, 15, 16, 20, 21] True
+tree number (growth enumeration, all roots):  10 time 0.1s

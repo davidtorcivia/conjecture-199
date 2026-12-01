@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Induced trees, connectivity and Hamiltonian paths: progress on Graffiti Conjecture 199"
+type: software
+authors:
+  - family-names: Torcivia
+    given-names: David
+date-released: 2026-11-30
+version: "1.0"
+license: MIT
+repository-code: "https://github.com/davidtorcivia/conjecture-199"
+keywords:
+  - graph theory
+  - Hamiltonian path
+  - induced tree
+  - connectivity
+  - toughness
+  - Graffiti conjecture
+preferred-citation:
+  type: unpublished
+  title: "Induced trees, connectivity and Hamiltonian paths: progress on Graffiti Conjecture 199"
+  authors:
+    - family-names: Torcivia
+      given-names: David
+  year: 2026
+  notes: "Preprint"

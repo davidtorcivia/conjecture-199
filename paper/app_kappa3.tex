@@ -1,0 +1,304 @@
+\section{Connectivity three: details}\label{app:kappa3}
+
+This appendix contains the proofs for Section~\ref{sec:kappa3} (Subsections~\ref{app:k3-red}--\ref{app:k3-154}) and the two proofs deferred from Section~\ref{sec:reformulations} (Subsection~\ref{app:k3-ref}). We write $x\sim y$ if $x$ and $y$ are adjacent and $x\nsim y$ otherwise. When we say that six vertices \emph{induce a tree with edges $e_1,\dots,e_5$} we mean that these five edges join the six vertices into a connected graph and that no other pair among the six vertices is adjacent; the reason for the non-adjacencies is given each time. Such a set contradicts $\tree\le5$.
+
+As in Section~\ref{sec:kappa3}, $\mathcal{H}$ is the class of $1$-tough graphs with $\kappa\ge3$ and $\tree\le5$, and $H$ is a non-Hamiltonian graph in $\mathcal{H}$ with the fewest vertices and, subject to this, the most edges; $n=|V(H)|$, $W$ is the set of vertices of degree $3$, $U=N(W)\setminus W$ and $V_{\mathrm{lo}}=V(H)\setminus(W\cup U)$. Recall that $n\ge7$, and that the same argument shows that every non-Hamiltonian graph in $\mathcal{H}$ has at least $7$ vertices. We shall use repeatedly that if $Z$ is a Hamiltonian cycle of $H-x$, then no two consecutive vertices of $Z$ are both adjacent to $x$ (otherwise $x$ could be inserted between them).
+
+\subsection{Reductions}\label{app:k3-red}
+
+\begin{lemma}[Star-to-clique]\label{lem:k3-star}
+Let $G$ be a graph, $C\subseteq V(G)$ a connected set, and $G\star C$ the graph obtained from $G-C$ by adding all missing edges inside $N(C)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\tree(G\star C)\le\tree(G)$.
+\item Let $X\subseteq V(G)\setminus C$. If $N(C)\not\subseteq X$ then $c((G\star C)-X)=c(G-X)$; if $N(C)\subseteq X$ then $c((G\star C)-X)=c(G-X)-1$.
+\item If $G$ is $1$-tough, so is $G\star C$. If $G$ is $3$-connected and $|V(G)\setminus C|\ge4$, then $G\star C$ is $3$-connected.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $T$ induce a tree in $G\star C$. As $N(C)$ is a clique of $G\star C$, $|T\cap N(C)|\le2$. If $(G\star C)[T]$ contains no added edge, $T$ induces the same tree in $G$. Otherwise $T\cap N(C)=\{a,b\}$, where $ab$ is an added edge, and $G[T]$ is a forest with $|T|-2$ edges and two components, one containing $a$ and one containing $b$. Since $a,b$ have neighbours in the connected set $C$, there are paths from $a$ to $b$ in $G$ all of whose inner vertices lie in $C$; let $a\,c_1\cdots c_\ell\,b$ be a shortest one. Then $\ell\ge1$, and by minimality the only edges of $G$ among $a,c_1,\dots,c_\ell,b$ are those of the path. A vertex of $T\setminus\{a,b\}$ is neither in $C$ nor in $N(C)$, so it has no neighbour in $C$. Hence $G[T\cup\{c_1,\dots,c_\ell\}]$ has $(|T|-2)+(\ell+1)=|T|+\ell-1$ edges and is connected: it is a tree of order $|T|+\ell>|T|$.
+
+(b) Two vertices $u,v\notin C\cup X$ lie in the same component of $G-X$ if and only if they lie in the same component of $(G\star C)-X$: in a path of $G-X$ from $u$ to $v$, every maximal subpath inside $C$ is preceded and followed by vertices $a,b\in N(C)\setminus X$ and can be replaced by the edge $ab$ of $G\star C$ (or omitted if $a=b$); conversely an added edge $ab$ of a path of $(G\star C)-X$ can be replaced by a path from $a$ to $b$ through $C$. If $N(C)\not\subseteq X$, the set $C$ lies in the component of $G-X$ containing $N(C)\setminus X$, so the numbers of components agree. If $N(C)\subseteq X$, then $C$ is a component of $G-X$ and the others are those of $(G\star C)-X$.
+
+(c) If $(G\star C)-X$ is disconnected then by (b) so is $G-X$, and $c((G\star C)-X)\le c(G-X)\le|X|$. Let $G$ be $3$-connected, $|V(G)\setminus C|\ge4$ and $|X|\le2$. Then $V(G)\setminus(C\cup X)\ne\emptyset$; if $N(C)\subseteq X$, the set $X$ would separate $C$ from the rest in $G$. So $N(C)\not\subseteq X$ and $c((G\star C)-X)=c(G-X)=1$.
+\end{proof}
+
+\begin{lemma}[Simplicial vertices of degree $3$]\label{lem:k3-simp}
+Let $G\in\mathcal{H}$ be non-Hamiltonian. The simplicial vertices of degree $3$ of $G$ are pairwise non-adjacent, and for every set $Z$ of such vertices $G-Z\in\mathcal{H}$.
+\end{lemma}
+\begin{proof}
+As noted above, $G$ has at least $7$ vertices. Let $w_1\sim w_2$ be simplicial of degree $3$. Every neighbour of $w_1$ other than $w_2$ is adjacent to $w_2$, so $N[w_1]\subseteq N[w_2]$, and these sets have four elements each; thus $N[w_1]=N[w_2]$, and the two vertices of $N(w_1)\setminus\{w_2\}$ separate $\{w_1,w_2\}$ from the remaining vertices, contradicting $3$-connectivity.
+
+Let $Z$ be a set of simplicial vertices of degree $3$. It is independent, so $N(z)\subseteq V(G)\setminus Z$ for $z\in Z$. If $|V(G)\setminus Z|=3$, then $V(G)\setminus Z=N(z)$ is a triangle $abc$ for every $z\in Z$, $1$-toughness gives $|Z|=c(G-\{a,b,c\})\le3$, and $G$ has fewer than $7$ vertices; so $|V(G)\setminus Z|\ge4$. Let $X\subseteq V(G)\setminus Z$. Passing from $(G-Z)-X$ to $G-X$ we add the vertices of $Z$; a vertex $z$ with $N(z)\not\subseteq X$ is attached to the non-empty clique $N(z)\setminus X$, which lies in one component, and a vertex $z$ with $N(z)\subseteq X$ becomes a new component. Hence $c(G-X)\ge c((G-Z)-X)$, with equality if $|X|\le2$. So $G-Z$ is $3$-connected and $1$-tough, and $\tree(G-Z)\le\tree(G)$.
+\end{proof}
+
+\begin{lemma}[Critical sets]\label{lem:k3-large}
+Let $G$ be a $3$-connected graph with $\tree(G)\le5$. If $\kappa(G)\ge4$, then $G$ is $1$-tough. If $\kappa(G)=3$, every critical set of $G$ has $3$ or $4$ vertices.
+\end{lemma}
+\begin{proof}
+$G$ satisfies the hypothesis with $\kappa=\kappa(G)$; we use the notation of Definition~\ref{def:nt-notation} for a critical set $S$. For $v\in S$, choosing a neighbour of $v$ in each member of $\mathcal{C}(v)$ gives $d(v)$ pairwise non-adjacent neighbours, so $d(v)\le4$ by Corollary~\ref{lem:tools-bounds}(a). If $\kappa\ge4$ no vertex is saturated, $r=0$, contradicting $r\ge\kappa+\Delta$ in \eqref{eq:nt-E}; so $G$ has no critical set and is $1$-tough by \eqref{eq:nt-crit}.
+
+Let $\kappa=3$. By Lemma~\ref{lem:nt-basic}(a) and Lemma~\ref{lem:nt-setup}, $s\ge3$ and $S_{\mathrm{low}}=\emptyset$, so $p=\Delta=0$ and $s=r+q$. By Theorem~\ref{thm:W}(2), $s=r+q\le5$. Suppose $s=5$, so that there are six components. As $r\ge3$ by \eqref{eq:nt-E} and $q\le2$ by Theorem~\ref{thm:W}(2), the pair $(r,q)$ is one of $(5,0)$, $(4,1)$, $(3,2)$. Apply the double count \eqref{eq:nt-plotkin} to $R=S=S_{\mathrm{sat}}\cup U_\kappa$, with $|R|=w=5$ and $\rho_C=w_C$. By Theorem~\ref{thm:W}(1), $|\mathcal{C}(x)\symdiff\mathcal{C}(y)|\le D_1=2$ for two saturated vertices and for two vertices of $U_\kappa$, and $\le D_2=3$ for a mixed pair. Hence
+\[
+\sum_{C\in\mathcal{C}}w_C(5-w_C)\ \le\ 2\tbinom r2+2\tbinom q2+3rq ,
+\]
+and the right side equals $20,24,26$ in the three cases. On the left, $\sum_Cw_C=4r+3q$ by \eqref{eq:nt-sums}, that is $20$, $19$, $18$, and $3\le d_S(C)=w_C\le w=5$ (Lemma~\ref{lem:nt-basic}(a)), with $w_C(5-w_C)$ equal to $6,4,0$ for $w_C=3,4,5$. So the multiset of values $w_C$ over the six components is $\{4,4,3,3,3,3\}$ or $\{5,3,3,3,3,3\}$, resp.\ $\{4,3,3,3,3,3\}$, resp.\ $\{3,3,3,3,3,3\}$, and the left side is $32$ or $30$, resp.\ $34$, resp.\ $36$, larger than $20$, $24$, $26$. This contradiction shows $s\le4$.
+\end{proof}
+
+\begin{lemma}[Star-to-triangle]\label{lem:k3-startriangle}
+Let $G$ be a $3$-connected graph with at least $5$ vertices and $w$ a vertex of degree $3$, and let $G\star w=G\star\{w\}$. Then $G\star w$ is $3$-connected and $\tree(G\star w)\le\tree(G)$; if $G$ is $1$-tough, so is $G\star w$; and if $G\star w$ is Hamiltonian, then $G$ is traceable.
+\end{lemma}
+\begin{proof}
+The first three assertions are Lemma~\ref{lem:k3-star}. Let $Z$ be a Hamiltonian cycle of $G\star w$ and $N(w)=\{s_1,s_2,s_3\}$. As $Z$ has at least $4$ vertices it contains at most two of the pairs $s_is_j$. If it contains none, delete an edge of $Z$ at $s_1$ and append $w$ at $s_1$. If it contains exactly $s_1s_2$, replace this edge by $s_1ws_2$. If it contains $s_1s_2$ and $s_2s_3$, delete both and add $s_1w$ and $ws_2$: the result is a Hamiltonian path of $G$ from $s_3$ around $Z$ to $s_1$, then $w$, $s_2$. In each case only edges of $G$ are used.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:k3-ops}]
+(a) By Lemma~\ref{lem:k3-star} the graph $H\star C$ lies in $\mathcal{H}$; it has fewer vertices than $H$, so it is Hamiltonian by the choice of $H$. (b) is Lemma~\ref{lem:k3-simp} and the choice of $H$. (c) is Lemma~\ref{lem:k3-large}.
+\end{proof}
+
+\subsection{Local lemmas}\label{app:k3-local}
+
+\begin{proof}[Proof of Lemma~\ref{lem:k3-hypo}]
+Let $v$ have no neighbour of degree $3$ and put $G'=H-v$; it has at least $6$ vertices and $\tree(G')\le5$.
+
+\emph{$G'$ is $3$-connected.} If $X\subseteq V(G')$, $|X|\le2$ and $G'-X$ is disconnected, then $X\cup\{v\}$ separates $H$, so it has exactly three vertices and equals $N(w)$ for a vertex $w$ of degree $3$ by Lemma~\ref{lem:k3-cuts}; but then $v\sim w$.
+
+\emph{$G'$ is $1$-tough.} Suppose not. By \eqref{eq:nt-crit} and Lemma~\ref{lem:k3-large}, $G'$ has a critical set $X$ with $|X|\in\{3,4\}$. Put $X'=X\cup\{v\}$. Then $H-X'=G'-X$ has $|X|+1=|X'|$ components $C_1,\dots,C_c$, $c\in\{4,5\}$. For $x\in X'$ let $A(x)$ be the set of indices $i$ such that $x$ has a neighbour in $C_i$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $|A(x)|\le4$; and if $|A(x)|=4$, then for each $i\in A(x)$ the set $C_i$ is a clique and $x$ is adjacent to all of it. This is Lemma~\ref{lem:tools-saturated}(a),(b) with $k=3$ for the pieces $C_1,\dots,C_c$ over $X'$, together with the remark that two non-adjacent neighbours of $x$ in $C_i$ and one neighbour in each of the other three members of $A(x)$ would be five pairwise non-adjacent neighbours of $x$.
+\item $|N(C_i)|\ge3$ for every $i$, since $N(C_i)\subseteq X'$ separates $C_i$ from the other components. If $|N(C_i)|=3$, then $N(C_i)=N(w)$ with $d(w)=3$ by Lemma~\ref{lem:k3-cuts}, so $v\notin N(C_i)$. Hence $|N(C_i)\cap X|\ge3$ for all $i$.
+\end{enumerate}
+In both cases below we find a Hamiltonian cycle of $H$ of the following kind. Let a cyclic sequence alternate between the vertices of $X'$ and the components, each occurring once, such that consecutive terms $x,C_i$ satisfy $i\in A(x)$, and such that every $C_i$ is a clique one of whose two neighbours in the sequence is adjacent to all of $C_i$. Then replacing each $C_i$ by a Hamiltonian path of the clique $C_i$ which starts at a neighbour of the preceding term and ends at a neighbour of the following term gives a Hamiltonian cycle of $H$ (if $|C_i|\ge2$, first choose the end adjacent to the neighbour that is not complete to $C_i$, then a different vertex as the other end). We call a vertex $x\in X$ with $|A(x)|=4$ \emph{full}; by (i) it is adjacent to all of $C_i$ for $i\in A(x)$.
+
+\emph{Case $c=4$.} Write $X=\{t_1,t_2,t_3\}$. By (ii), $X\subseteq N(C_i)$ for all $i$, so $t_1,t_2,t_3$ are full and all $C_i$ are cliques. If two components had no neighbour of $v$, then $H-X$ would have at least three components, contradicting Lemma~\ref{lem:k3-cuts}. So $v$ has neighbours in two components, say $C_1,C_2$, and $v,C_1,t_1,C_3,t_2,C_4,t_3,C_2$ is a sequence as required.
+
+\emph{Case $c=5$.} Write $X=\{t_1,\dots,t_4\}$. If $|A(v)|\le1$, then $H-X$ would have at least $5>|X|$ components; so $|A(v)|\ge2$. By (i) and (ii), $15\le\sum_i|N(C_i)\cap X|=\sum_j|A(t_j)|\le16$. So at least three of the $t_j$ are full, every $C_i$ is adjacent to a full vertex and is therefore a clique, and one of the following holds.
+
+\emph{All four $t_j$ are full.} Then four components have exactly three neighbours in $X$ and one, say $C_5$, has four; each $t_j$ misses exactly one component, and we may number so that $t_j$ misses $C_j$ $(j\le4)$. Only $v$ may fail to be complete to its neighbours in the sequence, so every alternating sequence qualifies. If $5\in A(v)$, let also $1\in A(v)$ (by symmetry) and take $v,C_1,t_2,C_3,t_4,C_2,t_3,C_4,t_1,C_5$. Otherwise let $1,2\in A(v)$ and take $v,C_1,t_3,C_5,t_1,C_4,t_2,C_3,t_4,C_2$.
+
+\emph{$t_1,t_2,t_3$ are full and $|A(t_4)|=3$.} Then every component has exactly three neighbours in $X$; we may number so that $t_j$ misses exactly $C_j$ for $j\le3$ and $t_4$ misses exactly $C_4,C_5$. If $v$ had no neighbour in $C_4\cup C_5$, then $N(C_4),N(C_5)\subseteq\{t_1,t_2,t_3\}$ and $H-\{t_1,t_2,t_3\}$ would have at least three components, contradicting Lemma~\ref{lem:k3-cuts}. If $4,5\in A(v)$ take $v,C_4,t_3,C_1,t_4,C_2,t_1,C_3,t_2,C_5$. Otherwise we may assume $4\in A(v)$, $5\notin A(v)$ and, as $|A(v)|\ge2$, $1\in A(v)$; take $v,C_4,t_1,C_2,t_4,C_3,t_2,C_5,t_3,C_1$. In both sequences every component has a neighbour among $t_1,t_2,t_3$.
+
+In all cases $H$ is Hamiltonian, a contradiction. So $G'\in\mathcal{H}$, and $G'$ is Hamiltonian by the choice of $H$. Finally, a vertex of $V_{\mathrm{lo}}$ has no neighbour in $W$ by definition.
+\end{proof}
+
+\begin{lemma}\label{lem:k3-whypo}
+Let $w\in W$ be such that $N(w)$ is not a clique. Then there is $a\in N(w)$ which is not adjacent to the other two vertices of $N(w)$ and such that $H-a$ is Hamiltonian. By Lemma~\ref{lem:k3-deg}, $d(a)\le4$.
+\end{lemma}
+\begin{proof}
+Let $H^+$ be obtained from $H$ by adding the missing edges inside $N(w)$. Adding edges preserves $3$-connectivity and $1$-toughness, and $\tree(H^+)\le\tree(H)$: if $T$ induces a tree in $H^+$ containing an added edge $s_1s_2$, then $T$ contains neither $w$ nor the third neighbour of $w$ (because $N[w]$ is a clique of $H^+$), $s_1s_2$ is the only added edge inside $T$, and $T\cup\{w\}$ induces a tree in $H$. So $H^+\in\mathcal{H}$ has $n$ vertices and more edges than $H$, and is Hamiltonian by the choice of $H$. Let $Z$ be a Hamiltonian cycle of $H^+$, let $a,b$ be the neighbours of $w$ on $Z$ and $c$ the third neighbour of $w$. Since $n\ge5$, $ab\notin E(Z)$ and $Z$ does not contain both $ca$ and $cb$. As $Z$ is not a cycle of $H$, it contains exactly one edge inside $N(w)$, say $ca$, and $ca\notin E(H)$. Replacing the subpath $c\,a\,w\,b$ of $Z$ by $c\,w\,b$ gives a Hamiltonian cycle of $H-a$. If $ab\in E(H)$, replacing $c\,a\,w\,b$ by $c\,w\,a\,b$ would give a Hamiltonian cycle of $H$; so $a\nsim b$ and $a\nsim c$ in $H$.
+\end{proof}
+
+\begin{lemma}\label{lem:k3-wneigh}
+Assume Lemma~\ref{lem:k3-cuts}. Two adjacent vertices of $W$ have no common neighbour. Consequently, for every vertex $u$ the set $N(u)\cap W$ is independent.
+\end{lemma}
+\begin{proof}
+Let $w_1\sim w_2$ in $W$ have a common neighbour. Then $X=N(\{w_1,w_2\})$ has at most three vertices, and since $n\ge7$ it separates $\{w_1,w_2\}$ from the remaining vertices. So $|X|=3$, and $H-X$ has the component $\{w_1,w_2\}$ and at least one further component, with at least $n-5\ge2$ vertices in all. By Lemma~\ref{lem:k3-cuts} there are exactly two components and one of them is a single vertex, which is impossible.
+\end{proof}
+
+\begin{lemma}\label{lem:k3-common}
+If $v_1\sim v_2$ and $H-v_1$ is Hamiltonian, then $|N(v_1)\cap N(v_2)|\le d(v_2)-3$. Assuming Lemma~\ref{lem:k3-cuts}, every vertex of $V_{\mathrm{lo}}$ has degree $4$, and two adjacent vertices of $V_{\mathrm{lo}}$ have at most one common neighbour.
+\end{lemma}
+\begin{proof}
+Let $a,b$ be the neighbours of $v_2$ on a Hamiltonian cycle of $H-v_1$. Neither is adjacent to $v_1$, so $v_1,a,b$ are three neighbours of $v_2$ outside $N(v_1)$. For $v\in V_{\mathrm{lo}}$, $H-v$ is Hamiltonian by Lemma~\ref{lem:k3-hypo}, so $d(v)\le4$ by Lemma~\ref{lem:k3-deg}, and $d(v)\ge4$ as $v\notin W$.
+\end{proof}
+
+\subsection{Around a largest induced tree}\label{app:k3-tree}
+
+\begin{lemma}\label{lem:k3-decomp}
+Let $G$ be a connected graph with $t=\tree(G)\le5$, let $T$ induce a tree of order $t$, $S=N(T)$ and $A_0=V(G)\setminus(T\cup S)$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item every $s\in S$ has at least two neighbours in $T$;
+\item every component of $G[A_0]$ is a clique;
+\item every $s\in S$ has neighbours in at most one component $Q$ of $G[A_0]$, and is then adjacent to all of $Q$.
+\end{enumerate}
+In particular $N(Q)\subseteq S$ for every component $Q$ of $G[A_0]$, every vertex of $N(Q)$ is adjacent to all of $Q$, and $N(Q)\cap N(Q')=\emptyset$ for distinct components $Q,Q'$.
+\end{lemma}
+\begin{proof}
+(1) If $s$ had exactly one neighbour in $T$, $T\cup\{s\}$ would induce a tree by Lemma~\ref{lem:tools-leaves}.
+
+(2) Suppose $Q'\subseteq A_0$ induces a path on three vertices. $T$ and $Q'$ are anticomplete, at distance $\ell\ge2$, so by Corollary~\ref{lem:tools-sep} $G$ has an induced tree of order at least $\lceil t/2\rceil+2+\ell-1\ge\lceil t/2\rceil+3>t$, as $t\le5$. So $G[A_0]$ has no induced path on three vertices, and its components are cliques.
+
+(3) By Lemma~\ref{lem:tools-P} there is $U'\subseteq T$ with $|U'|\ge\lceil t/2\rceil$ such that $U'\cup\{s\}$ induces a tree. Let $q_1\in A_0$ be a neighbour of $s$ and let $q_2\in A_0$. If $q_2\sim s$ and $q_2\nsim q_1$, or if $q_2\nsim s$ and $q_2\sim q_1$, then $U'\cup\{s,q_1,q_2\}$ induces a tree by Lemma~\ref{lem:tools-leaves}, applied once or twice ($q_1,q_2$ have no neighbours in $T$), of order at least $\lceil t/2\rceil+3>t$. So all neighbours of $s$ in $A_0$ are adjacent to $q_1$, and all vertices of $A_0$ adjacent to $q_1$ are neighbours of $s$; by (2) this is (3).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{lem:k3-around}]
+(a) and the statement about general graphs are Lemma~\ref{lem:k3-decomp}.
+
+(b) Suppose a component $Q$ of $H[A_0]$ has two vertices $q,q'$. By Lemma~\ref{lem:k3-decomp}, $N[q]=Q\cup N(Q)=N[q']$. The set $N(Q)$ separates $Q$ from $T$, so $|N(Q)|\ge3$ and every vertex of $Q$ has degree at least $4$. If $q$ had no neighbour of degree $3$, $H-q$ would have a Hamiltonian cycle (Lemma~\ref{lem:k3-hypo}), on which $q'$ and a neighbour $y$ of $q'$ are consecutive; as $y\in N(q')\setminus\{q\}\subseteq N(q)$, this is impossible. So $q$ has a neighbour $w$ of degree $3$. It is not in $Q$, so $w\in N(Q)\subseteq S$; but then $w$ is adjacent to $q,q'$ and to two vertices of $T$. Hence $A_0$ is independent, and the rest of (b) is Lemma~\ref{lem:k3-decomp}.
+
+(c) Let $q\in A_0\setminus W$; we show that $H-q$ is Hamiltonian, so that $d(q)=4$ by Lemma~\ref{lem:k3-deg}. If $q$ has no neighbour in $W$ this is Lemma~\ref{lem:k3-hypo}. Otherwise let $w\in W$ be adjacent to $q$. Then $w\in S$, so $N(w)=\{a,b,q\}$ with $a,b\in T$ by (a), and $q\nsim a,b$. We claim $a\sim b$. Then, in Lemma~\ref{lem:k3-whypo} applied to $w$, the vertex not adjacent to the other two is $q$, and $H-q$ is Hamiltonian.
+
+Suppose $a\nsim b$ and let $P$ be the path from $a$ to $b$ in the tree $H[T]$; it has an inner vertex. For $x\in V(P)$ consider $R_x=(T\setminus\{x\})\cup\{w,q\}$, a set of $t+1$ vertices, where $t=|T|=\tree(H)$. The vertex $q$ has the single neighbour $w$ in $R_x$, and $w$ has no neighbour in $T$ other than $a,b$. If $x$ is an inner vertex of $P$ with $d_T(x)=2$, then $H[T\setminus\{x\}]$ has two components, containing $a$ and $b$ respectively, and $R_x$ induces a tree. If $x=a$ is a leaf of $H[T]$, then $H[T\setminus\{a\}]$ is a tree in which $w$ has the single neighbour $b$, and $R_a$ induces a tree; likewise if $b$ is a leaf. Otherwise $a$ and $b$ each have a neighbour in $T$ off $P$, and an inner vertex of $P$ has a neighbour in $T$ off $P$; these three vertices are distinct because $H[T]$ has no cycle, so $t\ge6$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Stars with small leaves]\label{lem:k3-starcount}
+Assume Lemma~\ref{lem:k3-cuts}. If a vertex $u$ has four pairwise non-adjacent neighbours $x_1,\dots,x_4$, then $n\le5+\sum_i(d(x_i)-1)$. In particular, if $n\ge18$, no vertex has four pairwise non-adjacent neighbours of degree at most $4$.
+\end{lemma}
+\begin{proof}
+$T=\{u,x_1,\dots,x_4\}$ induces a tree of order $5=\tree(H)$; let $S,A_0,B_q$ be as in Proposition~\ref{lem:k3-around}. Let $s\in B_q$ for some $q\in A_0$; we claim that $s$ has at least three neighbours in $T$. It has at least two. If $N(s)\cap T=\{u,x_1\}$, then $\{q,s,u,x_2,x_3,x_4\}$ induces a tree with edges $qs,su,ux_2,ux_3,ux_4$; if $N(s)\cap T=\{x_1,x_2\}$, then $\{q,s,x_1,u,x_3,x_4\}$ induces a tree with edges $qs,sx_1,x_1u,ux_3,ux_4$ (in both cases $q$ has no neighbour in $T$, and the remaining non-adjacencies follow from the assumption on $N(s)\cap T$ and the independence of the $x_i$).
+Hence every vertex of $S$ has a neighbour among $x_1,\dots,x_4$, and every vertex of $S_A=\bigcup_qB_q$ has at least two. Each $x_i$ has $d(x_i)-1$ neighbours outside $T$, all in $S$. Therefore $|S|+|S_A|\le\sum_i(d(x_i)-1)$. As the $B_q$ are disjoint and non-empty, $|A_0|\le|S_A|$, and $n=5+|S|+|A_0|$.
+\end{proof}
+
+\begin{lemma}\label{lem:k3-U}
+Assume Lemma~\ref{lem:k3-cuts} and $n\ge18$. For every $u\in U$, with $d_W(u)=|N(u)\cap W|$ and $d_{\mathrm{lo}}(u)=|N(u)\cap V_{\mathrm{lo}}|$,
+\[
+d_W(u)+\tfrac12\,d_{\mathrm{lo}}(u)\ \le\ \tfrac72 .
+\]
+\end{lemma}
+\begin{proof}
+The set $N(u)\cap W$ is independent (Lemma~\ref{lem:k3-wneigh}) and there are no edges between $W$ and $V_{\mathrm{lo}}$. All vertices of $W\cup V_{\mathrm{lo}}$ have degree at most $4$ (Lemma~\ref{lem:k3-common}). By Lemma~\ref{lem:k3-starcount}, $d_W(u)+\alpha(H[N(u)\cap V_{\mathrm{lo}}])\le3$. The graph $H[N(u)\cap V_{\mathrm{lo}}]$ has no triangle, since two adjacent vertices $v_1,v_2$ of a triangle $v_1v_2v_3$ in it would have the common neighbours $u,v_3$, against Lemma~\ref{lem:k3-common}. Recall $d_W(u)\ge1$. If $d_W(u)=3$ then $d_{\mathrm{lo}}(u)=0$. If $d_W(u)=2$, then $N(u)\cap V_{\mathrm{lo}}$ is a clique without triangle, so $d_{\mathrm{lo}}(u)\le2$. If $d_W(u)=1$, then $H[N(u)\cap V_{\mathrm{lo}}]$ has neither a triangle nor three pairwise non-adjacent vertices, so $d_{\mathrm{lo}}(u)\le5$, because every graph on six vertices contains one or the other.
+\end{proof}
+
+In the rest of this appendix $T$, $S$, $A_0$, $B_q$ are as in Proposition~\ref{lem:k3-around}, $t=|T|\le5$, and
+\[
+A_W=A_0\cap W,\qquad S_{\mathrm{pet}}=\bigcup_{w\in A_W}B_w,\qquad S_{\mathrm{core}}=S\setminus S_{\mathrm{pet}} .
+\]
+
+\begin{lemma}[The core]\label{lem:k3-core}
+Assume Lemma~\ref{lem:k3-cuts} and $n\ge18$. Then $|S_{\mathrm{core}}|\le17$, $|A_0\setminus W|\le4$ and $n\le26+4|A_W|$.
+\end{lemma}
+\begin{proof}
+Let $W_c,L_c,U_c$ be the sets of vertices of $S_{\mathrm{core}}$ in $W$, $V_{\mathrm{lo}}$, $U$.
+
+\emph{Every $u\in U_c$ has a neighbour in $(W\cap T)\cup W_c$.} Let $w\in W$ be a neighbour of $u$. If $w\in A_0$ then $u\in B_w\subseteq S_{\mathrm{pet}}$. If $w\in B_{w'}$ for some $w'\in A_W$, then the three neighbours of $w$ are $w'$ and two vertices of $T$, and $u$ is not among them. So $w\in T$ or $w\in S_{\mathrm{core}}$.
+
+For $w\in W\cap T$ let $x_w$, $y_w$ be the numbers of neighbours of $w$ in $W_c$, $U_c$; as $w$ has a neighbour in $T$, $x_w+y_w\le2$. A vertex of $W_c$ has two neighbours in $T$, hence at most one in $U_c$. So
+\[
+|U_c|\ \le\ \sum_{w\in W\cap T}y_w+|W_c| .
+\]
+Counting edges between $T$ and $W_c$, and between $T$ and $L_c$ (a vertex of $V_{\mathrm{lo}}$ has no neighbour in $W$ and, if it lies in $T$, at most $3$ neighbours outside $T$):
+\[
+2|W_c|\le\sum_{w\in W\cap T}x_w+\sum_{v\in U\cap T}d_W(v),\qquad
+2|L_c|\le3\,|V_{\mathrm{lo}}\cap T|+\sum_{v\in U\cap T}d_{\mathrm{lo}}(v) .
+\]
+Adding the first two inequalities and half of the third, and using Lemma~\ref{lem:k3-U},
+\[
+|S_{\mathrm{core}}|\le2|W\cap T|+\tfrac32|V_{\mathrm{lo}}\cap T|+\sum_{v\in U\cap T}\bigl(d_W(v)+\tfrac12d_{\mathrm{lo}}(v)\bigr)\le\tfrac72\,t\le\tfrac{35}{2}.
+\]
+For $q\in A_0\setminus W$ the sets $B_q$ are pairwise disjoint sets of four vertices (Proposition~\ref{lem:k3-around}), disjoint from $S_{\mathrm{pet}}$; so $4|A_0\setminus W|\le17$. Finally $n=t+|S_{\mathrm{core}}|+|A_0\setminus W|+|S_{\mathrm{pet}}|+|A_W|\le5+17+4+4|A_W|$.
+\end{proof}
+
+\subsection{Petals}\label{app:k3-petals}
+
+\begin{lemma}[Transversals of petals]\label{lem:k3-transversal}
+Assume Lemma~\ref{lem:k3-cuts}. Let $w_1,\dots,w_m\in A_W$ be distinct, let $s_i\in B_{w_i}$ and $R=\{s_1,\dots,s_m\}$. Then $H[R]$ is a disjoint union of at most $t\le5$ cliques.
+\end{lemma}
+\begin{proof}
+Recall that the $w_i$ are pairwise non-adjacent, have no neighbours in $T$, and that $w_i\sim s_j$ only for $i=j$. If $s_1,s_2,s_3\in R$ with $s_1\sim s_2\sim s_3$ and $s_1\nsim s_3$, then $\{s_2,w_2,s_1,w_1,s_3,w_3\}$ induces a tree with edges $s_2w_2,s_2s_1,s_1w_1,s_2s_3,s_3w_3$. So $H[R]$ has no induced path on three vertices and is a disjoint union of cliques. Let $J\subseteq R$ be independent. If some $x\in T$ had three neighbours $s_1,s_2,s_3\in J$, then $\{x,s_3,s_1,w_1,s_2,w_2\}$ would induce a tree with edges $xs_1,xs_2,xs_3,s_1w_1,s_2w_2$. So each vertex of $T$ has at most two neighbours in $J$, while each vertex of $J$ has at least two neighbours in $T$; hence $|J|\le t$.
+\end{proof}
+
+\begin{lemma}\label{lem:k3-petal13}
+Let $w_1,\dots,w_q$ be simplicial vertices of degree $3$ of $H$ whose neighbourhoods $T_i=N(w_i)$ are pairwise disjoint, and suppose that $K_0=T_1\cup\dots\cup T_q$ is a clique. Then $q\le13$.
+\end{lemma}
+\begin{proof}
+Suppose $q\ge14$. The $w_i$ are distinct, pairwise non-adjacent (Lemma~\ref{lem:k3-simp}) and not in $K_0$ (vertices of $K_0$ have degree at least $3q-1$). By Lemma~\ref{lem:k3-ops}(b), $H-w_1$ has a Hamiltonian cycle; among all of them choose $Z$ with the largest number of edges inside $K_0$. Fix an orientation and write $x^+,x^-$ for the successor and predecessor of $x$.
+
+For $i\ge2$ the two neighbours of $w_i$ on $Z$ lie in $T_i$; let $c_i$ be the third vertex of $T_i$. Call a maximal subpath of $Z-K_0$ a \emph{segment}; a segment containing some $w_i$ is $\{w_i\}$, and the other segments are \emph{external}. No external segment contains a neighbour of some $w_i$ $(1\le i\le q)$. Let $X$ be the set of first vertices and $Y$ the set of last vertices of the external segments.
+
+\emph{(1) $X$ is independent, and so is $Y$.} Let $x,x'\in X$ be distinct and adjacent, and $u=x^-$, $u'=x'^-$; these are distinct vertices of $K_0$. Replacing the edges $ux,u'x'$ of $Z$ by $uu',xx'$ and reversing the part of $Z$ from $x$ to $u'$ gives a Hamiltonian cycle of $H-w_1$ with one more edge inside $K_0$. The statement for $Y$ follows by reversing the orientation.
+
+\emph{(2) At most five indices $i$ are such that $T_i$ contains the predecessor of a vertex of $X$; likewise for successors of vertices of $Y$.} For each such $i$ fix $u^i\in T_i$ with $x^i=(u^i)^+\in X$. A vertex $u\in T_i$ has at most three neighbours in $X$, since together with $w_i$ these are pairwise non-adjacent. For two such indices $i\ne j$ we have $u^i\sim x^j$ or $u^j\sim x^i$: otherwise $\{u^i,w_i,x^i,u^j,w_j,x^j\}$ induces a tree with edges $u^iw_i,u^ix^i,u^iu^j,u^jw_j,u^jx^j$. As $u^i\sim x^i$, each $u^i$ is adjacent to $x^j$ for at most two indices $j\ne i$; so if there are $p$ such indices, $\binom p2\le2p$ and $p\le5$.
+
+\emph{(3) On every Hamiltonian cycle of $H-w_1$, at most one vertex of $T_1$ has its successor in $K_0$, and at most one has its predecessor in $K_0$.} Let $a,b\in T_1$ be distinct with $a^+,b^+\in K_0$. No two vertices of $T_1$ are consecutive, so $a^+\ne b$, $b^+\ne a$, and $a^+\sim b^+$. Then $a\,w_1\,b$, followed by the cycle backwards from $b$ to $a^+$, the edge $a^+b^+$, and the cycle forwards from $b^+$ to $a$, is a Hamiltonian cycle of $H$.
+
+By (3) at least two vertices of $T_1$ have their successor outside $K_0$; this successor is not some $w_i$, so it lies in $X$. Similarly two vertices of $T_1$ have predecessors in $Y$. Let $F=\{z\in K_0\setminus T_1: z^-,z^+\in K_0\}$. For $i\ge2$, if $c_i\notin F$ then $c_i^+\in X$ or $c_i^-\in Y$, because $c_i$ is not adjacent on $Z$ to any $w_j$. By (2), and since the index $1$ is among the at most five indices in each of the two statements, this happens for at most $4+4$ indices $i\ge2$. Hence $|F|\ge q-9\ge5$; in particular $Z$ has an edge inside $K_0$.
+
+\emph{(4) Let $v\in T_1$ with $v^-,v^+\notin K_0$. Then $v^-\nsim v^+$, and every $z\in K_0\setminus T_1$ is adjacent to $v^-$ or to $v^+$.} If $v^-\sim v^+$, take an edge $z_1z_2$ of $Z$ inside $K_0$; it does not contain $v$. Replacing $v^-vv^+$ by $v^-v^+$ and $z_1z_2$ by $z_1vz_2$ gives a Hamiltonian cycle of $H-w_1$ with one more edge inside $K_0$. If $z\in T_i$, $i\ge2$, is adjacent to neither, then $\{v,w_1,v^-,v^+,z,w_i\}$ induces a tree with edges $vw_1,vv^-,vv^+,vz,zw_i$ (the vertices $v^\pm$ are not in $K_0$, hence not adjacent to $w_1$ or $w_i$).
+
+\emph{(5) Conclusion.} If $z\in F$ and $z\sim v^+$ for some $v\in T_1$ with $v^+\notin K_0$, then deleting $z$ from $Z$, joining $z^-$ to $z^+$ and inserting $z$ between $v$ and $v^+$ gives a Hamiltonian cycle of $H-w_1$ on which $v$ has its successor in $K_0$, while every vertex of $T_1$ whose successor was in $K_0$ keeps this property (its successor is unchanged or changes from $z$ to $z^+$). The same holds for predecessors, and two such operations with vertices $z,z'\in F$ that are not consecutive on $Z$ can be carried out together. We show that this leads to a contradiction with (3). Let $\Pi$ be the set of $v\in T_1$ with $v^-,v^+\notin K_0$; by (3), $|\Pi|\ge1$.
+
+If $|\Pi|=1$, say $\Pi=\{a\}$, then by (3) one of the other two vertices of $T_1$, say $b$, has $b^+\in K_0$, and the third, $c$, has $c^-\in K_0$. Take $z\in F\setminus\{b^+,c^-\}$. By (4), $z\sim a^+$ or $z\sim a^-$; moving $z$ next to $a$ on the corresponding side produces two vertices of $T_1$ with successors in $K_0$, or two with predecessors in $K_0$.
+
+If $|\Pi|=2$, say $\Pi=\{a,b\}$, we may assume $c^+\in K_0$ for the third vertex $c$ (reversing the orientation if necessary). If some $z\in F\setminus\{c^+\}$ is adjacent to $a^+$ or $b^+$, move it there: then two vertices of $T_1$ have successors in $K_0$. Otherwise, by (4), all vertices of $F\setminus\{c^+\}$ are adjacent to $a^-$ and to $b^-$; there are at least four of them, so two of them, $z,z'$, are not consecutive on $Z$. Moving $z$ between $a^-$ and $a$ and $z'$ between $b^-$ and $b$ gives two vertices of $T_1$ with predecessors in $K_0$.
+
+If $|\Pi|=3$: the vertices of $F$ induce on $Z$ a union of paths with at least five vertices in total, so $F$ contains three vertices no two of which are consecutive on $Z$. By (4) each of them is adjacent to $v^+$ for at least two $v\in T_1$, or to $v^-$ for at least two $v\in T_1$. Two of the three, $z$ and $z'$, agree in the sign, say $+$; then there are distinct $v,v'\in T_1$ with $z\sim v^+$ and $z'\sim v'^+$, and moving $z$ after $v$ and $z'$ after $v'$ gives two vertices of $T_1$ with successors in $K_0$.
+\end{proof}
+
+\begin{lemma}\label{lem:k3-petal14}
+Let $w_1,\dots,w_q$ be simplicial vertices of degree $3$ of $H$ with pairwise disjoint neighbourhoods, and let $y_i\in N(w_i)$ be such that $\{y_1,\dots,y_q\}$ is a clique. Then $q\le14$.
+\end{lemma}
+\begin{proof}
+Suppose $q\ge15$. Write $N(w_i)=\{y_i\}\cup R_i$, $|R_i|=2$. The $w_i$ are pairwise non-adjacent (Lemma~\ref{lem:k3-simp}), and $w_i$ is adjacent to no vertex of $N[w_j]$ for $j\ne i$; these facts account for all non-adjacencies involving a vertex $w_i$ below. Each $r\in R_i$ is adjacent to $y_i$.
+
+\emph{(1) Each $r\in R_i$ is adjacent to all $y_j$ $(j\ne i)$ or to none of them}; we call $r$ \emph{full} or \emph{private}. If $r\sim y_j$ and $r\nsim y_k$ with $i,j,k$ distinct, then $\{y_j,w_j,r,w_i,y_k,w_k\}$ induces a tree with edges $y_jw_j,y_jr,rw_i,y_jy_k,y_kw_k$.
+
+\emph{(2) Two full vertices are adjacent.} If they lie in the same $R_i$ this is clear. If $r_a\in R_a$ and $r_b\in R_b$ are full, $a\ne b$, and $r_a\nsim r_b$, take $c\notin\{a,b\}$: $\{y_c,w_c,r_a,w_a,r_b,w_b\}$ induces a tree with edges $y_cw_c,y_cr_a,r_aw_a,y_cr_b,r_bw_b$.
+
+\emph{(3) A private vertex $r_a\in R_a$ has no neighbour in $N[w_b]$ for $b\ne a$.} It is not adjacent to $w_b$ or $y_b$. Let $r_b\in R_b$ with $r_a\sim r_b$ and take $c\notin\{a,b\}$. If $r_b$ is private, $w_a\,r_a\,r_b\,y_b\,y_c\,w_c$ is an induced path. If $r_b$ is full, $\{r_b,w_b,r_a,w_a,y_c,w_c\}$ induces a tree with edges $r_bw_b,r_br_a,r_aw_a,r_by_c,y_cw_c$.
+
+\emph{(4) At most one of the sets $R_i$ contains a private vertex.} Let $r_i\in R_i$ be private. If $d(r_i)=3$, then $N[r_i]=N[w_i]$ and $r_i$ would be a simplicial vertex of degree $3$ adjacent to $w_i$, against Lemma~\ref{lem:k3-simp}. So there is $z_i\in N(r_i)\setminus N[w_i]$. By (3), $z_i\notin N[w_\ell]$ for every $\ell$; in particular $z_i$ is not adjacent to any $w_\ell$ and is not one of the vertices $y_\ell$, and $z_i\nsim w_i$.
+The vertex $z_i$ is adjacent to all $y_j$ $(j\ne i)$ or to none (\emph{type $\mathrm a$} or \emph{type $\mathrm b$}): if $z_i\sim y_j$, $z_i\nsim y_k$ with $i,j,k$ distinct, then $\{y_j,w_j,z_i,r_i,y_k,w_k\}$ induces a tree with edges $y_jw_j,y_jz_i,z_ir_i,y_jy_k,y_kw_k$ (recall that $r_i$ is private).
+
+Now let $r_i\in R_i$ and $r_j\in R_j$ be private with $i\ne j$, choose $z_i,z_j$ as above and $k\notin\{i,j\}$. By (3), $r_i\nsim r_j$, $r_i\nsim y_j$, $r_j\nsim y_i$.
+
+$z_i\nsim r_j$: otherwise, if $z_i$ has type a, $\{z_i,y_k,r_i,w_i,r_j,w_j\}$ induces a tree with edges $z_iy_k,z_ir_i,r_iw_i,z_ir_j,r_jw_j$; and if $z_i$ has type b, $w_i\,r_i\,z_i\,r_j\,y_j\,y_k$ is an induced path. Symmetrically $z_j\nsim r_i$; in particular $z_i\ne z_j$.
+
+$z_i\nsim z_j$: otherwise $w_i\,r_i\,z_i\,z_j\,r_j\,w_j$ is an induced path.
+
+If both have type a, $\{y_k,w_k,z_i,r_i,z_j,r_j\}$ induces a tree with edges $y_kw_k,y_kz_i,z_ir_i,y_kz_j,z_jr_j$.
+
+If both have type b, then $z_i\nsim y_j$ and $z_j\nsim y_i$. If $z_i\nsim y_i$ and $z_j\nsim y_j$, then $z_i\,r_i\,y_i\,y_j\,r_j\,z_j$ is an induced path. If $z_i\sim y_i$ and $z_j\sim y_j$, then $\{y_i,w_i,z_i,y_j,z_j,w_j\}$ induces a tree with edges $y_iw_i,y_iz_i,y_iy_j,y_jz_j,y_jw_j$. If $z_i\sim y_i$ and $z_j\nsim y_j$ (or symmetrically), then $\{y_i,w_i,z_i,y_j,r_j,z_j\}$ induces a tree with edges $y_iw_i,y_iz_i,y_iy_j,y_jr_j,r_jz_j$.
+
+If $z_i$ has type a and $z_j$ type b, then $z_i\sim y_j$. If $z_j\sim y_j$, $\{y_j,w_j,z_j,z_i,r_i,w_i\}$ induces a tree with edges $y_jw_j,y_jz_j,y_jz_i,z_ir_i,r_iw_i$; if $z_j\nsim y_j$, $z_j\,r_j\,y_j\,z_i\,r_i\,w_i$ is an induced path.
+
+\emph{(5)} By (4) there is a set $F$ of at least $q-1\ge14$ indices $i$ for which both vertices of $R_i$ are full. By (1) and (2), $\bigcup_{i\in F}N(w_i)$ is a clique. This contradicts Lemma~\ref{lem:k3-petal13}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lem:k3-finite}]
+If $n\le17$ there is nothing to prove; let $n\ge18$. The first inequality is Lemma~\ref{lem:k3-core}. Let $P_{\mathrm s}$ be the set of simplicial vertices in $A_W$ and $P_{\mathrm n}=A_W\setminus P_{\mathrm s}$.
+
+Choose $s_w\in B_w$ for each $w\in P_{\mathrm s}$. By Lemma~\ref{lem:k3-transversal} the chosen vertices induce at most five cliques, and by Lemma~\ref{lem:k3-petal14} (the neighbourhoods $B_w$ are pairwise disjoint) each clique has at most $14$ vertices. So $|P_{\mathrm s}|\le70$.
+
+For $w\in P_{\mathrm n}$ let $s_w\in B_w$ be a vertex not adjacent to the other two vertices of $B_w$ with $d(s_w)\le4$ (Lemma~\ref{lem:k3-whypo}). It has two neighbours in $T$ and the neighbour $w$, hence at most one neighbour among the other chosen vertices. By Lemma~\ref{lem:k3-transversal} the chosen vertices induce at most five cliques, each with at most two vertices. So $|P_{\mathrm n}|\le10$.
+
+Hence $|A_W|\le80$ and $n\le26+320=346$.
+\end{proof}
+
+\subsection{The computer-assisted bound}\label{app:k3-154}
+
+\begin{proof}[Proof of Proposition~\ref{lem:k3-154}, given the computation]
+We show that in Lemma~\ref{lem:k3-transversal} an independent set $J\subseteq R$ has at most two vertices. If $t\le4$ this needs no computation: a vertex $x\in T$ with two neighbours $s_1,s_2\in J$ would give the set $\{x,s_1,w_1,s_2,w_2\}$ inducing a tree of order $5>t$; so each vertex of $T$ has at most one neighbour in $J$, each vertex of $J$ has at least two neighbours in $T$, and $2|J|\le t\le4$. If $t=5$ and $s_1,s_2,s_3\in J$, then the subgraph of $H$ induced by $T\cup\{s_1,s_2,s_3,w_1,w_2,w_3\}$ is one of the graphs examined by the program (the $s_i$ are pairwise non-adjacent, each $s_i$ has at least two neighbours in $T$ by Proposition~\ref{lem:k3-around}(a), so that $N(s_i)\cap T$ is non-empty, $w_i$ is adjacent only to $s_i$, and $H[T]$ is one of the three trees on five vertices), and it contains an induced tree on six vertices, a contradiction.
+
+Thus the chosen vertices in the proof of Theorem~\ref{lem:k3-finite} induce at most two cliques in each of the two cases, $|P_{\mathrm s}|\le28$, $|P_{\mathrm n}|\le4$, and $n\le26+4\cdot32=154$.
+\end{proof}
+
+The program \texttt{verify\_note62\_masks.py} first determines, for each tree $T$ on five vertices, the non-empty sets $M\subseteq T$ for which $T$ together with a vertex $s$ attached to $M$ and a pendant vertex at $s$ has no induced tree on six vertices ($14$, $10$ and $8$ sets for the star, the tree with degree sequence $(3,2,1,1,1)$ and the path), then the admissible pairs and triples of such sets for pairwise non-adjacent $s_1,s_2,s_3$; it finds no admissible triple. Induced trees are recognised by connectivity and edge count on all $6$-subsets.
+
+\subsection{Proofs for Section~\ref{sec:reformulations}}\label{app:k3-ref}
+
+\begin{proof}[Proof of Lemma~\ref{lem:ref-quotient}]
+Let $\varphi\colon V(G)\to V(Q)$ be the identity on $S$ and map each component $C$ of $G-S$ to $z_C$. For every edge $uv$ of $G$, either $\varphi(u)=\varphi(v)$ or $\varphi(u)\varphi(v)$ is an edge of $Q$; so $\varphi$ maps connected sets to connected sets, and $Q$ is connected. By construction $N_Q(z_C)=N(C)$ is a clique and the $z_C$ are pairwise non-adjacent. An edge of $Q$ inside $S$ is either an edge of $G$ or \emph{virtual}: a pair of non-adjacent vertices of $N(C)$ for some $C$, called a \emph{host} of the pair.
+
+\emph{$\tree(Q)\le\tree(G)$.} Let $T'$ induce a tree in $Q$. If $|T'|\le2$ there is nothing to show unless $|T'|=2$, and then $Q$, hence $G$, has an edge. Let $|T'|\ge3$. A vertex $z_C\in T'$ is a leaf of $Q[T']$, as two neighbours of $z_C$ are adjacent. Let $L$ be the set of components $C$ with $z_C\in T'$ and $T_0=T'\cap S$; then $Q[T_0]$ is a tree. For every virtual edge $e=ss'$ of $Q[T_0]$ choose a host $C_e$ and a shortest path $P_e$ from $s$ to $s'$ in $G$ with all inner vertices in $C_e$; it is an induced path with at least one inner vertex. For $C\in L$ let $s_C$ be the neighbour of $z_C$ in $T'$ and choose $\ell_C\in C$ adjacent to $s_C$.
+If $C$ is a component with $s,s'\in N(C)\cap T_0$, $s\ne s'$, then $N(C)\cap T_0=\{s,s'\}$ and $z_C\notin T'$, since otherwise $Q[T']$ would contain a triangle. Hence distinct virtual edges have distinct hosts, no host belongs to $L$, the inner vertices of $P_e$ have no neighbours in $T_0$ other than the ends of $e$, and for $C\in L$ the vertex $\ell_C$ has no neighbour in $T_0$ other than $s_C$ (a second vertex of $N(C)\cap T_0$ would be a second neighbour of $z_C$ in $T'$). Let $R$ consist of $T_0$, the inner vertices of all $P_e$, and the vertices $\ell_C$, $C\in L$. Vertices of $R$ in different components of $G-S$ are not adjacent. So, if $Q[T_0]$ has $\nu$ virtual edges and $P_e$ has $i_e$ inner vertices, $G[R]$ has
+\[
+(|T_0|-1-\nu)+\sum_e(i_e+1)+|L|=|T_0|+\sum_ei_e+|L|-1=|R|-1
+\]
+edges; it is connected, being obtained from the tree $Q[T_0]$ by subdividing the virtual edges and attaching leaves. So $R$ induces a tree in $G$ with $|R|\ge|T_0|+|L|=|T'|$.
+
+\emph{$\kappa(Q)\ge\kappa(G)$ if $Q$ is not complete.} Let $A\subseteq V(Q)$ with $Q-A$ disconnected and put $A'=A\cap S$. Then $Q-A'$ is disconnected: it arises from $Q-A$ by putting back vertices $z_C$, and the neighbours of $z_C$ outside $A'$ form a clique, so $z_C$ joins one component or forms a new one. If $G-A'$ were connected, so would be its image $Q-A'$ under $\varphi$. Hence $|A|\ge|A'|\ge\kappa(G)$.
+\end{proof}
+
+For the proof of Theorem~\ref{lem:ref-C} we need walks with bounded numbers of visits. Let $G$ be a graph on $n$ vertices and $m\colon V(G)\to\{1,2,\dots\}\cup\{\infty\}$. An \emph{$m$-walk} is a walk in $G$ in which every vertex $v$ occurs at least once and at most $m(v)$ times.
+
+\begin{lemma}\label{lem:ref-walks}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $m$ is finite, let $G^m$ be obtained from $G$ by replacing every vertex $v$ by $m(v)$ pairwise adjacent true twins. Then $G^m$ is traceable if and only if $G$ has an $m$-walk.
+\item If $G$ has an $m$-walk, it has an $m$-walk in which every vertex occurs at most $n$ times.
+\item Let $\mathit{Rep}=\{v:m(v)<\infty\}$, let $Q$ be the quotient $Q(G,\mathit{Rep})$ of Lemma~\ref{lem:ref-quotient}, and let $m_Q$ equal $m$ on $\mathit{Rep}$ and $1$ on the contracted vertices. Then $G$ has an $m$-walk if and only if $Q$ has an $m_Q$-walk.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Given an $m$-walk, use a different copy of $v$ for each occurrence of $v$, and visit the unused copies of $v$ immediately after the first one; this is a Hamiltonian path of $G^m$. Conversely, replace every vertex of a Hamiltonian path of $G^m$ by the vertex of $G$ it is a copy of and merge consecutive equal terms.
+
+(b) Let $v_1,\dots,v_n$ be the vertices in the order of their first occurrence in an $m$-walk $\omega$. The part of $\omega$ between the first occurrences of $v_j$ and $v_{j+1}$ is a walk from $v_j$ to $v_{j+1}$; deleting closed subwalks from it gives a path $P_j$. The walk $P_1P_2\cdots P_{n-1}$ is obtained from $\omega$ by deleting terms, so no vertex occurs more often than in $\omega$, and each vertex occurs at most once in each of the $n-1$ paths.
+
+(c) The components of $G-\mathit{Rep}$ are called zones. Let $\omega$ be an $m$-walk of $G$. Every maximal subwalk of $\omega$ outside $\mathit{Rep}$ lies in one zone $Z$, and the terms before and after it (if any) lie in $N(Z)$. For each zone choose one such subwalk and replace it by $z_Z$; delete all other subwalks outside $\mathit{Rep}$, and merge two equal consecutive terms that arise. The result is a walk in $Q$, because $N(Z)$ is a clique of $Q$ adjacent to $z_Z$; each vertex of $\mathit{Rep}$ occurs at least once and at most as often as in $\omega$, and each $z_Z$ occurs once. Conversely, in an $m_Q$-walk of $Q$ replace each $z_Z$ by a walk in $G[Z]$ through all vertices of $Z$ from a neighbour of the preceding term to a neighbour of the following term, and insert into each virtual step $rr'$ a walk from a neighbour of $r$ to a neighbour of $r'$ inside a zone $Z$ with $r,r'\in N(Z)$. This is an $m$-walk of $G$, since vertices outside $\mathit{Rep}$ have capacity $\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lem:ref-C}]
+Let $G_0$ be a counterexample to the conjecture, with $n$ vertices; $n\ge2$. A $1$-walk is a Hamiltonian path, so $G_0$ has no $m$-walk for $m\equiv1$. Among all $m\colon V(G_0)\to\{1,\dots,n\}$ for which $G_0$ has no $m$-walk choose one with $\sum_vm(v)$ maximum, and put $\mathit{Rep}=\{v:m(v)<n\}$. Let $m'$ equal $m$ on $\mathit{Rep}$ and $\infty$ elsewhere. By Lemma~\ref{lem:ref-walks}(b), $G_0$ has no $m'$-walk; and for $v\in\mathit{Rep}$, by the choice of $m$, $G_0$ has a walk in which $v$ occurs at most $m(v)+1$ times and every other vertex $u$ at most $m'(u)$ times. Since a connected graph has a walk through all its vertices, $\mathit{Rep}\ne\emptyset$.
+
+Let $Q=Q(G_0,\mathit{Rep})$ and $m_Q$ be as in Lemma~\ref{lem:ref-walks}(c). Then $Q$ has no $m_Q$-walk, and for every $v\in\mathit{Rep}$ it has a walk in which $v$ occurs at most $m(v)+1$ times and every other vertex $u$ at most $m_Q(u)$ times (apply Lemma~\ref{lem:ref-walks}(c) to the capacities raised at $v$). In particular $Q$ is not traceable, so it is not complete and has at least two vertices, and it satisfies the hypothesis by Lemma~\ref{lem:ref-quotient}.
+
+Let $G=Q^{m_Q}$. It arises from $Q$ by adding true twins, so it satisfies the hypothesis (Lemma~\ref{lem:ref-twin}); it is not traceable by Lemma~\ref{lem:ref-walks}(a). If $y$ is a copy of $v\in\mathit{Rep}$, then $G$ with a true twin of $y$ added is the blow-up of $Q$ with the capacity of $v$ raised by one, which is traceable; so $y$ is a repeat vertex. The remaining vertices of $G$ are the contracted vertices $z_Z$; their neighbourhoods in $G$ are blow-ups of cliques of $Q$, hence cliques, and they are pairwise non-adjacent. Finally a repeat vertex $x$ is not simplicial, since by Theorem~\ref{lem:ref-R} it has two non-adjacent neighbours $p_1,q_1$. So the simplicial vertices of $G$ are among the $z_Z$ and are pairwise non-adjacent.
+\end{proof}

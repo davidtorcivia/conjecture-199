@@ -1,0 +1,10 @@
+C20_3_7_8[x2]expect1 n=40 m=240 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=1 tree=14 alpha=16 a-k=4 diam=3 n/k=3.333 hamcycle=yes treenodes=344072
+C20_3_7_8[x1]expect0 n=20 m=60 dmin=6 dmax=6 trifree=1 bip=0 kappa=6 member=0
+C20_2_5_6[x4]expect1 n=80 m=960 dmin=24 dmax=24 trifree=1 bip=0 kappa=24 member=1 tree=26 alpha=24 a-k=0 diam=2 n/k=3.333 hamcycle=yes treenodes=82387903
+C20_2_5_6[x3]expect0 n=60 m=540 dmin=18 dmax=18 trifree=1 bip=0 kappa=18 member=0
+C20_2_3_7[x2]expect1 n=40 m=240 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=1 tree=14 alpha=16 a-k=4 diam=3 n/k=3.333 hamcycle=yes treenodes=355002
+C20_2_3_7[x1]expect0 n=20 m=60 dmin=6 dmax=6 trifree=1 bip=0 kappa=6 member=0
+C20_1_4_6[x2]expect1 n=40 m=240 dmin=12 dmax=12 trifree=1 bip=0 kappa=12 member=1 tree=14 alpha=16 a-k=4 diam=3 n/k=3.333 hamcycle=yes treenodes=347400
+C20_1_4_6[x1]expect0 n=20 m=60 dmin=6 dmax=6 trifree=1 bip=0 kappa=6 member=0
+C24_1_4_7_9[x2]expect1 n=48 m=384 dmin=16 dmax=16 trifree=1 bip=0 kappa=16 member=1 tree=18 alpha=18 a-k=2 diam=3 n/k=3.000 hamcycle=yes treenodes=225731
+C24_1_4_7_9[x1]expect0 n=24 m=96 dmin=8 dmax=8 trifree=1 bip=0 kappa=8 member=0

@@ -1,0 +1,76 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem*{conj199}{Conjecture 199}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\tree}{\operatorname{tree}}
+\newcommand{\symdiff}{\mathbin{\triangle}}
+\newcommand{\N}{\mathbb{N}}
+% Draft-only marker for the verification status of a statement; remove before submission.
+\newcommand{\status}[1]{\par\smallskip\noindent{\small\color{red!60!black}\textsf{[Status: #1]}}\par\smallskip}
+\newcommand{\todo}[1]{{\small\color{red}\textsf{[TODO: #1]}}}
+
+\title[Induced trees and Hamiltonian paths]{Induced trees, connectivity and Hamiltonian paths:\\ progress on Graffiti Conjecture 199}
+\author{David Torcivia}
+\date{30 November 2026}
+
+\emergencystretch=3em
+\begin{document}
+
+\begin{abstract}
+For a graph $G$ let $\tree(G)$ be the largest order of an induced subgraph of $G$ that is a tree and $\kappa(G)$ its vertex connectivity.
+Conjecture 199 of \emph{Written on the Wall II} (Graffiti.pc) asserts that every connected graph with $\tree(G)\le\kappa(G)+2$ has a Hamiltonian path.
+We prove that under this hypothesis every obstruction of counting type to a Hamiltonian path disappears:
+$c(G-A)\le |A|+1$ for every vertex set $A$; $G$ has a spanning subgraph consisting of one path and cycles; for $\kappa\ge 3$ the Tutte-type deficiency condition for such a cover holds with room to spare;
+and, most substantially, if $G$ is not $1$-tough then $G$ has a Hamiltonian path (the proof of this last statement uses two finite computer checks).
+Thus the conjecture is reduced to $1$-tough graphs, for every value of $\kappa$.
+We also prove the conjecture for $\kappa\le 2$, for bipartite graphs, for several classical graph classes, and (with computer assistance and exact rational certificates) for split graphs with $\kappa\le 11$;
+we reduce the case $\kappa=3$ to a finite problem; and we record examples showing which natural routes cannot work.
+\end{abstract}
+
+\maketitle
+
+
+
+\tableofcontents
+
+\input{sec_intro}
+\input{sec_tools}
+\input{sec_components}
+\input{sec_nottough}
+\input{sec_cover}
+\input{sec_classes}
+\input{sec_split}
+\input{sec_kappa3}
+\input{sec_trianglefree}
+\input{sec_reformulations}
+\input{sec_open}
+
+\appendix
+\IfFileExists{app_cover.tex}{\input{app_cover}}{}
+\IfFileExists{app_nottough.tex}{\input{app_nottough}}{}
+\IfFileExists{app_classes.tex}{\input{app_classes}}{}
+\input{app_split}
+\input{app_kappa3}
+\IfFileExists{app_reformulations.tex}{\input{app_reformulations}}{}
+
+\section*{Acknowledgements and disclosure}
+The mathematical arguments in this paper were developed in extended sessions with large language models (Anthropic's Claude models), which proposed, wrote and cross-checked the proofs and wrote the verification programs; the author directed the work. No part of the paper has been formally verified, and no human has checked the proofs line by line; see the last paragraph of the introduction. The programs, logs and certificates behind the computer-assisted statements are available at \url{https://github.com/davidtorcivia/conjecture-199}.
+
+\input{bib}
+
+\end{document}

@@ -1,0 +1,13 @@
+RESULT base=A2x6 k=10 n=30 force=0 reg=False: UNSAT(exhausted) after 227 iterations, 890 tree clauses, 0 solutions (0 TFN members), 5s
+RESULT base=A2x7 k=12 n=35 force=0 reg=False: UNSAT(exhausted) after 322 iterations, 1126 tree clauses, 0 solutions (0 TFN members), 15s
+RESULT base=A3x4 k=10 n=32 force=0 reg=False: UNSAT(exhausted) after 389 iterations, 7957 tree clauses, 0 solutions (0 TFN members), 18s
+RESULT base=A4x3 k=10 n=33 force=0 reg=False: UNSAT(exhausted) after 492 iterations, 13853 tree clauses, 0 solutions (0 TFN members), 221s
+RESULT base=A2x8 k=14 n=40 force=0 reg=False: UNSAT(exhausted) after 441 iterations, 1499 tree clauses, 0 solutions (0 TFN members), 57s
+it 2000 trees 50190 sols 0 52s
+it 4000 trees 92360 sols 0 145s
+it 6000 trees 132192 sols 0 296s
+it 8000 trees 170620 sols 0 461s
+it 10000 trees 207715 sols 0 854s
+it 12000 trees 245422 sols 0 1869s
+RESULT base=A2x8 k=12 n=40 force=0: KILLED after ~38 min CPU, undecided (last progress line below)
+it 12000 trees 245422 sols 0 1869s

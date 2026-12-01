@@ -1,0 +1,132 @@
+nt_tuples.py  (python 3.9.6)
+==============================================================================
+A. Tuple space T_kappa; criteria (N1) [g > 0] and (N2) [q <= D-p+2 and floor((D-p)/2)(kappa-2) < Omega]
+   columns: kappa, |T_kappa|, #not(N1), #not(N1 or N2), #not(N1 or N2 without the restriction on q)
+   kappa= 5  tuples=     0  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0   (informational: kappa < 12 is not used)
+   kappa= 6  tuples=     2  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0   (informational: kappa < 12 is not used)
+   kappa= 7  tuples=     8  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0   (informational: kappa < 12 is not used)
+   kappa= 8  tuples=    20  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0   (informational: kappa < 12 is not used)
+   kappa= 9  tuples=    41  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0   (informational: kappa < 12 is not used)
+   kappa=10  tuples=    74  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0   (informational: kappa < 12 is not used)
+   kappa=11  tuples=   123  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0   (informational: kappa < 12 is not used)
+   kappa=12  tuples=   192  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=13  tuples=   286  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=14  tuples=   410  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=15  tuples=   570  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=16  tuples=   772  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=17  tuples=  1023  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=18  tuples=  1330  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=19  tuples=  1701  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=20  tuples=  2144  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=21  tuples=  2668  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=22  tuples=  3282  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=23  tuples=  3996  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=24  tuples=  4820  not(N1)=  0  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=25  tuples=  5765  not(N1)=  1  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=26  tuples=  6842  not(N1)=  1  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=27  tuples=  8063  not(N1)=  1  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=28  tuples=  9440  not(N1)=  3  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=29  tuples= 10986  not(N1)=  7  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=30  tuples= 12714  not(N1)= 12  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   kappa=31  tuples= 14638  not(N1)=  8  not(N1|N2)=0  not(N1|N2 unrestricted)=0
+   total number of tuples for 12 <= kappa <= 31: 91642
+   tuples with 12 <= kappa <= 31 that fail (N1) [all satisfy (N2)]:
+     (kappa, r, q, p, Delta)   j'   Delta-p   g   floor((Delta-p)/2)(kappa-2)   Omega
+     (25, 38, 0, 13, 13)  j'=0  Delta-p=0  g=-102  0 < 76
+     (26, 40, 0, 13, 13)  j'=0  Delta-p=0  g=0  0 < 78
+     (27, 41, 0, 14, 14)  j'=0  Delta-p=0  g=-488  0 < 82
+     (28, 42, 1, 14, 14)  j'=0  Delta-p=0  g=-336  0 < 85
+     (28, 43, 0, 14, 14)  j'=0  Delta-p=0  g=-392  0 < 84
+     (28, 43, 0, 14, 15)  j'=0  Delta-p=1  g=-340  0 < 85
+     (29, 43, 2, 14, 14)  j'=0  Delta-p=0  g=-172  0 < 88
+     (29, 44, 1, 14, 14)  j'=0  Delta-p=0  g=-230  0 < 87
+     (29, 45, 0, 14, 14)  j'=0  Delta-p=0  g=-288  0 < 86
+     (29, 44, 1, 14, 15)  j'=0  Delta-p=1  g=-176  0 < 88
+     (29, 45, 0, 14, 15)  j'=0  Delta-p=1  g=-234  0 < 87
+     (29, 45, 0, 14, 16)  j'=0  Delta-p=2  g=-180  27 < 88
+     (29, 44, 0, 15, 15)  j'=0  Delta-p=0  g=-988  0 < 88
+     (30, 45, 2, 14, 14)  j'=0  Delta-p=0  g=-56  0 < 90
+     (30, 46, 1, 14, 14)  j'=0  Delta-p=0  g=-116  0 < 89
+     (30, 47, 0, 14, 14)  j'=0  Delta-p=0  g=-176  0 < 88
+     (30, 45, 2, 14, 15)  j'=0  Delta-p=1  g=0  0 < 91
+     (30, 46, 1, 14, 15)  j'=0  Delta-p=1  g=-60  0 < 90
+     (30, 47, 0, 14, 15)  j'=0  Delta-p=1  g=-120  0 < 89
+     (30, 46, 1, 14, 16)  j'=0  Delta-p=2  g=-4  28 < 91
+     (30, 47, 0, 14, 16)  j'=0  Delta-p=2  g=-64  28 < 90
+     (30, 47, 0, 14, 17)  j'=0  Delta-p=3  g=-8  28 < 91
+     (30, 45, 1, 15, 15)  j'=0  Delta-p=0  g=-840  0 < 91
+     (30, 46, 0, 15, 15)  j'=0  Delta-p=0  g=-900  0 < 90
+     (30, 46, 0, 15, 16)  j'=0  Delta-p=1  g=-844  0 < 91
+     (31, 49, 0, 14, 14)  j'=0  Delta-p=0  g=-56  0 < 90
+     (31, 46, 2, 15, 15)  j'=0  Delta-p=0  g=-680  0 < 94
+     (31, 47, 1, 15, 15)  j'=0  Delta-p=0  g=-742  0 < 93
+     (31, 48, 0, 15, 15)  j'=0  Delta-p=0  g=-804  0 < 92
+     (31, 47, 1, 15, 16)  j'=0  Delta-p=1  g=-684  0 < 94
+     (31, 48, 0, 15, 16)  j'=0  Delta-p=1  g=-746  0 < 93
+     (31, 48, 0, 15, 17)  j'=0  Delta-p=2  g=-688  29 < 94
+     (31, 47, 0, 16, 16)  j'=0  Delta-p=0  g=-1614  0 < 94
+   number of such tuples: 33; max q among them: 2
+   comparison with archive_scratch_2026-11-30/audit_n63/h1h2.log (tuple counts and (N1)-survivor counts, kappa=12..31): AGREE
+==============================================================================
+B. Subcase B (sigma = 4): triples (G, j', B) with 6 <= G <= 17, 0 <= j' <= G-5, max(6, 2j'+5) <= B <= G+j'
+   number of triples: 442
+   kappa0=32: min c2 = 1/2 at (17, 0, 17); min Q'(kappa0) = 123 at (17, 0, 17); min Q(kappa0) = 3408 at (17, 0, 17)
+   kappa0=23: min c2 = 1/2 at (17, 0, 17); min Q'(kappa0) = 114 at (17, 0, 17); min Q(kappa0) = 2324 at (16, 0, 16)
+   => for every triple, c2 > 0, Q'(32) > 0, Q(32) > 0; hence Q > 0 on [32, oo).
+   comparison with verify_note63_run_2026-11-30.log (442 triples; min 2Q(32) = 6816): AGREE
+      (The same holds with 23 in place of 32.)
+   direct integer instances of (4) with sigma=4, 23 <= kappa <= 300: 61438 checked
+==============================================================================
+C. Polynomial identities (exact rational evaluation on product grids)
+   identity (W2)                               verified on 3125 grid points
+   identity (star)                             verified on 3125 grid points
+   identity kE+(k+2)Delta                      verified on 125 grid points
+   identity L1 (Omega)                         verified on 15625 grid points
+   identity L3 slack at B=k+1                  verified on 15625 grid points
+   identity L3 slack at B=k+1, v=2k-r-q        verified on 3125 grid points
+   identity L3 slack at B=h+1                  verified on 15625 grid points
+   identity L3 sat-rows at B=k+1               verified on 3125 grid points
+   identity (L-ybar)(v-ybar)                   verified on 625 grid points
+   identity Step 3(a)                          verified on 3125 grid points
+   identity Step 3(b)                          verified on 2187 grid points
+   identity Step 1                             verified on 625 grid points
+   identity Subcase A, j'=0 (135/2)            verified on 125 grid points
+   identity Subcase A, increment RHS           verified on 625 grid points
+   identity Subcase A, increment LHS           verified on 125 grid points
+   identity f(k/2) = 3k^2/4                    verified on 5 grid points
+   identity Subcase B, Q                       verified on 625 grid points
+   identity Subcase B, coefficients            verified on 625 grid points
+==============================================================================
+D. Lemma L3, counting step.  For every tuple of T_kappa, every v with max(1, kappa+2-p-q) <= v <= r-1
+   and every |B| in [h+1, kappa+1] (h = ceil(kappa/2)); for kappa > 20 only |B| in {h+1, kappa+1}
+   (each count is affine in |B|):
+   (U)  v|B| + n(h+1) + q(|B|-h) <= kappa|B| + E          must be FALSE always
+   (S)  v|B| + n(h+1)            <= kappa|B| + E          must be FALSE whenever q <= Delta-p+2
+   (notes) the three per-case counts of MSTAR_PROOF.md, every q_t in [0,q]: must be FALSE always
+   kappa = 5..34: 11146158 (tuple, v, |B|) combinations
+   (U) satisfiable cases: 0
+   (notes) satisfiable cases: 0
+   (S) satisfiable cases with q <= Delta-p+2: 0
+   (S) satisfiable cases with q >= Delta-p+3 (negative control; must be > 0): 139323, on 23749 tuples, e.g. [(8, 11, 3, 3, 3), (9, 12, 4, 3, 3), (10, 13, 5, 3, 3)]
+   algebraic core on a box (2 <= kappa <= 12, 1 <= Delta <= kappa, kappa+Delta <= r <= 3kappa, 0 <= q <= kappa, 1 <= v < r): 444796 cases, violations of '(U) => v <= 2kappa-r-q-1': 0
+==============================================================================
+E. Inequality (4):  B(p+2sig+j-1)(kappa+2-sig) < Omega (sig-2) r  with the weakest admissible
+   Omega = (2+j)kappa+2p+B, r = kappa+p+B, over all integers p >= 3, G = kappa-2p+1 >= 6, j >= 0,
+   B >= max(6, 2j+5), B <= G+j, 4 <= sig <= kappa-2 with 9 sig > 2G;  kappa = 23..40
+   (4): 646167 cases, no violation; smallest relative margin 0.2649 at (kappa,p,j,B,sig)=(40, 12, 0, 17, 4)
+   sufficient inequality of Subcase A: 23373 cases (kappa,p,j,B), no violation
+   negative control (all sig >= 4, no restriction 9 sig > 2G, kappa = 60..70): 656 violations of (4)
+==============================================================================
+F. Set-level brute force.  Universe = M (d sets) + C(v0) (kappa+1 sets) + 2 further components.
+   U ranges over all (kappa+1)-sets with U&M != 0, |U^M| <= kappa, |U^C(v0)| <= kappa;
+   X over all kappa-sets with |X^C(v0)| <= kappa (and |X^M| <= kappa if X&M != 0).
+   kappa=4 sigma=2 (d=3, 10 components): 30 touchers U, all with |U&M| = D1/2 = 2 and U-M inside C(v0); 25 sets X, each missing <= h = 2 components of C(v0); 120 pairs (X non-toucher, U) checked against the notes' statements
+   kappa=4 sigma=3 (d=2, 9 components): 10 touchers U, all with |U&M| = D1/2 = 2 and U-M inside C(v0); 45 sets X, each missing <= h = 2 components of C(v0); 40 pairs (X non-toucher, U) checked against the notes' statements
+   kappa=5 sigma=2: admissible touchers U: 0 (must be 0)
+   kappa=5 sigma=3 (d=3, 11 components): 45 touchers U, all with |U&M| = D1/2 = 2 and U-M inside C(v0); 116 sets X, each missing <= h = 3 components of C(v0); 1260 pairs (X non-toucher, U) checked against the notes' statements
+   kappa=6 sigma=2 (d=5, 14 components): 350 touchers U, all with |U&M| = D1/2 = 3 and U-M inside C(v0); 84 sets X, each missing <= h = 3 components of C(v0); 3500 pairs (X non-toucher, U) checked against the notes' statements
+   kappa=6 sigma=3 (d=4, 13 components): 140 touchers U, all with |U&M| = D1/2 = 3 and U-M inside C(v0); 294 sets X, each missing <= h = 3 components of C(v0); 1400 pairs (X non-toucher, U) checked against the notes' statements
+   kappa=7 sigma=2: admissible touchers U: 0 (must be 0)
+   kappa=7 sigma=3 (d=5, 15 components): 560 touchers U, all with |U&M| = D1/2 = 3 and U-M inside C(v0); 820 sets X, each missing <= h = 4 components of C(v0); 33600 pairs (X non-toucher, U) checked against the notes' statements
+==============================================================================
+ALL CHECKS PASSED.

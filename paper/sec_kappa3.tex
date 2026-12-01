@@ -1,0 +1,110 @@
+\section{The case of connectivity three}\label{sec:kappa3}
+
+For $\kappa=3$ the hypothesis reads: $G$ is $3$-connected and $\tree(G)\le5$. Let $\mathcal{H}$ denote the class of $1$-tough graphs $G$ with $\kappa(G)\ge3$ and $\tree(G)\le5$.
+
+What this section proves unconditionally is the reduction of Conjecture~199 for $\kappa=3$ to $\mathcal{H}$ and the existence of a $2$-factor (Proposition~\ref{lem:k3-reduction}), together with the structural statements that do not use Lemma~\ref{lem:k3-cuts} or Lemma~\ref{lem:k3-deg} (Lemma~\ref{lem:k3-ops}, Lemma~\ref{lem:k3-whypo} except its last sentence, the first part of Lemma~\ref{lem:k3-common}, Lemmas~\ref{lem:k3-decomp}, \ref{lem:k3-petal13} and~\ref{lem:k3-petal14}). The bounds on the order of a smallest counterexample (Theorem~\ref{lem:k3-finite} and Proposition~\ref{lem:k3-154}) are conditional on Lemma~\ref{lem:k3-cuts}, which is not proved, and on the computer-assisted Lemma~\ref{lem:k3-deg}, whose constraints are not derived in this paper; they should be regarded as unverified. The same applies to every statement below whose proof uses Lemma~\ref{lem:k3-deg}: Proposition~\ref{lem:k3-around}(c), the last sentence of Lemma~\ref{lem:k3-whypo}, the second part of Lemma~\ref{lem:k3-common}, Lemmas~\ref{lem:k3-U} and~\ref{lem:k3-core}, and the statement that the vertices of $V_{\mathrm{lo}}$ have degree exactly~$4$.
+
+\begin{conjecture}\label{lem:k3-htough}
+Every graph in $\mathcal{H}$ is Hamiltonian.
+\end{conjecture}
+
+\subsection{The reduction}
+
+\begin{proposition}\label{lem:k3-reduction}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Conjecture~199 for graphs with $\kappa=3$ is equivalent to the statement that every graph in $\mathcal{H}$ with $\kappa=3$ is traceable.
+\item A counterexample to Conjecture~199 with $\kappa=3$ is a counterexample to Conjecture~\ref{lem:k3-htough}. Hence Conjecture~\ref{lem:k3-htough} implies Conjecture~199 for $\kappa=3$.
+\item Every graph in $\mathcal{H}$ has a $2$-factor.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $G$ be a graph with $\kappa(G)=3$ and $\tree(G)\le5$; it satisfies the hypothesis. If $G$ is not $1$-tough, it is traceable by Theorem~\ref{thm:nottough}; if it is $1$-tough, then $G\in\mathcal{H}$. This proves (a). For (b), a non-traceable graph with $\kappa=3$ and $\tree\le5$ is therefore $1$-tough, so it lies in $\mathcal{H}$, and it is not Hamiltonian. (c) is Proposition~\ref{prop:cover-2factor} with $k=3$.
+\end{proof}
+
+We do not know whether Conjecture~199 for $\kappa=3$ implies Conjecture~\ref{lem:k3-htough}. Such an implication would have to produce a Hamiltonian cycle from statements about Hamiltonian paths, and would in particular give that every $4$-connected graph with $\tree\le5$ is Hamiltonian (these graphs lie in $\mathcal{H}$ by Lemma~\ref{lem:k3-ops}(c) below), a statement about which Conjecture~199 says nothing.
+
+The rest of the section concerns a possible counterexample to Conjecture~\ref{lem:k3-htough}. \emph{Throughout, $H$ denotes a non-Hamiltonian graph in $\mathcal{H}$ with the smallest number $n$ of vertices and, subject to this, the largest number of edges.} A vertex is \emph{simplicial} if its neighbourhood is a clique. We write
+\[
+W=\{v:d(v)=3\},\qquad U=N(W)\setminus W,\qquad V_{\mathrm{lo}}=V(H)\setminus(W\cup U).
+\]
+We have $n\ge7$: a $3$-connected graph on at most $6$ vertices has no four pairwise non-adjacent vertices (each would need three neighbours among the at most two others), so $\alpha\le3=\kappa$ and it is Hamiltonian by the Chv\'atal--Erd\H{o}s theorem \cite{ce}.
+
+\subsection{Structure of a smallest counterexample}
+
+The proofs of the statements in this subsection are in Appendix~\ref{app:kappa3}. Lemma~\ref{lem:k3-ops} is proved unconditionally. Lemma~\ref{lem:k3-hypo}, Proposition~\ref{lem:k3-around} and Theorem~\ref{lem:k3-finite} (the bound $346$) are conditional on Lemma~\ref{lem:k3-cuts}, which is not proved; Lemma~\ref{lem:k3-deg} is computer-assisted, its constraints are not derived here, and Proposition~\ref{lem:k3-around}(c) and Theorem~\ref{lem:k3-finite} also depend on it.
+
+\begin{lemma}[Reductions]\label{lem:k3-ops}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every connected set $C\subseteq V(H)$ with $|V(H)\setminus C|\ge4$, the graph obtained from $H-C$ by adding all missing edges inside $N(C)$ lies in $\mathcal{H}$, and hence is Hamiltonian.
+\item The simplicial vertices of degree $3$ are pairwise non-adjacent, and for every non-empty set $Z$ of such vertices $H-Z\in\mathcal{H}$; hence $H-Z$ is Hamiltonian.
+\item Every critical set \textup{(}Definition~\ref{def:nt-notation}\textup{)} of a $3$-connected graph with $\tree\le5$ has $3$ or $4$ vertices, and a $4$-connected graph with $\tree\le 5$ is $1$-tough.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[$3$-cuts]\label{lem:k3-cuts}
+Let $S\subseteq V(H)$ with $|S|=3$ and $H-S$ disconnected. Then $H-S$ has exactly two components, and one of them consists of a single vertex $w$ \textup{(}so $S=N(w)$ and $w\in W$\textup{)}.
+\end{lemma}
+
+\emph{Lemma~\ref{lem:k3-cuts} is not proved in this paper.} Everything below that depends on it is stated as conditional on it: Lemmas~\ref{lem:k3-hypo} and~\ref{lem:k3-wneigh}, and through them Proposition~\ref{lem:k3-around} and the description of $H$ that follows it, Theorem~\ref{lem:k3-finite}, Proposition~\ref{lem:k3-154} and Remark~\ref{lem:k3-further}\textup{(ii)}; in Appendix~\ref{app:kappa3}, the second part of Lemma~\ref{lem:k3-common} and Lemmas~\ref{lem:k3-starcount}, \ref{lem:k3-U}, \ref{lem:k3-core} and~\ref{lem:k3-transversal}. The SAT searches described after Proposition~\ref{lem:k3-lower} also impose it as a constraint. A proof would have to treat the components of $H-S$ by explicit path constructions; we have not completed it.
+
+\begin{lemma}\label{lem:k3-hypo}
+Assume Lemma~\ref{lem:k3-cuts}. If $v\in V(H)$ has no neighbour of degree $3$, then $H-v\in\mathcal{H}$; hence $H-v$ is Hamiltonian. In particular this holds for every $v\in V_{\mathrm{lo}}$.
+\end{lemma}
+
+\begin{lemma}[Degree bound; computer-assisted]\label{lem:k3-deg}
+Let $G$ be a graph with $\tree(G)\le5$, let $C$ be a longest cycle of $G$ and $x\in V(G)\setminus V(C)$. Then $x$ has at most $4$ neighbours on $C$. Consequently, if $G$ is not Hamiltonian and $G-x$ is Hamiltonian, then $d(x)\le4$.
+\end{lemma}
+
+The bound is attained: take a clique $\{y_1,\dots,y_4\}$ and independent vertices $x,z_1,\dots,z_4$, with $x$ adjacent to every $y_i$ and $y_i$ adjacent to $z_j$ unless $j\equiv i+2\pmod 4$; this graph has $\tree=5$, is not Hamiltonian, and $G-x$ is Hamiltonian (checked by \texttt{refuted\_check.py}). The argument for the bound is computer-assisted, and we only describe what the program checks. Suppose $x$ has five neighbours $y_0,\dots,y_4$ on $C$, in cyclic order, and write $y_j^+$, $y_j^-$ for successors and predecessors on $C$. Put $A_i^\pm=\{j:y_i\sim y_j^\pm\}$, let $B\subseteq\{0,\dots,4\}^2$ consist of the pairs $(i,j)$ with $y_i^+=y_j^-$ or $y_i^+\sim y_j^-$, and let $G^\pm$ be the graph on $\{0,\dots,4\}$ in which $i\ne j$ are adjacent if $j\in A_i^\pm$ or $i\in A_j^\pm$. The program \texttt{verify\_degbound4.c} encodes the following constraint families: (P1) $i\in A_i^\pm$, $|A_i^\pm|\le3$ and $|A_i^\pm\symdiff A_j^\pm|\le3$; (P2) $\alpha(G^+\cup G^-)\le2$; (R1) the arc-barrier rule, which forbids certain entries of $B$; (R2) at most one diagonal entry of $B$; (R3a), (R3b) ``Fact~A'' and its generalisation; (R4a), (R4b) ``Fact~B'' and the $S_{2,2,1}$ lock; (R5) no independent $4$-set in $B[A_y^+,A_y^-]$ (a $K_{1,5}$ at $y$); (R6$'$), (R6$''$) two rules excluding an $S_{2,1,1,1}$ with a pendant vertex. Several of these are required to hold including all overlaps (short segments of $C$, $y_i^+=y_j^-$). The pairs of families satisfying (P1) and (P2) are the $7{,}547{,}232$ admissible pairs, taken up to rotation; for each of them the program searches for a relation $B$ satisfying (R1)--(R6$''$), and the run is complete and finds none (log \texttt{degb4\_run.log}: no solution, no aborted search). As a sanity check, the same program, given the families $A_i^\pm$ of the $9$-vertex example above (four neighbours), finds a relation $B$ satisfying the constraints; this shows only that they can be satisfied there, not that the actual configuration of that graph satisfies them. The derivations of these constraints from the structure of a counterexample are not given in this paper; Lemma~\ref{lem:k3-deg}, and with it Theorem~\ref{lem:k3-finite} and Proposition~\ref{lem:k3-154}, should therefore be regarded as unverified.
+
+Assuming Lemma~\ref{lem:k3-cuts}, Lemmas~\ref{lem:k3-hypo} and~\ref{lem:k3-deg} give that every vertex of $V_{\mathrm{lo}}$ has degree exactly $4$. The finiteness theorem comes from looking at $H$ from a largest induced tree.
+
+\begin{proposition}[Structure around a largest induced tree]\label{lem:k3-around}
+Assume Lemma~\ref{lem:k3-cuts}. Let $T\subseteq V(H)$ induce a tree of order $\tree(H)$, and put $S=N(T)$ and $A_0=V(H)\setminus(T\cup S)$. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item every vertex of $S$ has at least two neighbours in $T$;
+\item $A_0$ is an independent set, every $q\in A_0$ has all its neighbours in $S$, and the sets $B_q=N(q)$, $q\in A_0$, are pairwise disjoint;
+\item $d(q)=3$ for $q\in A_0\cap W$ and $d(q)=4$ for $q\in A_0\setminus W$.
+\end{enumerate}
+Part \textup{(a)} and the disjointness in \textup{(b)} hold in every connected graph with $\tree\le5$, with ``independent set'' replaced by ``disjoint union of cliques, each vertex of $S$ being adjacent to all or none of the vertices of each clique and to at most one clique''.
+\end{proposition}
+
+Thus, assuming Lemma~\ref{lem:k3-cuts}, $H$ consists of $T$, its neighbourhood, and an independent set of vertices of degree $3$ or $4$ with disjoint neighbourhoods. The vertices of $A_0\cap W$ together with their neighbourhoods are the \emph{petals}; everything else is the \emph{core}.
+
+\begin{theorem}[Finiteness, conditional]\label{lem:k3-finite}
+Assume Lemmas~\ref{lem:k3-cuts} and~\ref{lem:k3-deg}. With the notation of Proposition~\ref{lem:k3-around},
+\[
+n\ \le\ 26+4\,|A_0\cap W|\qquad\text{and}\qquad |A_0\cap W|\le80\quad\text{if }n\ge18 .
+\]
+Hence, if Lemmas~\ref{lem:k3-cuts} and~\ref{lem:k3-deg} hold, a non-Hamiltonian graph in $\mathcal{H}$ with the fewest vertices has at most $346$ vertices.
+\end{theorem}
+
+The first inequality is a count of edges between $T$ and the core, in which every vertex of $T$ accounts for at most $7/2$ vertices of $S$ outside the petals (Lemma~\ref{lem:k3-core}). For the second, choose one neighbour of each petal vertex: the chosen vertices induce a disjoint union of at most five cliques (Lemma~\ref{lem:k3-transversal}); at most $14$ simplicial petals can be represented in one clique (Lemma~\ref{lem:k3-petal14}, a rerouting argument on a Hamiltonian cycle of $H-w$ for a simplicial $w$), and at most $10$ petals are not simplicial.
+
+Theorem~\ref{lem:k3-finite} is proved by hand from Lemmas~\ref{lem:k3-cuts} and~\ref{lem:k3-deg}; it is conditional on both, the first being unproved and the second computer-assisted with constraints not derived in this paper. Lemma~\ref{lem:k3-deg} enters in five places (the degrees of $V_{\mathrm{lo}}$ and of $A_0\setminus W$, the count $7/2$, the bound $|A_0\setminus W|\le4$, and the non-simplicial petals). The proof uses no other computation, and it does not need the tree $T$ to have five vertices.
+
+\subsection{Computer-assisted bounds}
+
+The upper bound $154$ below is conditional on Lemmas~\ref{lem:k3-cuts} and~\ref{lem:k3-deg} and is unverified in the sense explained after Lemma~\ref{lem:k3-deg}. The only unconditional lower bounds are $n\ge7$ for a non-Hamiltonian graph in $\mathcal{H}$ (shown above) and, by the exhaustive computation of Proposition~\ref{lem:k3-lower}, at least $11$ vertices for a counterexample to Conjecture~199; the SAT searches on larger orders described after it are uncertified, partial, and use unproved constraints.
+
+\begin{proposition}[computer-assisted; conditional]\label{lem:k3-154}
+Assume Lemmas~\ref{lem:k3-cuts} and~\ref{lem:k3-deg}. In Theorem~\ref{lem:k3-finite}, $|A_0\cap W|\le32$, and a non-Hamiltonian graph in $\mathcal{H}$ with the fewest vertices has at most $154$ vertices.
+\end{proposition}
+
+The additional computation is the following finite check (program \texttt{verify\_note62\_masks.py}): for each of the three trees $T$ on five vertices and all choices of three non-empty sets $M_1,M_2,M_3\subseteq T$, the graph consisting of $T$, three pairwise non-adjacent vertices $s_i$ with $N(s_i)\cap T=M_i$, and three further vertices $q_i$ adjacent only to $s_i$, contains an induced tree on six vertices. It implies that the cliques of Lemma~\ref{lem:k3-transversal} number at most two; see Appendix~\ref{app:k3-154}.
+
+\begin{proposition}[computer-assisted; exhaustive]\label{lem:k3-lower}
+Conjecture~199 holds for all graphs on at most $10$ vertices. In particular, a counterexample to Conjecture~199 with $\kappa=3$ has at least $11$ vertices.
+\end{proposition}
+
+This is an exhaustive, unconditional computation: the program \texttt{slack\_exhaustive.c} examines all connected graphs on at most $10$ vertices (logs \texttt{slack\_exh.log} and \texttt{slack\_exh10.log} in \texttt{logs/k3\_checks}) and finds that every one of them that satisfies the hypothesis is traceable. The program checks traceability, not Hamiltonicity; we have no archived computation showing that there is no non-Hamiltonian graph in $\mathcal{H}$ on at most $10$ vertices, and for such graphs the only lower bound proved here is $n\ge7$.
+
+Separately, and not as a result of this paper, we report on SAT searches for a non-Hamiltonian graph in $\mathcal{H}$ subject to additional structural constraints, with the solver CaDiCaL (through PySAT; program \texttt{pbc22.py}, with lazily added constraints computed by \texttt{checker.c}, driven by \texttt{runcubes.sh} and \texttt{runcubes2.sh}). Besides $3$-connectivity, $1$-toughness, $\tree\le5$ and an incomplete Bondy--Chv\'atal $n$-closure, the searches impose Lemma~\ref{lem:k3-cuts}, Lemma~\ref{lem:k3-wneigh}, the existence of a vertex of degree $3$, the absence of a vertex of degree $3$ whose neighbourhood induces a path, and, in the case $\alpha=5$, Lemmas~\ref{lem:k3-hypo} and~\ref{lem:k3-whypo} together with the bound $d(v)\le\alpha-1$ for every vertex $v$ such that $H-v$ is Hamiltonian (on a Hamiltonian cycle of $H-v$ the successors of the neighbours of $v$, together with $v$, are pairwise non-adjacent, since otherwise $H$ would be Hamiltonian). The case $\alpha\le3$ needs no search (Chv\'atal--Erd\H{o}s), and $\alpha\ge6$ is searched in $64$ sub-cases. Of these constraints, Lemma~\ref{lem:k3-whypo}, the exclusion of a path as the neighbourhood of a vertex of degree $3$ (which follows from Lemma~\ref{lem:k3-whypo}), the bound $d(v)\le\alpha-1$ and the case $\alpha\le3$ are proved in this paper, and Lemmas~\ref{lem:k3-wneigh} and~\ref{lem:k3-hypo} are proved from Lemma~\ref{lem:k3-cuts}; Lemma~\ref{lem:k3-cuts} and the existence of a vertex of degree~$3$ are not proved. The remaining cases, $\alpha=4$ and $\alpha=5$ with $n\ge19$, were excluded by hand arguments that are not included in this paper. Logs are archived (directory \texttt{logs/k3\_sat}) for $n=17$ and $n=18$ with $\alpha=5$ and with $\alpha\ge6$, for $n=19$ and $n=20$ with $\alpha\ge6$, and for $n=14$, for which the constraints used were not recorded; all these runs ended unsatisfiable, that is, found no graph with the imposed properties. These verdicts are uncertified: no proof certificates were produced. No logs exist for the other orders between $11$ and $19$. We therefore do not claim that a non-Hamiltonian graph in $\mathcal{H}$ must have more than $19$ vertices, even conditionally on Lemma~\ref{lem:k3-cuts}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:k3}]
+The equivalence with the restriction to $1$-tough graphs and the implication are Proposition~\ref{lem:k3-reduction}(a),(b); the $2$-factor is Proposition~\ref{lem:k3-reduction}(c).
+\end{proof}
+
+\begin{remark}\label{lem:k3-further}
+\textup{(i)} If $G$ is a counterexample to Conjecture~199 with $\kappa=3$ and $w$ is a vertex of degree~$3$, then by Lemma~\ref{lem:k3-startriangle} the graph obtained from $G-w$ by making $N(w)$ a clique is a non-Hamiltonian graph in $\mathcal{H}$ with one vertex fewer. \textup{(ii)} Assume Lemmas~\ref{lem:k3-cuts} and~\ref{lem:k3-deg}. If $H$ has no simplicial vertex of degree $3$, the proof of Theorem~\ref{lem:k3-finite} gives $n\le26+4\cdot10=66$, and Proposition~\ref{lem:k3-154} gives $n\le26+4\cdot4=42$.
+\end{remark}

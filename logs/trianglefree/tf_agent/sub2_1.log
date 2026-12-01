@@ -1,0 +1,7 @@
+== start A2x5 k=7
+-- end A2x5 k=7 (finished or 900 s timeout)
+== start A2x4 k=5
+-- end A2x4 k=5 (finished or 900 s timeout)
+== start A3x3 k=6
+-- end A3x3 k=6 (finished or 900 s timeout)
+DONE

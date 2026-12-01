@@ -1,0 +1,87 @@
+\section{Reformulations and refuted strengthenings}\label{sec:reformulations}
+
+This section records three operations that preserve the hypothesis, two exact reformulations of Conjecture~199 obtained from them, and five natural strengthenings that are false. The reformulations are equivalences: \emph{they do not reduce the difficulty of the conjecture}; they only describe what a counterexample may be assumed to look like.
+
+\subsection{Operations preserving the hypothesis}
+
+Two adjacent vertices $x,x'$ are \emph{true twins} if $N[x]=N[x']$. \emph{Adding a true twin of $x$} to $G$ means adding a new vertex $x'$ adjacent to $x$ and to all neighbours of $x$.
+
+\begin{lemma}[True twins]\label{lem:ref-twin}
+Let $G$ be a connected graph with at least two vertices and let $G'$ be obtained from $G$ by adding a true twin $x'$ of a vertex $x$. Then $\tree(G')=\tree(G)$ and $\kappa(G')\ge\kappa(G)$. In particular, if $G$ satisfies the hypothesis, so does $G'$.
+\end{lemma}
+\begin{proof}
+$G$ is an induced subgraph of $G'$, so $\tree(G')\ge\tree(G)\ge2$. Let $T\subseteq V(G')$ induce a tree with $|T|\ge3$. If $x,x'\in T$, then, $G'[T]$ being connected with at least three vertices, some $y\in T\setminus\{x,x'\}$ is adjacent to $x$ or to $x'$, hence to both, and $x,x',y$ form a triangle; so $T$ contains at most one of $x,x'$. As exchanging $x$ and $x'$ is an automorphism of $G'$, we may assume $x'\notin T$, and then $T$ induces a tree in $G$. Hence $\tree(G')\le\tree(G)$.
+
+If $G'$ is complete then so is $G$, and $\kappa(G')=\kappa(G)+1$. Otherwise let $A$ be a set with $G'-A$ disconnected; we show $|A|\ge\kappa(G)$. If $A$ contains $x$ or $x'$, we may assume by symmetry that $x'\in A$; then $G'-A=G-(A\setminus\{x'\})$ is disconnected, so $|A|-1\ge\kappa(G)$. If $x,x'\notin A$, then $G-A=(G'-A)-x'$ is disconnected as well: a path of $G'-A$ through $x'$ enters and leaves $x'$ through vertices of $N[x]$, and can be rerouted through $x$ (or shortened, if $x$ is one of these two vertices), so deleting $x'$ joins no two components and leaves the component of $x$ non-empty. Hence $|A|\ge\kappa(G)$.
+\end{proof}
+
+\begin{lemma}[Completing the neighbourhood of a clique]\label{lem:ref-completion}
+Let $C$ be a clique of a graph $G$ and let $G'$ be obtained from $G$ by adding all missing edges between vertices of $N(C)$. Then $\tree(G')\le\tree(G)$ and $\kappa(G')\ge\kappa(G)$.
+\end{lemma}
+\begin{proof}
+Adding edges does not lower the connectivity. Let $T\subseteq V(G)$ induce a tree in $G'$; we find a set inducing a tree in $G$ with at least $|T|$ vertices. Put $N=N(C)$. If $G'[T]$ contains no added edge, $G[T]=G'[T]$. Otherwise, as $N$ is a clique of $G'$, we have $T\cap N=\{x,y\}$ where $xy$ is an added edge, and $G[T]=G'[T]-xy$ is a forest with two components $T_x\ni x$ and $T_y\ni y$ and $|T|-2$ edges. Put $D=T\cap C$; then $|D|\le2$. Every neighbour of a vertex of $C$ lies in $C\cup N$; so vertices of $T\setminus(D\cup\{x,y\})$ have no neighbour in $C$, and a vertex of $D$ has no neighbour in $T$ outside $D\cup\{x,y\}$. Fix $c'\in C$ adjacent to $y$.
+
+\emph{$D=\emptyset$.} If some $c\in C$ is adjacent to both $x$ and $y$, then $T\cup\{c\}$ induces a tree in $G$ ($c$ joins $T_x$ to $T_y$ and has no other neighbour in $T$). Otherwise $c'$ is not adjacent to $x$; take $c\in C$ adjacent to $x$, so $c\ne c'$, $c$ is not adjacent to $y$, and $cc'$ is an edge. Then $T\cup\{c,c'\}$ induces a tree in $G$: its edges are those of $G[T]$ and $xc,cc',c'y$.
+
+\emph{$D=\{c\}$.} In the tree $G'[T]$ the vertex $c$ is adjacent to exactly one of $x,y$ (to at least one by connectedness, not to both because $xy$ is an edge of $G'$), say to $x$ (if it is $y$, exchange the roles of $x$ and $y$ and choose $c'$ adjacent to $x$); so $c$ is a leaf, $c\in T_x$, $c'\ne c$ and $c'c$ is an edge. If $c'$ is not adjacent to $x$, then $T\cup\{c'\}$ induces a tree in $G$, with $c'$ joining $c\in T_x$ to $y\in T_y$. If $c'$ is adjacent to $x$, then $(T\setminus\{c\})\cup\{c'\}$ induces a tree in $G$, with $c'$ joining $x$ to $y$.
+
+\emph{$D=\{c_1,c_2\}$.} The edges $xy$ and $c_1c_2$ of the tree $G'[T]$ are joined by exactly one edge between $\{c_1,c_2\}$ and $\{x,y\}$ (one is needed for connectedness, two would close a cycle); say it is $c_1x$. Thus $c_1$ has exactly the neighbours $x,c_2$ in $T$, $c_2$ is a leaf, and $c'\notin\{c_1,c_2\}$ is adjacent to $c_1,c_2,y$. If $c'$ is adjacent to $x$, then $(T\setminus\{c_1\})\cup\{c'\}$ induces a tree in $G$: $G[T\setminus\{c_1\}]$ has the three components $T_x\setminus\{c_1,c_2\}$, $\{c_2\}$, $T_y$, and $c'$ has exactly one neighbour in each ($x$, $c_2$, $y$). If $c'$ is not adjacent to $x$, then $(T\setminus\{c_2\})\cup\{c'\}$ induces a tree in $G$, with $c'$ joining $c_1\in T_x$ to $y\in T_y$.
+\end{proof}
+
+Lemma~\ref{lem:ref-completion} fails for connected sets $C$ that are not cliques. In the bowtie (two triangles $azb$ and $a'zb'$ sharing the vertex $z$) let $C=\{a,z,a'\}$, which induces a path; then $N(C)=\{b,b'\}$, and adding the edge $bb'$ creates the induced path $a\,b\,b'\,a'$, so the largest induced tree grows from $3$ to $4$. If $C$ is contracted instead, the statement survives:
+
+\begin{lemma}[Simplicial quotient]\label{lem:ref-quotient}
+Let $G$ be a connected graph and $S\subseteq V(G)$. Let $Q=Q(G,S)$ be the graph obtained from $G$ by contracting every component $C$ of $G-S$ to a single vertex $z_C$ \textup{(}adjacent exactly to $N(C)$\textup{)} and then adding all missing edges inside each set $N(C)$. Then $Q$ is connected, each $z_C$ is simplicial in $Q$, the vertices $z_C$ are pairwise non-adjacent, $\tree(Q)\le\tree(G)$, and, if $Q$ is not complete, $\kappa(Q)\ge\kappa(G)$. In particular, if $G$ satisfies the hypothesis and $Q$ is not complete, then $Q$ satisfies the hypothesis.
+\end{lemma}
+
+The proof is in Appendix~\ref{app:k3-ref}. If $Q$ is complete the connectivity can drop: for $G=C_4$ and $|S|=1$ we get $Q=K_2$.
+
+\subsection{Theorem R: one repeated vertex}
+
+\begin{theorem}[Theorem R]\label{lem:ref-R}
+Conjecture~199 is equivalent to the following statement.
+\begin{quote}
+\textup{($\star\star$)} Let $G$ satisfy the hypothesis. If $G$ has a walk that visits one vertex $x$ exactly twice and every other vertex exactly once, then $G$ is traceable.
+\end{quote}
+Moreover, if $G$ is not traceable and has such a walk $A\,x\,B\,x\,C$, where $A=a_0\cdots p_1$, $B=q_1\cdots p_2$ and $C=q_2\cdots c_0$ are paths, then $A,B,C$ are non-empty, $p_1,q_1,p_2,q_2\in N(x)$, and none of the following eleven pairs is an edge:
+\[
+p_1q_1,\ p_2q_2,\ p_1p_2,\ q_1q_2,\ a_0q_1,\ a_0p_2,\ a_0q_2,\ c_0p_2,\ c_0q_1,\ c_0p_1,\ a_0c_0 .
+\]
+\end{theorem}
+\begin{proof}
+($\star\star$) is a special case of the conjecture. Conversely, suppose that ($\star\star$) holds and that $G_0$ is a counterexample to the conjecture; $G_0$ has at least two vertices. Let $F$ be a spanning tree of $G_0$. The closed walk around $F$ (each edge of $F$ traversed twice), read from one of its terms, is a walk visiting every vertex $v$ exactly $d_F(v)$ times. Let $G^*$ be obtained from $G_0$ by replacing every vertex $v$ by $d_F(v)$ pairwise adjacent true twins; using a different copy of $v$ for each visit turns this walk into a Hamiltonian path of $G^*$. The graph $G^*$ arises from $G_0$ by adding true twins one at a time, and all graphs in this sequence satisfy the hypothesis by Lemma~\ref{lem:ref-twin}. The first is not traceable and the last is; so the sequence contains a non-traceable graph $G$ and a vertex $x$ of $G$ such that $G+x'$ is traceable, $x'$ being a new true twin of $x$. A Hamiltonian path of $G+x'$ has the form $A\,x\,B\,x'\,C$ up to exchanging $x$ and $x'$, where $A,B,C$ are paths of $G-x$, possibly empty. If $B$ is empty, $A\,x\,C$ is a Hamiltonian path of $G$ (the vertex after $x'$ is a neighbour of $x$); if $A$ is empty, $B\,x\,C$ is one; if $C$ is empty, $A\,x\,B$ is one. So $A,B,C$ are non-empty, and replacing $x'$ by $x$ gives a walk as in ($\star\star$) in the non-traceable graph $G$, a contradiction.
+
+For the last assertion: if one of $A,B,C$ were empty we would get a Hamiltonian path as above, and the four vertices next to $x$ on the walk are neighbours of $x$. Each listed pair, if it were an edge, would give a Hamiltonian path of $G$, namely (a bar denotes reversal)
+\begin{gather*}
+p_1q_1\colon A\,B\,x\,C;\quad p_2q_2\colon A\,x\,B\,C;\quad p_1p_2\colon A\,\bar B\,x\,C;\quad q_1q_2\colon A\,x\,\bar B\,C;\\
+a_0q_1\colon \bar A\,B\,x\,C;\quad a_0p_2\colon \bar A\,\bar B\,x\,C;\quad a_0q_2\colon B\,x\,\bar A\,C;\quad c_0p_2\colon A\,x\,B\,\bar C;\\
+c_0q_1\colon A\,x\,\bar B\,\bar C;\quad c_0p_1\colon A\,\bar C\,x\,B;\quad a_0c_0\colon B\,x\,\bar A\,\bar C .
+\end{gather*}
+In each case consecutive blocks are joined by the assumed edge or by an edge from $x$ to one of $p_1,q_1,p_2,q_2$.
+\end{proof}
+
+The configuration in Theorem~\ref{lem:ref-R} is not small. If $G-v$ is traceable for some vertex $v$, then repeating a neighbour of $v$ gives a walk as in ($\star\star$); so ($\star\star$) contains the problem of extending a Hamiltonian path of $G-v$ to $G$. Only the six ends of $A,B,C$ are controlled; the interiors of the three paths are arbitrary.
+
+\subsection{Theorem C: capacities}
+
+We call a vertex $x$ of a non-traceable graph $G$ a \emph{repeat vertex} if the graph obtained from $G$ by adding a true twin of $x$ is traceable; by the proof of Theorem~\ref{lem:ref-R} this means that $G$ has a walk visiting $x$ twice and every other vertex once.
+
+\begin{theorem}[Theorem C]\label{lem:ref-C}
+If Conjecture~199 is false, then it has a counterexample $G$ in which every vertex is either a repeat vertex or a simplicial vertex, and in which the simplicial vertices are pairwise non-adjacent.
+\end{theorem}
+
+The proof (Appendix~\ref{app:k3-ref}) assigns to every vertex $v$ of a counterexample $G_0$ a \emph{capacity} $m(v)$, the number of times a spanning walk may visit $v$; it chooses $m$ maximal such that no such walk exists, shows that capacities equal to $|V(G_0)|$ impose no restriction (the \emph{free} vertices), contracts the components of the graph induced by the free vertices by Lemma~\ref{lem:ref-quotient}, and blows the remaining vertices up by Lemma~\ref{lem:ref-twin}.
+
+The set of simplicial vertices in Theorem~\ref{lem:ref-C} may be empty, and the rest of the graph is not constrained: a non-traceable graph in which every vertex is a repeat vertex already has the form described. Thus Theorem~\ref{lem:ref-C} is a normal form, not a reduction. The construction adds vertices, so it cannot be combined with the choice of a counterexample with the fewest vertices, and it does not preserve membership in a class such as split graphs (blowing up a vertex of the independent side creates adjacent twins).
+
+\subsection{Statements that are false}\label{subsec:ref-false}
+
+For each of the following statements we give a counterexample. For~\ref{it:ref-F1}, \ref{it:ref-F3} and~\ref{it:ref-F4} the parameters stated ($\kappa$, $\tree$, $\alpha$, path cover numbers, closures, traceability of all subgraphs involved) were computed by exhaustive search with the program \texttt{refuted\_check.py}, and the minimality claim in~\ref{it:ref-F1} with \texttt{slack\_exhaustive.c} (computer-assisted; both in the repository). For~\ref{it:ref-F2} the argument in the text is general; \texttt{refuted\_check.py} checks it only for $\kappa=2,3$. The parameters in~\ref{it:ref-F5} are those of Proposition~\ref{prop:c25} and are not computed by \texttt{refuted\_check.py}.
+
+\begin{enumerate}[label=\textup{(F\arabic*)},leftmargin=3em]
+\item\label{it:ref-F1} \emph{``If $G$ is connected, $j\ge1$ and $\tree(G)\le\kappa(G)+1+j$, then $V(G)$ can be covered by $j$ disjoint paths.''} For $j=1$ this is Conjecture~199. Let $G_9$ consist of two adjacent vertices $h_1,h_2$, three further vertices adjacent to both, two further vertices adjacent only to $h_1$ and two adjacent only to $h_2$. Then $\kappa(G_9)=1$ and $\tree(G_9)=6$, so the statement with $j=4$ applies; but $G_9-\{h_1,h_2\}$ has $7$ components, so at least $5$ paths are needed (deleting $2$ vertices from a union of $j$ paths leaves at most $j+2$ paths). An exhaustive search over all connected graphs with at most $9$ vertices shows that $G_9$ is the only counterexample on at most $9$ vertices, and that there is none on at most $8$; on $10$ vertices there are seven, among them one with $j=2$ (and $\kappa=1$, $\tree=4$) and one with $\kappa=2$ (and $j=3$). An example of higher connectivity: a clique on $5$ vertices together with $10$ further pairwise non-adjacent vertices, two for each $4$-subset of the clique, each adjacent to the vertices of its $4$-subset; here $\kappa=4$, $\tree=9$, and deleting the clique leaves $10$ components, so $5$ paths are needed while $j=4$.
+\item\label{it:ref-F2} \emph{``In Theorem~\ref{thm:pc} an end of the path may be prescribed.''} In $K_{\kappa,\kappa+1}$, which satisfies the hypothesis (its induced trees are stars, so $\tree=\kappa+2$), every cycle has equally many vertices on both sides; so in a spanning subgraph consisting of a path and cycles the path has one more vertex on the larger side than on the smaller, and both its ends lie on the larger side. No vertex of the smaller side is an end of the path.
+\item\label{it:ref-F3} \emph{``If $G$ satisfies the hypothesis with $\kappa\ge3$, then the closure of $G$ \textup{(}obtained by repeatedly joining non-adjacent vertices whose degrees sum to at least $|V(G)|-1$\textup{)} is complete.''} By the Bondy--Chv\'atal theorem \cite{bondychvatal} this would imply traceability. Let $G_{13}$ consist of a clique $\{h_0,\dots,h_3\}$, four pairs $a_i,b_i$ of adjacent vertices $(0\le i\le3)$, each of $a_i,b_i$ being adjacent to all $h_j$ with $j\ne i$, and one vertex adjacent to $h_0,\dots,h_3$. Then $\kappa=3$, $\tree=5$, $\alpha=5$; the closure adds only the eight edges $h_ia_i,h_ib_i$ and is not complete. ($G_{13}$ is traceable, so it is not a counterexample to the conjecture; it is neither Hamiltonian nor $1$-tough.)
+\item\label{it:ref-F4} \emph{``Let $G$ be a non-traceable split graph with clique $K$ and independent set $I$ such that $G-x$ is traceable for every $x\in I$. Then $G-x-y$ is traceable for some $x\in I$ and $y\in K$.''} Let $K=\{u_1,\dots,u_6\}$, $I=\{x_1,\dots,x_6\}$, and let $u_{2i-1},u_{2i}$ both have exactly the neighbours $x_i,x_{i+3}$ in $I$, for $i=1,2,3$ (in hexadecimal, with bit $j-1$ standing for $x_j$, the rows of $u_1,\dots,u_6$ are $9,9,12,12,24,24$). The two vertices of each pair $\{x_i,x_{i+3}\}$ have the same two neighbours $u_{2i-1},u_{2i}$; if neither were an end of a Hamiltonian path, the path would contain the cycle $u_{2i-1}x_iu_{2i}x_{i+3}u_{2i-1}$. So every Hamiltonian path has an end in each of the three pairs, and $G$ is not traceable. In $G-x-y$ with $x\in I$, $y\in K$, three vertices are still forced to be ends: if $y$ is a neighbour of $x$, the partner of $x$ has degree one and each of the other two pairs contains an end; otherwise $y$ is a neighbour of another pair, whose two vertices now have degree one, and the third pair contains an end. So $G-x-y$ is not traceable, while $G-x$ is traceable for every $x\in I$ (by the program). This graph has $\kappa=2$ and $\tree=6$, so it does not satisfy the hypothesis: the statement fails for split graphs in general, and for split graphs satisfying the hypothesis it is vacuous if Conjecture~199 holds and open otherwise.
+\item\label{it:ref-F5} \emph{``A triangle-free graph that satisfies the hypothesis and is not bipartite has $\alpha\le\kappa+1$''} (which would give traceability by the Chv\'atal--Erd\H{o}s theorem \cite{ce}). The circulant graph of Proposition~\ref{prop:c25} is a counterexample: $\kappa=8$, $\tree=10$, $\alpha=10$.
+\end{enumerate}

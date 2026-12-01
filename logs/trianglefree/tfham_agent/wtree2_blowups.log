@@ -1,0 +1,8 @@
+t=2 target=15 result=0 nodes=4649 best=14
+C20_2_3_7 t=2 k=6: NO induced tree with #internal + t*#leaves >= 15; best value seen 14, kappa(B[t])=t*k=12 (nodes 6555)
+t=4 target=27 result=0 nodes=5730 best=26
+C20_2_5_6 t=4 k=6: NO induced tree with #internal + t*#leaves >= 27; best value seen 26, kappa(B[t])=t*k=24 (nodes 8037)
+t=2 target=27 result=0 nodes=1894960 best=26
+C44_1_3_8_10_12_14 t=2 k=12: NO induced tree with #internal + t*#leaves >= 27; best value seen 26, kappa(B[t])=t*k=24 (nodes 1997055)
+t=3 target=33 result=0 nodes=249270 best=32
+C36_3_4_5_11_13 t=3 k=10: NO induced tree with #internal + t*#leaves >= 33; best value seen 32, kappa(B[t])=t*k=30 (nodes 232139)

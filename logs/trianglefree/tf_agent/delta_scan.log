@@ -1,0 +1,37 @@
+== n=13 delta=3
+graphs read 39560, kept 0
+== n=13 delta=4
+graphs read 1196, kept 0
+== n=13 delta=5
+graphs read 3, kept 0
+== n=13 delta=6
+graphs read 1, kept 0
+== n=14 delta=3
+graphs read 452603, kept 0
+== n=14 delta=4
+graphs read 30881, kept 1
+n=14 d=5 D=5 kappa=5 alpha=5 tree=7 diam=2 bip=0 nbhd=1 M?AEFBo}BwFoFoBw?
+== n=14 delta=5
+graphs read 97, kept 1
+n=14 d=5 D=5 kappa=5 alpha=5 tree=7 diam=2 bip=0 nbhd=1 M?AEFBo}BwFoFoBw?
+== n=14 delta=6
+graphs read 8, kept 0
+== n=15 delta=4
+graphs read 1021416, kept 0
+== n=15 delta=5
+graphs read 597, kept 1
+n=15 d=6 D=6 kappa=6 alpha=6 tree=8 diam=2 bip=0 nbhd=1 N??FFB_~Fw^_FwFwB{?
+== n=15 delta=6
+graphs read 3, kept 1
+n=15 d=6 D=6 kappa=6 alpha=6 tree=8 diam=2 bip=0 nbhd=1 N??FFB_~Fw^_FwFwB{?
+== n=15 delta=7
+graphs read 1, kept 0
+== n=16 delta=5
+graphs read 41915, kept 1
+n=16 d=6 D=6 kappa=6 alpha=6 tree=8 diam=2 bip=0 nbhd=1 O??EEBo{Fw^_NoNo@}?^_
+== n=16 delta=6
+graphs read 137, kept 1
+n=16 d=6 D=6 kappa=6 alpha=6 tree=8 diam=2 bip=0 nbhd=1 O??EEBo{Fw^_NoNo@}?^_
+== n=16 delta=7
+graphs read 9, kept 0
+DONE

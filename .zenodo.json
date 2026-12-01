@@ -1,0 +1,11 @@
+{
+  "title": "Induced trees, connectivity and Hamiltonian paths: progress on Graffiti Conjecture 199",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [{"name": "Torcivia, David"}],
+  "description": "<p>Preprint, with programs, logs and exact certificates. Conjecture 199 of Written on the Wall II (Graffiti.pc) asserts that every connected graph G with tree(G) &le; &kappa;(G) + 2 has a Hamiltonian path, where tree(G) is the largest order of an induced tree and &kappa;(G) the vertex connectivity. The paper proves that under this hypothesis c(G &minus; A) &le; |A| + 1 for every vertex set A, that G has a spanning subgraph consisting of one path and cycles, and that G has a Hamiltonian path whenever it is not 1-tough, so that the conjecture is reduced to 1-tough graphs. It also proves the conjecture for &kappa; &le; 2, bipartite, claw-free and interval graphs and (computer-assisted, with exact rational certificates) for split graphs with &kappa; &le; 11, and records examples showing which natural approaches fail. The conjecture itself remains open.</p><p>No part of the paper has been formally verified. The arguments were developed with large language models under the author's direction; see the disclosure in the paper and the README.</p>",
+  "keywords": ["graph theory", "Hamiltonian path", "induced tree", "connectivity", "toughness", "Graffiti", "Written on the Wall II", "split graphs"],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng"
+}

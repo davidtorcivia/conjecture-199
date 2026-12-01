@@ -1,0 +1,5 @@
+Sanity check H_9 (d=4, L=8): 1 (expected 1)
+d=5: total valid A-systems = 6806, C_5-canonical = 1362
+EXHAUSTIVE d=5 RESULT (ALL pairs with alpha(G+ U G-)<=2 [Note 25 Claim 4], mod C_5 only):
+  pairs_checked = 7547232, sols = 0, aborts = 0
+./degb4  2.08s user 0.00s system 92% cpu 2.246 total

@@ -1,0 +1,28 @@
+nt_identities.py  (python 3.9.6)
+grid points per variable: ['0', '1', '2', '3', '-5/2']
+  (E1) W2                                       holds on 3125 grid points
+  (E2) UU step 2, termwise                      holds on 3125 grid points
+  (E3) UU step 2, sum                           holds on 625 grid points
+  (E4) UU step 6, termwise                      holds on 625 grid points
+  (E5) UU step 6, sum                           holds on 625 grid points
+  (E6) k(k-1) = (k+2)(k-3)+6                    holds on 5 grid points
+  (E7) Claim X factorisation                    holds on 25 grid points
+  (E8) f(2k+1-p)                                holds on 125 grid points
+  (E9) f(k+p) = g(p) + 4p(D-p)                  holds on 125 grid points
+  (E10) 4 g((k+1)/2)                             holds on 5 grid points
+  (E11) row inequality (star)                    holds on 3125 grid points
+  (E12) L1 (Omega)                               holds on 15625 grid points
+  (E13) L3, |B| = h+1                            holds on 15625 grid points
+  (E14) L3, |B| = k+1                            holds on 15625 grid points
+  (E15) L3, v = 2k-r-q                           holds on 3125 grid points
+  (E16) Cauchy-Schwarz step                      holds on 625 grid points
+  (E17) Step 3(a)                                holds on 3125 grid points
+  (E18) Step 3(b)                                holds on 78125 grid points
+  (E19) Step 1                                   holds on 625 grid points
+  (E20) Case A, F(0)                             holds on 125 grid points
+  (E20) Case A, value at p = k/2                 holds on 5 grid points
+  (E21) Case A, F(j') - F(0)                     holds on 625 grid points
+  (E22) Case B, Q (first form)                   holds on 625 grid points
+  (E22) Case B, Q (coefficients)                 holds on 625 grid points
+  negative control (E20 with constant 45/2 instead of 135/2): detected = True
+ALL IDENTITIES (E1)-(E22) HOLD.

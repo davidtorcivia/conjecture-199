@@ -1,0 +1,16 @@
+accepted 200 / proposed 1098 / steps 86101, alpha now 15 (range 15..15), noHC 0, 2s
+accepted 400 / proposed 2330 / steps 179258, alpha now 15 (range 15..15), noHC 0, 3s
+accepted 600 / proposed 3534 / steps 275218, alpha now 15 (range 15..15), noHC 0, 5s
+accepted 800 / proposed 4707 / steps 367354, alpha now 15 (range 15..15), noHC 0, 7s
+accepted 1000 / proposed 5998 / steps 471958, alpha now 15 (range 15..15), noHC 0, 9s
+accepted 1200 / proposed 7101 / steps 558448, alpha now 15 (range 15..15), noHC 0, 11s
+accepted 1400 / proposed 8332 / steps 656241, alpha now 15 (range 15..15), noHC 0, 13s
+accepted 1600 / proposed 9539 / steps 751654, alpha now 15 (range 15..15), noHC 0, 15s
+accepted 1800 / proposed 10708 / steps 846078, alpha now 15 (range 15..15), noHC 0, 16s
+accepted 2000 / proposed 11856 / steps 941006, alpha now 15 (range 15..15), noHC 0, 18s
+accepted 2200 / proposed 13052 / steps 1037146, alpha now 15 (range 15..15), noHC 0, 20s
+accepted 2400 / proposed 14365 / steps 1143394, alpha now 15 (range 15..15), noHC 0, 22s
+accepted 2600 / proposed 15577 / steps 1236679, alpha now 15 (range 15..15), noHC 0, 24s
+accepted 2800 / proposed 16680 / steps 1322012, alpha now 15 (range 15..15), noHC 0, 26s
+accepted 3000 / proposed 17860 / steps 1418462, alpha now 15 (range 15..15), noHC 0, 28s
+FINAL C40_3_4_5_11_12_13 seed 21: accepted 3169, proposed(triangle-free) 18890, steps 1500000, no-Hamilton-cycle-found 0, last graph full recheck member=1, 29s
