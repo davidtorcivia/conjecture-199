@@ -1,10 +1,12 @@
 # Induced trees, connectivity and Hamiltonian paths: progress on Graffiti Conjecture 199
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24703991.svg)](https://doi.org/10.5281/zenodo.24703991)
+
 This repository contains the paper
 
 > David Torcivia, *Induced trees, connectivity and Hamiltonian paths: progress on Graffiti Conjecture 199* (2026)
 
-together with the programs, logs and exact certificates behind its computer-assisted statements.
+together with the programs, logs and exact certificates behind its computer-assisted statements. Archived on Zenodo: [doi:10.5281/zenodo.24703991](https://doi.org/10.5281/zenodo.24703991) (all versions; version 1.0 is doi:10.5281/zenodo.24703992).
 
 **Conjecture 199** (Graffiti.pc; *Written on the Wall II*): if `G` is a connected graph with `tree(G) <= kappa(G) + 2`, then `G` has a Hamiltonian path. Here `tree(G)` is the largest order of an induced subgraph that is a tree and `kappa(G)` is the vertex connectivity. The conjecture is open; this paper does not settle it.
 
