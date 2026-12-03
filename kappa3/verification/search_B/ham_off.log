@@ -1,0 +1,2 @@
+{"event": "start", "args": {"n": 6, "k": 3, "seconds": 20.0, "prefix": "ham_off", "tree": 5, "no_lemmas": true, "no_closure": true, "no_ham": true, "fix": "k33.json", "proof": false}, "static": 117, "vars": 57, "resumed": 0}
+{"event": "end", "result": "FOUND", "n": 6, "alpha": 3, "seconds": 0.0007073749999999997, "iterations": 1, "stats": {}, "solver": {"restarts": 0, "conflicts": 0, "decisions": 0, "propagations": 57}}

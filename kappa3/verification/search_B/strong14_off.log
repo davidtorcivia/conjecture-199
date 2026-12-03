@@ -1,0 +1,2 @@
+{"event": "start", "args": {"n": 14, "k": 5, "seconds": 30.0, "prefix": "strong14_off", "tree": 5, "no_lemmas": false, "no_closure": false, "no_ham": true, "fix": "strong14.json", "proof": false}, "revision": 2, "static": 93586, "vars": 33129, "resumed": 0}
+{"event": "end", "result": "FOUND", "n": 14, "alpha": 5, "seconds": 0.08000241699999999, "iterations": 1, "stats": {}, "solver": {"restarts": 1, "conflicts": 48, "decisions": 28249, "propagations": 53006}}

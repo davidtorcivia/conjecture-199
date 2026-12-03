@@ -1,0 +1,9 @@
+{
+  "n": 16,
+  "k": 5,
+  "tree": 5,
+  "no_lemmas": false,
+  "no_closure": false,
+  "no_ham": false,
+  "fix": "strong16.json"
+}

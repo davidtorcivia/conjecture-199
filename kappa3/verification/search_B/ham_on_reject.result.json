@@ -1,0 +1,17 @@
+{
+  "event": "end",
+  "result": "UNSAT",
+  "n": 6,
+  "alpha": 3,
+  "seconds": 0.0006570000000000013,
+  "iterations": 1,
+  "stats": {
+    "ham": 3
+  },
+  "solver": {
+    "restarts": 0,
+    "conflicts": 0,
+    "decisions": 0,
+    "propagations": 57
+  }
+}

@@ -1,0 +1,5 @@
+{"crosscheck_graphs": 13595, "orders": {"3": 4, "4": 11, "5": 34, "6": 156, "7": 1044, "8": 12346}, "eligible": 2398, "nonham_eligible": 0, "seconds": 18.168632708}
+petersen {"n": 10, "kappa": 3, "tree": 7, "alpha": 4, "toughness": "4/3", "ham": false, "traceable": true}
+relaxed12 {"n": 12, "kappa": 3, "tree": 6, "alpha": 5, "toughness": "1", "ham": false, "traceable": true}
+k33 {"n": 6, "kappa": 3, "tree": 4, "alpha": 3, "toughness": "1", "ham": true, "traceable": true}
+path6 {"n": 6, "kappa": 1, "tree": 6, "alpha": 3, "toughness": "1/2", "ham": false, "traceable": true}

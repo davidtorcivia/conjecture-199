@@ -1,0 +1,19 @@
+{
+  "event": "end",
+  "result": "UNSAT",
+  "n": 18,
+  "alpha": 8,
+  "seconds": 239.455348458,
+  "iterations": 3972,
+  "stats": {
+    "starcount": 10109,
+    "tree": 16284,
+    "connectivity": 700
+  },
+  "solver": {
+    "restarts": 92769,
+    "conflicts": 1890522,
+    "decisions": 53141278,
+    "propagations": 1602668057
+  }
+}

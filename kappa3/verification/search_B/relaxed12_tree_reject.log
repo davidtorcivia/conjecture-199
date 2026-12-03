@@ -1,0 +1,2 @@
+{"event": "start", "args": {"n": 12, "k": 5, "seconds": 20.0, "prefix": "relaxed12_tree_reject", "tree": 5, "no_lemmas": true, "no_closure": false, "no_ham": false, "fix": "relaxed12.json", "proof": false}, "static": 13699, "vars": 6984, "resumed": 0}
+{"event": "end", "result": "UNSAT", "n": 12, "alpha": 5, "seconds": 0.009906083000000003, "iterations": 0, "stats": {}, "solver": {"restarts": 0, "conflicts": 0, "decisions": 0, "propagations": 229}}

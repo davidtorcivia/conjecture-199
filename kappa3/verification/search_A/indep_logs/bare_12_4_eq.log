@@ -1,0 +1,4 @@
+  .. iter=2000 lazy=30486 {'tree': 27868, 'cut': 528, 'tough': 5, 'alpha': 12, 'ham': 2073} t=10s
+  .. iter=4000 lazy=43919 {'tree': 35313, 'cut': 750, 'tough': 15, 'alpha': 38, 'ham': 7803} t=36s
+  .. iter=6000 lazy=55631 {'tree': 39979, 'cut': 841, 'tough': 46, 'alpha': 67, 'ham': 14698} t=95s
+UNSAT n=12 K=4 mode=eq lemmas=0 tree<=5 iters=6838 static=13617 lazy=59031 {'tree': 41583, 'cut': 908, 'tough': 56, 'alpha': 71, 'ham': 16413} time=115.0s

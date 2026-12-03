@@ -1,0 +1,39 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\tree}{\operatorname{tree}}
+\newcommand{\Sall}{S_{\mathrm{all}}}
+\newcommand{\Dout}{D}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cC}{\mathcal{C}}
+\emergencystretch=3em
+\title[Connectivity three by hand]{Graffiti Conjecture 199 for connectivity three:\\ a proof without computer search}
+\author{David Torcivia}
+\date{3 December 2026}
+\begin{document}
+\begin{abstract}
+We prove, without relying on computer search, that every connected graph $G$ with vertex connectivity $\kappa(G)=3$ and no induced tree on six vertices has a Hamiltonian path. This is the case $\kappa=3$ of Conjecture~199 of \emph{Written on the Wall~II}: a connected graph with $\tree(G)\le\kappa(G)+2$ has a Hamiltonian path, where $\tree(G)$ is the largest order of an induced tree. The proof analyses the closure, under P\'osa rotations, of the path left by a spanning subgraph of $G$ consisting of one path and as few cycles as possible.
+\end{abstract}
+\maketitle
+\tableofcontents
+\input{sec0_intro}
+\input{sec1_foundations}
+\input{sec2_structure}
+\input{sec3_endgame}
+\section*{Acknowledgements and disclosure}
+The arguments in this paper were developed with large language models under the author's direction. The mathematical argument was found for the most part by Gemini 4 Neon; Claude (Anthropic) coordinated the work, refereed it and edited the text; the consolidated paper was written out and refereed with Astra 6.2. The paper has not been peer reviewed, no human expert has checked the proof, and it has not been formally verified; see the status paragraph in the introduction. Corrections and comments are welcome. The sources of this paper, and the programs and logs of the separate computer-assisted check mentioned in the introduction, are available at \url{https://github.com/davidtorcivia/conjecture-199} in the directory \texttt{kappa3}.
+
+\input{bib}
+\end{document}

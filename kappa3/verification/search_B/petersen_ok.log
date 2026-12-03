@@ -1,0 +1,2 @@
+{"event": "start", "args": {"n": 10, "k": 4, "seconds": 20.0, "prefix": "petersen_ok", "tree": 7, "no_lemmas": true, "no_closure": false, "no_ham": false, "fix": "petersen.json", "proof": false}, "static": 6073, "vars": 3125, "resumed": 0}
+{"event": "end", "result": "FOUND", "n": 10, "alpha": 4, "seconds": 0.005608375000000002, "iterations": 1, "stats": {}, "solver": {"restarts": 0, "conflicts": 0, "decisions": 0, "propagations": 252}}

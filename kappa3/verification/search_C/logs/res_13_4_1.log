@@ -1,0 +1,16 @@
+UNSAT n=13 alpha=4 tree<=5 lem=1 iters=0 confl=0 time=0.01s
+UNSAT n=13 alpha=4 tree<=5 lem=1 iters=0 confl=0 time=0.01s
+UNSAT n=13 alpha=4 tree<=5 lem=1 iters=0 confl=0 time=0.01s
+UNSAT n=13 alpha=4 tree<=5 lem=1 iters=0 confl=0 time=0.01s
+UNSAT n=13 alpha=4 tree<=5 lem=1 iters=0 confl=0 time=0.01s
+UNSAT n=13 alpha=4 tree<=5 lem=1 iters=0 confl=0 time=0.01s
+UNSAT n=13 alpha=4 tree<=5 lem=1 iters=0 confl=0 time=0.01s
+UNSAT n=13 alpha=4 tree<=5 lem=1 iters=0 confl=0 time=0.01s
+UNSAT n=13 alpha=4 tree<=5 lem=1 iters=69 confl=6069 time=0.38s
+UNSAT n=13 alpha=4 tree<=5 lem=1 iters=101 confl=12935 time=0.75s
+UNSAT n=13 alpha=4 tree<=5 lem=1 iters=157 confl=25440 time=1.45s
+UNSAT n=13 alpha=4 tree<=5 lem=1 iters=143 confl=33989 time=1.81s
+UNSAT n=13 alpha=4 tree<=5 lem=1 iters=259 confl=92515 time=5.02s
+UNSAT n=13 alpha=4 tree<=5 lem=1 iters=309 confl=87817 time=5.35s
+UNSAT n=13 alpha=4 tree<=5 lem=1 iters=303 confl=102660 time=5.81s
+UNSAT n=13 alpha=4 tree<=5 lem=1 iters=353 confl=161244 time=9.67s

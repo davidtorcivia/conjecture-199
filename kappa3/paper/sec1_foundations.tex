@@ -1,0 +1,1053 @@
+\section{Foundations}\label{sec:foundations}
+
+We first obtain a minimum-cycle factor and fix the notation used throughout.
+Rotation invariance then controls its endpoint components. Attached forests
+and separation give the weight and overlap bounds needed for the counting
+argument, followed by the restrictions on portal masks needed in the endgame.
+Distances count edges; the conventions of Section~\ref{sec:intro} remain in force.
+
+\subsection{Setup and rooted forests}
+\begin{theorem}[Existence of a factor]\label{thm:f-factor}
+If $G$ is connected, $\kappa=\kappa(G)\ge3$, and
+$\tree(G)\le\kappa+2$, then $G^+=G+z$, where $z$ is universal, has a
+$2$-factor.
+\end{theorem}
+\begin{proof}
+The path-and-cycles cover theorem
+\cite[the theorem on path-and-cycles covers]{paper} states that a connected graph with
+$\tree(G)\le\kappa(G)+2$ has a spanning subgraph consisting of one path
+and cycles. If its path has at least two vertices, close it through $z$. If its path
+is the singleton $v$, then, since $|V(G)|\ge\kappa(G)+1\ge4$, the cover
+has a cycle, and connectedness gives an edge $va$ to a cover cycle
+$C$. Delete a cycle edge $aa'$ and replace $v,C$ by the path
+$(v,a,\ldots,a')$, where $(a,\ldots,a')$ traverses $C-aa'$. Close
+this path through $z$. All other cover cycles are retained.
+\end{proof}
+
+For the remainder of the section, except in explicitly stated general
+lemmas, let $G$ be connected and nontraceable, with $\kappa(G)=3$ and
+$\tree(G)\le5$. Choose a $2$-factor $\mathcal F$ of $G^+$ with the fewest
+cycles. Write its cycles as $C_z,C_1,\ldots,C_r$, with $z\in C_z$.
+Then $r\ge1$, since a spanning cycle through $z$ would give a
+Hamiltonian path after deletion of $z$. Put $Q_0=C_z-z$,
+$W=V(Q_0)$ and $L=|W|\ge2$. Let $\cQ$ be the closure of $Q_0$
+under reversal and the rotations
+\[
+(v_1,\ldots,v_L)\longmapsto
+(v_1,\ldots,v_i,v_L,v_{L-1},\ldots,v_{i+1}),
+\qquad 1\le i\le L-2,\quad v_iv_L\in E(G).
+\]
+Let $P$ be the set of all ends of these paths. Intervals are the maximal
+subpaths of $Q_0-P$. An interval is Type~1 if it has one vertex and
+Type~2 otherwise. Its end vertices are its portals, and $\Sall$ is
+the set of all portals. For a Type~2 interval $J_s$, write its portals
+as $w_s,u_s$, put $W_s=\{w_s,u_s\}$, and choose a shortest
+$w_s$--$u_s$ path $R_s$ in $G[V(J_s)]$.
+
+For a connected graph $H$ put $\omega(H)=\lceil\tree(H)/2\rceil$.
+For $U\subseteq V(H)$, let $f_H(U)$ be the maximum order of an induced
+forest in $H$ every component of which contains exactly one vertex of
+$U$; the empty forest is permitted and $f_H(\emptyset)=0$.
+For an external vertex $x$, put $f_H(x)=f_H(N(x)\cap V(H))$.
+A chosen optimal forest vertex set will be denoted $E_H(x)$, or
+$E_H(U)$ when the mask is specified directly. Adding a virtual vertex
+adjacent precisely to $U$ shows that $1+f_H(U)$ is the largest order
+of an induced tree containing that vertex.
+
+Write $H_1,\ldots,H_q$ for the components of $G[P]$. A block of
+$H_j$ on a path means a maximal run of its vertices, not a block
+in the cutvertex sense; let $b_j$ count its blocks on $Q_0$. Define
+\[
+\begin{gathered}
+\cH(x)=\{H_j:N(x)\cap V(H_j)\ne\emptyset\},\qquad
+\operatorname{wt}(\mathcal A)=\sum_{H\in\mathcal A}\omega(H),\\
+F(x)=\sum_j f_{H_j}(x),\qquad E_P(x)=\bigcup_j E_{H_j}(x).
+\end{gathered}
+\]
+For $x\notin P$, the set $\{x\}\cup E_P(x)$ induces a tree:
+each forest component has exactly one root edge and distinct $H_j$ are
+anticomplete. Hence $F(x)\le4$.
+For Type~2 interval $s$ put
+\[
+\mathcal A_s=\cH(w_s)\setminus\cH(u_s),\quad
+\mathcal B_s=\cH(u_s)\setminus\cH(w_s),\quad
+\mathcal C_s=\cH(w_s)\cap\cH(u_s),\quad
+\cH(s)=\cH(w_s)\cup\cH(u_s).
+\]
+
+For any interval $t$, $\cH(t)$ is the union of its portals' supports.
+Write $c_{\rm cl}(s)$ for the number of clique components in $\mathcal C_s$.
+Let $\Dout$ be the vertex set of the component of
+$G-(P\cup\Sall)$ containing $V(C_1)$; it may contain interval interiors.
+Abbreviate $f_{G[\Dout]}$ and $E_{G[\Dout]}$ by $f_D$ and $E_D$.
+For $X\subseteq V(G)$ put $N_X(x)=N_G(x)\cap X$; if $X$ is a graph,
+use its vertex set in this notation.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Notation & Meaning \\
+\midrule
+$\mathcal F;\ C_z,C_1,\ldots,C_r$ & Minimum-cycle factor and its cycles \\
+$Q_0,\ W,\ L$ & Initial path, its vertex set and its order \\
+$\cQ,\ P$ & Rotation/reversal closure and its endpoints \\
+$J_s,\ W_s,\ R_s,\ \Sall$ & Interval, portal pair, shortest portal path, all portals \\
+$H_j,\ b_j$ & Endpoint component and its number of runs \\
+$\omega(H),\ \operatorname{wt}(\mathcal A)$ & Half-tree weight and sum of component weights \\
+$f_H(U),\ E_H(U)$ & Optimal attached-forest order and a chosen vertex set \\
+$f_H(x),\ E_H(x)$ & The same quantities for the mask $N_H(x)$ \\
+$F(x),\ E_P(x)$ & Sum of forest orders and union of forest sets over $H_j$ \\
+$\cH(x),\ \mathcal A_s,\mathcal B_s,\mathcal C_s$ & Support; exclusive and common supports \\
+$D,\ f_D,\ E_D$ & Residual component containing $C_1$ and its forest notation \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}[Attachment and separation]\label{lem:f-sep}
+Let $T$ be an induced tree and let $U$ be a nonempty subset of its
+vertices. Its vertices can be partitioned into two induced $U$-forests.
+In particular an external vertex meeting $T$ can be attached to a
+forest of at least $\lceil |T|/2\rceil$ vertices of $T$.
+If $T_1,T_2$ are anticomplete induced trees of orders $m_1,m_2$ in
+a connected graph, and their distance is $\ell\ge2$, the graph has
+an induced tree of order at least
+\[
+\left\lceil m_1/2\right\rceil+
+\left\lceil m_2/2\right\rceil+\ell-1.
+\]
+More generally, an induced tree backbone together with pairwise
+anticomplete induced forests induces a tree whenever each forest
+component has exactly one edge to the backbone. Thus rooted forests
+on anticomplete supports can be attached simultaneously, including
+to the ends of a shortest path whose interior misses the supports.
+\end{lemma}
+\begin{proof}
+Root $T$ at a vertex of $U$. Colour a vertex by the parity of the number
+of $U$-vertices on its root path, including itself. An edge changes
+colour precisely when its child lies in $U$. Each monochromatic
+component therefore has exactly one $U$-vertex, its vertex closest
+to the root. The larger colour class gives the asserted forest.
+
+Choose a shortest path $(a_0,\ldots,a_\ell)$ between $T_1$ and $T_2$.
+Its internal vertex set $I$ is disjoint from both trees. Shortestness
+excludes chords, contacts from $a_j$ to $T_1$ for $j\ge2$, and
+contacts from $a_j$ to $T_2$ for $j\le\ell-2$.
+Apply the first assertion at $a_1$ and $a_{\ell-1}$ to obtain forests
+$E_1\subseteq V(T_1)$ and $E_2\subseteq V(T_2)$ of the required
+half-orders. The vertex set $E_1\cup I\cup E_2$ is connected and
+has exactly
+\[
+(|E_1|-c_1)+(|E_2|-c_2)+(\ell-2)+c_1+c_2
+=|E_1\cup I\cup E_2|-1
+\]
+edges, where $c_i$ counts forest components. This also covers
+$\ell=2$, when the two attachment vertices coincide. There are no
+cross edges between the forests by anticompleteness. Finally, for
+any tree backbone $B$ and forests $E_i$ satisfying the last assertion,
+the induced union has exactly
+$|B|-1+\sum_i(|E_i|-c_i)+\sum_i c_i$ edges and is connected.
+These are all its edges by the stated attachment and anticompleteness
+conditions. This proves the rooted variants as well as the separation
+bound of \cite[the separation corollary in the section on tools]{paper}.
+\end{proof}
+
+\begin{lemma}[Component attachment]\label{lem:f-comp}
+For every connected graph $H$ and nonempty mask $U$,
+$f_H(U)\ge\omega(H)$. For nonempty $U$, $f_H(U)=1$ if and only if $H$ is a clique and
+$U=V(H)$. If $H$ is a clique and $U$ is nonempty and proper, then
+$f_H(U)=2$.
+\end{lemma}
+\begin{proof}
+Let $x$ be a virtual root with mask $U$, and let $T$ be a maximum
+induced tree of $H$. Take a shortest root-to-$T$ path $(x=a_0,a_1,\ldots,a_h)$.
+If $h=1$, use Lemma~\ref{lem:f-sep} directly. If $h\ge2$, choose
+its parity forest $E\subseteq V(T)$ at $a_{h-1}$ and use the vertex
+set $\{x,a_1,\ldots,a_{h-1}\}\cup E$. Shortestness excludes path
+chords and edges from earlier path vertices to $T$; each component
+of $E$ attaches once to $a_{h-1}$. This is an induced tree of order
+at least $1+(h-1)+\omega(H)$.
+A proper nonempty mask has a crossing edge $ab$, $a\in U$, $b\notin U$,
+by connectedness; $\{a,b\}$ is an admissible forest. For the full
+mask, admissible forests are exactly independent sets, so
+$f_H(V(H))=\alpha(H)$. This proves the characterization of value one.
+In a clique a forest has at most two vertices, and the crossing edge
+attains two for a proper mask.
+\end{proof}
+
+\begin{lemma}[Overlap of weight-four supports]\label{lem:f-wp}
+If distinct $x,y\notin P$ satisfy
+$\operatorname{wt}(\cH(x))=\operatorname{wt}(\cH(y))=4$, then
+$\operatorname{wt}(\cH(x)\cap\cH(y))\ge3$.
+\end{lemma}
+\begin{proof}
+By Lemmas~\ref{lem:f-comp} and~\ref{lem:f-sep}, their root trees
+have order at least five. If their supports are disjoint, these trees
+either join by the sole possible cross edge $xy$, giving order at least
+ten, or are anticomplete, giving order at least $3+3+1=7$ by separation.
+Thus their supports intersect. Discard their common supports and attach
+the exclusive forests to $xy$, if present, or to a shortest $x$--$y$
+path with interior in one common connected support. The vertex set is
+the backbone union those forests. The forests miss the opposite root
+and the bridge component; shortestness excludes backbone chords.
+Its order is at least $2+8-2\gamma$, where
+$\gamma=\operatorname{wt}(\cH(x)\cap\cH(y))$. Hence $\gamma\ge3$.
+\end{proof}
+
+\subsection{Rotation geometry}
+\begin{lemma}[Interval rigidity]\label{lem:f-rigid}
+Every interval of $Q_0-P$ appears, with its original path edges,
+as a contiguous subpath, possibly reversed, in every $Q\in\cQ$.
+Interior vertices of intervals have no neighbours in $P$.
+The two portals of a Type~2 interval have disjoint neighbourhoods
+in $P$. Every portal has a neighbour in $P$.
+\end{lemma}
+\begin{proof}
+A rotation deletes $v_iv_{i+1}$, whose successor $v_{i+1}$ is its
+new endpoint and thus belongs to $P$, and adds $v_iv_L$, whose
+endpoint $v_L$ belongs to $P$. Hence the path graph on $W-P$
+is unchanged. Reversal also leaves that undirected graph unchanged.
+Its components are exactly the original intervals; every path has
+both endpoints in $P$, so the only path neighbours outside such a
+component are in $P$ and occur at its portals.
+For $p\in P$ choose a path ending at $p$. If $p$ meets a vertex $v$
+of an interval which is not its last vertex in this orientation,
+then $v$ has a successor outside $P$. Writing $v=v_i$ on the chosen path $(v_1,\ldots,v_L)$ with
+$v_L=p$, we have $i\geq2$ because $v\notin P$ whereas $v_1\in P$.
+Moreover $v_{i+1}\notin P$ implies $v_{i+1}\ne v_L$, hence
+$i\leq L-2$. Thus $v$ is a legal pivot under the stated rotation rule.
+Rotation at $v$ exposes that successor, a contradiction. Thus
+$p$ can meet only the last portal in this orientation. This excludes
+all interior contacts and simultaneous contact with both portals.
+The original path provides a $P$-neighbour for every portal.
+\end{proof}
+
+\begin{lemma}[Endpoint confinement and nonclosedness]\label{lem:f-Pclosed}
+No path of $\cQ$ has adjacent endpoints. Also $L\ge3$, $P$ has no
+neighbour outside $W$, $N(P)\subseteq P\cup\Sall$, and $P$ is
+anticomplete to every $C_i$, $i\ge1$.
+\end{lemma}
+\begin{proof}
+Every $Q=(q_1,\ldots,q_L)\in\cQ$ replaces $C_z$ by $(z,Q,z)$
+without changing the cycle count. If $q_Lc$ is an edge to an outside
+cycle $C$, choose a cycle neighbour $c'$ of $c$ and replace the two
+cycles by
+\[
+(z,q_1,\ldots,q_L,c,\ldots,c',z),
+\]
+where the $c$--$c'$ segment is $C-cc'$. The new joining edge is
+$q_Lc$ and the two closing edges use universality of $z$.
+Reversal handles first endpoints. Minimality therefore excludes
+all such edges and proves confinement. If $L=2$, both vertices of
+$W$ are endpoints; connectedness and $r\ge1$ give an edge from $W$
+to its complement, contradicting confinement.
+If the ends of $Q$ are adjacent, $Q$ closes to a cycle on $W$.
+Connectedness gives $ab\in E(G)$ with $a\in W$ and $b$ on an
+outside cycle $C$. Delete cycle edges $aa'$ and $bb'$, respectively.
+The sequence
+\[
+(z,a',\ldots,a,b,\ldots,b',z)
+\]
+uses each vertex of $W\cup V(C)\cup\{z\}$ once. Its two long
+segments are the deleted-edge paths, its cross edge is $ab$, and
+its end edges use $z$. This again reduces the cycle count.
+Finally Lemma~\ref{lem:f-rigid} confines neighbours within $W-P$
+to portals, proving the remaining assertion.
+\end{proof}
+
+Lemma~\ref{lem:f-Pclosed} now gives $N(D)\subseteq\Sall$ and
+$D$ anticomplete to $P$. Thus $\Sall$ separates every $H_j$ from $D$.
+
+For an edge $ab$ of a cycle $C$, let $L_C(a,b)$ be the vertex
+sequence of the spanning path $C-ab$, starting at $a$ and ending at $b$.
+
+\begin{lemma}[Two-cycle merge]\label{lem:f-merge}
+For disjoint factor cycles $A,B$, old edges $pq\in E(A)$ and
+$cd\in E(B)$, and graph edges $pc,qd$, the sequence
+\begin{equation}\label{f:two-cycle}
+L_A(p,q),\ L_B(d,c),\ p
+\end{equation}
+is a cycle on their union, reducing the factor's cycle count by one.
+\end{lemma}
+\begin{proof}
+Its new edges are exactly $qd$ and $cp$; all other edges belong to the
+two deleted-edge paths, which partition the old vertices. If $A=C_z$
+and $p,q\ne z$, both old edges at $z$ survive.
+\end{proof}
+
+\begin{lemma}[Block invariance]\label{lem:f-inv}
+The number $b_j$ of blocks of $H_j$ is independent of the path in
+$\cQ$. If a path ends at $v\in H_j$, then $v$ is nonadjacent to
+the right endpoint of every nonsuffix $H_j$-block.
+There are $m=\sum_j b_j-1$ intervals.
+\end{lemma}
+\begin{proof}
+Reversal preserves all undirected path edges. In a rotation with
+endpoint in $H_a$, a pivot outside $P$ changes no edge with both
+ends in $P$. A pivot in $P$ belongs to $H_a$, and its successor,
+being the new endpoint and adjacent to the pivot, also belongs to
+$H_a$. Thus one edge is deleted and one added within $H_a$.
+The path graph on $V(H_a)$ is a forest on a fixed vertex set, so
+its component count is unchanged. Other component counts are
+unchanged as well. If a nonsuffix block ends at $t$ adjacent to $v$,
+rotation at $t$ would expose its non-$P$ successor; if $t$ is the
+first vertex, the endpoints would already be adjacent. Both are
+impossible. This proves the nonneighbour assertion. Adjacent
+vertices of $P$ belong to the same $H_j$, and both path endpoints
+lie in $P$, so there is exactly one interval between successive
+$P$-runs and none at the ends. This gives the formula for $m$.
+\end{proof}
+
+\begin{lemma}[Split components are not joins]\label{lem:f-join}
+If $b_j\ge2$, then $H_j$ is not a join and contains an induced
+$P_4$. In particular every clique component has $b_j=1$.
+\end{lemma}
+\begin{proof}
+Suppose $H_j=A\vee B$, with $A,B$ nonempty, and $b=b_j\ge2$.
+On a path ending in $A$, every nonsuffix block ends in $A$ by
+Lemma~\ref{lem:f-inv}; on a path ending in $B$, all such ends are
+in $B$. The suffix end has the same property.
+Choose a shortest sequence of reversal and rotation moves from an
+$A$-ending to a $B$-ending path, of length $h$.
+
+First suppose $h=1$. Reversal is impossible because its old ends
+would be adjacent. Write the rotation pivot as $t$, its old
+successor as $t^+\in B$, and its old endpoint as $v\in A$.
+Let $r_1\in A$ be the right end of the first $H_j$-block, followed
+by $a\notin P$, and let $l_b$ be the left end of the last block,
+preceded by $a'\notin P$. If $t$ is after $r_1$, that first
+right boundary survives on the $B$-ending path, a contradiction.
+Equality $t=r_1$ is impossible because $t^+\in P$. Thus $t$
+is before $r_1$, and the rotated path contains in order
+\[
+(t,v,\ldots,l_b,a',\ldots,a,r_1,\ldots,t^+).
+\]
+Its nonsuffix boundary $l_b$ must lie in $B$. In its segment
+$(v,\ldots,l_b)$ take the last $A$-vertex $d$; its successor
+$d^+$ lies in $B$. Rotate at $d$ using $dt^+$, a join edge.
+This pivot is legal: it is not first, and a non-$P$ vertex separates
+it from $t^+$. The new path ends in $B$ at $d^+$, but contains
+$r_1,a$ consecutively in that order. This is the forbidden $A$
+right boundary on a $B$-ending path.
+
+If $h\ge2$, shortestness says all intermediate endpoints lie outside
+$H_j$. No move in the sequence changes an edge internal to $H_j$:
+for the first rotation this follows because its new endpoint is
+outside $H_j$, and for all later rotations because its old endpoint
+is outside $H_j$. Thus the initial and final paths have the same
+undirected block paths. Each has a right end in $A$ initially and
+in $B$ finally. Hence every initial block has left end in $B$
+and right end in $A$. Rotate the initial path at the left end $l_1$
+of its first block, using the edge to its endpoint $v\in A$.
+The pivot is not first (otherwise the path closes), and another
+block separates it from $v$. If $l_1^+\in B$, this is a one-move
+transition, already excluded. If $l_1^+\in A$, the new path ends
+in $A$, but the reversed last block ends at $l_b\in B$ followed
+by $a'\notin P$, another contradiction.
+
+For completeness we prove the elementary connected $P_4$-free
+fact needed for the remaining assertion. Every connected $P_4$-free
+graph $K$ of order at least two is a join, by induction on its order.
+The order-two case is immediate. Choose a vertex $v$ with $K-v$
+connected: a leaf of a spanning tree has this property.
+By induction the complement of $K-v$ has components
+$A_1,\ldots,A_t$, $t\ge2$, pairwise complete in $K$.
+If $v$ is complete to some $A_i$, that $A_i$ is a join part in $K$.
+Otherwise $v$ has a nonneighbour in every $A_i$. Connectedness
+supplies a neighbour in one $A_i$, so $v$ is mixed on it.
+A path in the connected complement on $A_i$ supplies $a,b\in A_i$
+with $va\in E(K)$, $vb,ab\notin E(K)$. Choose a nonneighbour
+$c$ of $v$ in a different $A_j$. Then $(v,a,c,b)$ is an induced
+$P_4$: the three consecutive edges exist between the indicated
+parts, and its three other pairs are the specified nonedges.
+This contradiction proves the fact. A split component has at least
+two vertices, so the fact and the no-join conclusion force an
+induced $P_4$. A singleton cannot have two runs; all other cliques
+are joins.
+\end{proof}
+
+\begin{lemma}[Three blocks force an independent triple]\label{lem:f-alpha}
+If $b_j\ge3$, then $\alpha(H_j)\ge3$.
+\end{lemma}
+\begin{proof}
+Suppose $K=H_j$ has $b\ge3$ and $\alpha(K)\le2$.
+On any path ending at $v\in K$, denote its $K$-blocks by
+$B_1,\ldots,B_b$, with right endpoints $r_1,\ldots,r_b=v$.
+If $v$ has a neighbour in a middle block $B_k$, $2\le k<b$,
+choose its rightmost neighbour $x$ there. By
+Lemma~\ref{lem:f-inv}, $x\ne r_k$, and $x^+$ lies in that block
+and misses $v$. Rotate at $x$. The first block remains untouched;
+its right endpoint $r_1$ misses both the old endpoint $v$ and the
+new endpoint $x^+$. Thus $\{r_1,v,x^+\}$ is independent, a
+contradiction. So endpoints miss all middle blocks.
+If $v$ meets $B_1$, take its rightmost neighbour $y$ there.
+Then $y\ne r_1$, $y^+$ misses $v$, and nonclosedness ensures
+$y$ is not first. Rotation at $y$ makes the first block's prefix
+join the reversed old last block; the other blocks occur in
+reverse order, followed by the reversed first-block suffix ending
+at $y^+$. In particular $B_2$ is a middle block in both paths.
+Both endpoints miss it by the preceding argument. Any $a\in B_2$
+makes $\{v,y^+,a\}$ independent, again a contradiction.
+Thus every endpoint in $K$ misses every block except its own.
+
+The partition of $K$ into block vertex sets is now invariant.
+Reversal preserves it. A rotation ending outside $K$ cannot have
+a pivot in $K$. A rotation ending in $K$ either has its pivot in
+the suffix block, changing only that block, or outside $K$,
+reversing intact blocks without splitting or joining their vertex
+sets. Every $v\in K$ can be exposed as an endpoint, and then
+misses every other fixed block. All distinct block sets are
+therefore anticomplete, contradicting connectedness of $K$.
+\end{proof}
+
+\subsection{Pair forests and support overlap}
+\begin{lemma}[Pair attachment]\label{lem:f-pair}
+Let $R$ be an induced path with distinct ends $w,u$ outside $P$,
+with interior anticomplete to $P$, and suppose
+$N_P(w)\cap N_P(u)=\emptyset$. For each component $H$ met by
+$\{w,u\}$ there is an induced forest $E_H(w,u)$ of order at least
+$\omega(H)$, each component of which has exactly one edge in total
+to $R$. Consequently
+\[
+|V(R)|+\operatorname{wt}(\cH(w)\cup\cH(u))\le5.
+\]
+In particular $\operatorname{wt}(\cH(s))\le3$ for each Type~2 interval. Put
+$d_s=3-\operatorname{wt}(\cH(s))\in\{0,1,2\}$; an interval is called full
+when $d_s=0$.
+\end{lemma}
+\begin{proof}
+In $H$ use a virtual root with mask $N_H(w)\cup N_H(u)$ and
+apply Lemma~\ref{lem:f-comp}. Each selected forest component
+contains one vertex of this union, and disjointness of the two
+masks means it has exactly one edge to $\{w,u\}$. The interior
+of $R$ misses it. Thus the vertex set
+$V(R)\cup\bigcup_H E_H(w,u)$ induces a tree by
+Lemma~\ref{lem:f-sep}: different supports are anticomplete and
+$R$ has no chords. Its order gives the inequality. Each interval
+portal meets $P$, so its union support has positive weight;
+applying the inequality to $R_s$ proves the stated deficit range.
+\end{proof}
+
+For masks $U,V\subseteq V(H)$ define $f_H(U,V)$ as the maximum
+order of an induced forest whose every component has
+$|K\cap U|+|K\cap V|=1$. This definition permits the empty
+forest, excludes vertices in $U\cap V$, and counts exactly one
+attachment edge per component to two adjacent virtual roots.
+It does not mean the union of two independently optimal forests.
+
+\begin{lemma}[Splitting pair forests]\label{lem:f-split}
+If $H$ is connected, $U,V,Z$ are nonempty masks, and
+$V\cap Z=\emptyset$, then
+\[
+f_H(U,V)+f_H(U,Z)\ge\omega(H).
+\]
+\end{lemma}
+\begin{proof}
+Fix a maximum induced tree $T$ of order $t$, and put $M=U\cup V\cup Z$.
+Every vertex of $M$ belongs to $(U\triangle V)\cup(U\triangle Z)$.
+If $M$ meets $T$, root $T$ at a marked vertex. For each vertex take
+the first marked vertex on its path towards that root. Vertices
+with the same first mark $a$ induce a subtree $T_a$ containing
+exactly one mark. These subtrees partition $T$, and their
+contraction is a tree. Choose the heavier side of its bipartition,
+whose subtrees have total order at least $\lceil t/2\rceil$.
+They are pairwise anticomplete, since $T$ is induced. Assign each
+chosen subtree to the first forest if its mark is in
+$U\triangle V$, and to the second otherwise; in the latter case
+its mark lies in $U\triangle Z$. Each assigned subtree has
+exactly one attachment edge to its designated root pair and no
+other marked vertex. The sum of their orders proves the bound.
+
+If $M$ misses $T$, take a shortest path $(a_0,\ldots,a_h)$ from
+$M$ to $T$. Its internal vertices miss $M$, its early vertices
+miss $T$, and its only possible contact with $T$ before the end
+is from $a_{h-1}$. A parity forest $E$ of $T$ attached at
+$a_{h-1}$ gives the induced tree
+$\{a_0,\ldots,a_{h-1}\}\cup E$, of order at least
+$h+\omega(H)$. Its sole mark $a_0$ belongs to one of the two
+symmetric differences, so this entire tree is admissible for
+that pair of masks. Shortestness and the parity construction
+exclude all additional edges, as in Lemma~\ref{lem:f-comp}.
+\end{proof}
+
+\begin{lemma}[Support overlap]\label{lem:f-cohesion}
+The following statements hold for arbitrary connected components
+$H_j$ of $G[P]$, without a restriction on their block counts.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Suppose $a\notin P\cup V(R_s)$ and $\operatorname{wt}(\cH(a))=4$.
+Put $\gamma=\operatorname{wt}(\cH(a)\cap\cH(s))$ and $\ell_s=|V(R_s)|$.
+If the supports intersect or $a$ meets $R_s$, then
+\[
+2\gamma\ge5-d_s.
+\]
+If neither condition holds, then $d_s\ge\ell_s+1$; in particular
+this alternative is impossible for an interval in the present setup.
+\item Let $x,y\notin P$ be distinct. If
+\[
+\left\lceil\frac{1+F(x)}2\right\rceil+
+\left\lceil\frac{1+F(y)}2\right\rceil+1>5,
+\]
+then $xy\in E(G)$ or $\cH(x)\cap\cH(y)\ne\emptyset$.
+Whenever this disjunction holds, whether or not the displayed
+threshold holds, one has
+\[
+\sum_{H\in\cH(x)\cap\cH(y)}(f_H(x)+f_H(y))
+\ge F(x)+F(y)-3+\mathbf1_{xy\notin E(G)}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (a), the root tree at $a$ has order at least five and the pair
+tree at $R_s$ has order at least $\ell_s+3-d_s$.
+If the supports and backbones are anticomplete, these two trees
+are anticomplete: opposite roots miss the selected supports,
+and the interval interior misses $P$. Separation implies
+$3+\lceil(\ell_s+3-d_s)/2\rceil+1\le5$, hence
+$d_s\ge\ell_s+1$.
+
+Write $R_s=(v_0,\ldots,v_h)$ with $v_0=w_s$, $v_h=u_s$.
+Discard the shared supports, and select a root forest $E_a$ on
+$\cH(a)\setminus\cH(s)$ and a pair forest $E_s$ on
+$\cH(s)\setminus\cH(a)$ of orders at least $4-\gamma$
+and $3-d_s-\gamma$. If $a$ has no neighbour on $R_s$, choose
+a shortest path in a shared component from $N_H(a)$ to
+$N_H(\{w_s,u_s\})$, with vertex set $B$. Its last vertex
+meets exactly one portal because the masks are disjoint.
+Then
+\[
+\{a\}\cup B\cup V(R_s)\cup E_a\cup E_s
+\]
+induces a tree. Shortestness excludes earlier contacts and chords;
+the bridge support is omitted from both forests and is
+anticomplete to their supports. Its order is at least
+$1+1+2+(4-\gamma)+(3-d_s-\gamma)$, so
+$2\gamma\ge6-d_s$. If $a$ has exactly one neighbour on $R_s$,
+use the same set without $B$. There is exactly one joining edge,
+so its order gives $2\gamma\ge5-d_s$.
+
+It remains that $a$ has at least two neighbours on $R_s$.
+Let $i$ and $j$ be the first and last neighbour indices, $i<j$.
+The two induced backbones are
+\[
+B_1=(a,v_i,v_{i-1},\ldots,v_0),\qquad
+B_2=(a,v_j,v_{j+1},\ldots,v_h).
+\]
+They have orders $2+i$ and $2+h-j$. Put
+$I_1=\cH(a)\cap\cH(w_s)$, $I_2=\cH(a)\cap\cH(u_s)$,
+$C_a=I_1\cap I_2$, and $C_o=\mathcal C_s\setminus\cH(a)$.
+On $B_1$ attach root forests on the symmetric difference
+$\cH(a)\triangle\cH(w_s)$, at their respective roots, and
+for each $H\in C_a$ attach the first forest supplied by
+Lemma~\ref{lem:f-split} for masks
+$N_H(a),N_H(w_s),N_H(u_s)$. On $B_2$ use the symmetric
+difference $\cH(a)\triangle\cH(u_s)$ and the second split forests.
+These specify both vertex sets completely. In each tree every
+forest component attaches exactly once, different supports are
+anticomplete, and the backbone interior misses $P$.
+The first/last choices of $i,j$ exclude backbone chords from $a$.
+Summing their orders, each at most five, gives
+\[
+(4+i+h-j)+8+(3-d_s)+\operatorname{wt}(C_o)-2\gamma\le10.
+\]
+Here $\operatorname{wt}(I_1)+\operatorname{wt}(I_2)=\gamma+\operatorname{wt}(C_a)$ and the split forests
+supply at least $\operatorname{wt}(C_a)$, cancelling the common-support loss.
+Thus $2\gamma\ge5-d_s+\operatorname{wt}(C_o)+i+h-j\ge5-d_s$.
+
+For (b), $\{x\}\cup E_P(x)$ and $\{y\}\cup E_P(y)$ induce trees.
+If $xy$ is absent and their supports are disjoint, the roots miss the
+opposite forests and the forests are anticomplete. Separation then
+contradicts the threshold.
+If $xy$ exists, take the backbone edge $xy$; otherwise take a
+shortest $x$--$y$ path through one shared connected component.
+Attach optimal forests only on the exclusive supports. Their union
+with this backbone is induced: shortestness excludes chords and the
+forests miss the opposite root and the bridge component; distinct
+supports are anticomplete. Its order is at least
+\[
+2+\mathbf1_{xy\notin E(G)}+F(x)+F(y)
+-\sum_{H\in\cH(x)\cap\cH(y)}(f_H(x)+f_H(y)).
+\]
+The upper bound five proves the inequality.
+\end{proof}
+
+\begin{lemma}[Full intervals and saturated roots]\label{lem:f-full}
+For a full Type~2 interval, $w_su_s\in E(G)$. Every vertex
+$v\notin P\cup W_s$ with $N_P(v)=\emptyset$ meets both portals
+or neither. Any root $x\notin P$ with $F(x)=4$ has no neighbour
+$v\ne x$ outside $P$ with $N_P(v)=\emptyset$.
+For $a\notin P\cup V(R_s)$ with $\operatorname{wt}(\cH(a))=4$, the overlap
+$\operatorname{wt}(\cH(a)\cap\cH(s))$ is at least three when $d_s=0$ and
+at least two when $d_s=1$ or $2$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:f-pair} gives $|V(R_s)|+3\le5$, hence
+$R_s$ is the portal edge. Its pair forests have total order at
+least three. If $v$ meets just one portal, the vertex set
+$\{v,w_s,u_s\}\cup\bigcup_H E_H(w_s,u_s)$ induces a tree of
+order at least six. The only edge incident with $v$ in this
+set is its specified portal edge; all forest attachments are
+single edges and there are no cross-support edges.
+For a root of forest value four, $\{v,x\}\cup E_P(x)$ would
+likewise be an induced six-vertex tree.
+Finally Lemma~\ref{lem:f-cohesion}(a) applies: its disjoint
+alternative would require $d_s\ge3$. Taking integer ceilings
+in $2\gamma\ge5-d_s$ gives the stated bounds.
+\end{proof}
+
+\begin{lemma}[Full intervals meeting the residual component]\label{lem:f-z2}
+If a full Type~2 interval has a portal adjacent to $\Dout$, both
+portals have the same nonempty neighbourhood in $\Dout$.
+Both satisfy $F(w_s),F(u_s)\le2$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:f-full} gives the equal nonempty mask $D_0\subseteq\Dout$.
+For either portal $x$, if this mask is proper, connectedness of $G[\Dout]$ supplies an edge
+$d_1d_2$ with $d_1\in D_0$, $d_2\notin D_0$. Take
+$Z_x=\{d_1,d_2\}$: its only root contact is $xd_1$, so
+$(x,d_1,d_2)$ is induced.
+If $D_0=\Dout$, a two-vertex original interval would merge with
+any edge of $C_1$, using Lemma~\ref{lem:f-merge}. Thus the original
+interval has an interior neighbour $v_x$ of each portal $x$.
+It has no neighbour $c$ on $C_1$: if it did, choose a cycle
+neighbour $c'$ of $c$; the edges $xc'$ and $v_xc$ would merge
+across the old edges $xv_x$ and $c'c$. Choose $c_0\in V(C_1)$
+and take $Z_x=\{v_x,c_0\}$. The edges $xv_x,xc_0$ exist and
+$v_xc_0$ does not, giving the required $P_3$.
+All chosen vertices miss $P$, by confinement and interval rigidity. Finally $\{x\}\cup Z_x\cup E_P(x)$ is an
+induced tree: $Z_x$ misses $P$ and each selected forest component
+attaches once at $x$. Its order $3+F(x)$ is at most five.
+\end{proof}
+
+\subsection{Mask restrictions and portal budgets}
+\begin{lemma}[Structure of a value-two mask]\label{lem:f-f2}
+Let $H$ be connected and let $A\ne\emptyset$ satisfy $f_H(A)=2$.
+Let $K_1,\ldots,K_t$ be the components of $H-A$, put
+$B_i=N_H(K_i)\cap A$, and put $B_0=A\setminus\bigcup_i B_i$.
+Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\alpha(H[A])\le2$;
+\item every $K_i$ is a clique, complete to $B_i$ and anticomplete
+to $V(H)\setminus(K_i\cup B_i)$;
+\item the sets $B_i$, $1\le i\le t$, are nonempty and pairwise
+disjoint, and each is complete to $A\setminus B_i$;
+\item if $A$ is proper and $H$ is not a join, then $t\ge2$.
+\end{enumerate}
+The first three conclusions require no no-join hypothesis and
+remain valid when $A=V(H)$, with $t=0$. In particular they apply
+to a mask in $G[\Dout]$.
+\end{lemma}
+\begin{proof}
+Add a virtual root $x$ with neighbourhood $A$. Every induced
+tree containing $x$ has order at most three. An independent
+triple in $A$ together with $x$ is a claw, proving (1).
+If a component of $H-A$ is not a clique, a shortest path between
+two nonadjacent vertices contains an induced $P_3=(p,q,r)$.
+Take a shortest path from $A$ to this $P_3$. If its distance is
+at least two, prepend $x$ and take the initial four vertices;
+these induce a path, since the internal vertices miss $A$ and
+the path is shortest. At distance one choose $a\in A$ meeting
+the $P_3$. If $a$ meets just one of its vertices,
+$\{x,a,p,q,r\}$ induces a five-vertex tree. If it meets both
+ends, $\{a,x,p,r\}$ is a claw, whether or not it meets $q$.
+The only remaining patterns are the two adjacent pairs; orient
+the $P_3$ so that $a$ meets $p,q$ and misses $r$. Then
+$(x,a,q,r)$ is induced. These cases exhaust the seven nonempty
+masks on a three-vertex path. The root misses $p,q,r$, and the
+path has no end-to-end edge, so each listed set has exactly its
+stated edges. All contradict $f_H(A)=2$.
+
+Connectedness makes each $B_i$ nonempty. If $a\in B_i$ meets
+$k\in K_i$ but misses $k'\in K_i$, then $(x,a,k,k')$ is induced:
+$x$ misses $K_i$, $ak'$ is absent, and $kk'$ exists because
+$K_i$ is a clique. If $a\in B_i\cap B_j$, choose $k_i\in K_i$,
+$k_j\in K_j$; $\{a,x,k_i,k_j\}$ is a claw, as different
+components of $H-A$ are anticomplete and both miss $x$.
+Finally a nonedge $ab$, $a\in B_i$, $b\in A\setminus B_i$,
+gives the induced path $(b,x,a,k_i)$. Its nonconsecutive pairs
+are absent by $ab\notin E(H)$, $bk_i\notin E(H)$, and
+$xk_i\notin E(H)$. This proves (2)--(3). If $A$ is proper
+and $t=1$, the nonempty set $B_1$ is complete to the nonempty
+complement $K_1\cup(A\setminus B_1)$, making $H$ a join.
+This proves (4).
+\end{proof}
+
+\begin{lemma}[Disjoint masks and uniqueness]\label{lem:f-mask}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $H$ is connected, $|V(H)|\ge2$, $\tree(H)\le5$, and
+$U,V$ are disjoint nonempty masks, then
+\[
+f_H(U)+f_H(V)\ge2\omega(H)+1.
+\]
+For a clique the stronger bound four holds.
+\item If $H$ is connected, not a join, and $\alpha(H)\ge3$,
+there is at most one nonempty mask $A$ with $f_H(A)=2$.
+Every nonempty mask has value at least two; all other masks
+have value at least three. Such an $A$, if it exists, is proper
+and has the decomposition in Lemma~\ref{lem:f-f2}, with $t\ge2$.
+\item Under the hypotheses of \textup{(b)}, disjoint nonempty
+masks $U,V$ satisfy $f_H(U)+f_H(V)\ge6$. In particular,
+$f_H(U)=2$ implies $f_H(V)\ge4$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (a), the clique case follows from Lemma~\ref{lem:f-comp},
+since both masks are proper. Otherwise fix a maximum induced
+tree $T$ of order $t\in\{3,4,5\}$. If one mask, say $U$,
+misses $T$, a shortest $U$--$T$ path $(a_0,\ldots,a_h)$
+with $a_0\in U$ and $a_h\in T$, followed by a parity forest
+$E\subseteq T$ at $a_{h-1}$, yields the admissible $U$-forest
+\[
+\{a_0,\ldots,a_{h-1}\}\cup E.
+\]
+It is an induced tree with only one $U$-vertex. Shortestness
+excludes all chords and early contacts with $T$; every component
+of $E$ attaches once at the last predecessor. Its order is at
+least $1+\omega(H)$. The other mask has value at least
+$\omega(H)$ by Lemma~\ref{lem:f-comp}.
+Thus assume the two masks meet $T$, and replace them temporarily
+by their intersections with $T$. A valid forest for an intersected
+mask in $T$ remains valid in $H$.
+
+We first establish a useful tree inequality. If $M\ne\emptyset$
+and a component $K$ of $T-M$ has $d\ge2$ neighbours in $M$,
+then
+\[
+2(d-1)f_T(M)\ge(d-1)t+|K|.
+\]
+Deleting $K$ leaves exactly $d$ subtrees $T_i$, with unique
+attachment vertices $a_i\in M$. There cannot be two edges from
+$K$ into the same subtree, since $T$ has no cycle. Apply the
+parity partition of Lemma~\ref{lem:f-sep} to $T_i$ rooted at
+$a_i$, obtaining $A_i,B_i$ with $a_i\in A_i$. The union of
+all $A_i$ is an $M$-forest. For each $j$, so is
+\[
+K\cup A_j\cup\bigcup_{i\ne j}B_i:
+\]
+its only edge from $K$ to the retained subtrees goes to $a_j$,
+so it extends exactly one marked component. All other pairs
+are absent because these are subtrees of the induced tree $T$.
+Add the $d$ resulting size inequalities and $d-2$ copies of
+the inequality for $\bigcup A_i$. This gives the displayed bound.
+If $T[M]$ is disconnected, a component $K$ with $d\ge2$
+exists along a path between two marked components.
+
+We also record the case that both marked sets induce connected
+subtrees. Write their connecting path as
+$(u_0,x_1,\ldots,x_h,v_0)$, with $h\ge0$. Delete its first
+edge and let $T_U$ be the side containing $U$; delete its last
+edge and let $T_V$ be the side containing $V$.
+In $T_U$, keep the even-distance vertices of $T[U]$ from $u_0$
+and all unmarked subtrees hanging from those vertices. Adjoin
+all of $T-T_U$. This is a $U$-forest: connectedness of $T[U]$
+makes every hanging subtree have a unique marked attachment,
+and the opposite side attaches only at $u_0$.
+Construct a $V$-forest by the identical prescription with the
+labels $U,u_0,T_U$ and $V,v_0,T_V$ interchanged.
+The two opposite-side orders sum to at least $t+h$, and each
+selected even layer contains its starting vertex. Hence
+\[
+f_T(U)+f_T(V)\ge t+h+2.
+\]
+There are no additional edges in either forest because $T$ is
+an induced tree and the retained marked layer is independent.
+
+When $t=4$, a disconnected mask has value at least three by
+the preceding component inequality, while the other has value
+at least two. If both are connected, the last bound is at least
+six. When $t=3$, one mask is a singleton and the whole tree
+is its forest, giving values at least three and two.
+It remains $t=5$. Choose the smaller mask as $U$. A singleton
+has value five, so suppose $|U|=2$ and $|V|\in\{2,3\}$.
+If the two $U$-vertices are nonadjacent, their separating
+component $K$ of $T-U$ has two marked neighbours. For $|K|\ge2$
+the component inequality gives $f_T(U)\ge4$.
+If $K=\{a\}$, deleting $a$ leaves a valid $U$-forest of order
+four: every component of $T-a$ contains a $U$-vertex, since
+any branch without one would belong to $K$, and no component
+contains both. Thus the desired sum is at least seven.
+
+Now $U$ is an edge. If $V$ is connected the connected-mask
+bound applies. Otherwise let $K$ be the component of $T-V$
+containing that edge, and let $d=|N_V(K)|$. It is nonempty and
+$1\le d\le3$. For $d=2$ the component inequality and $|K|\ge2$
+give $f_T(V)\ge4$. For $d=1$, $K$ has order two: if it had
+at least three vertices, the at most two remaining vertices
+would form a connected tree containing the disconnected mask
+$V$, which is impossible. Thus $T-K$ is a three-vertex path
+with $V$ its two ends. Delete its middle vertex. The result
+is a four-vertex $V$-forest, since $K$ attaches to exactly one
+of these ends. For $d=3$, $T$ consists of the $U$-edge
+$u_1u_2$ and three $V$-leaves. Up to exchanging $u_1,u_2$,
+the leaf distribution is $2+1$ or $3+0$.
+In the first case, with leaves $v_1,v_2$ at $u_1$ and $v_3$
+at $u_2$, the set $\{v_1,v_2,u_2,v_3\}$ is a $V$-forest
+of order four. In the second, $\{u_1,v_1,v_2,v_3\}$ is a
+$U$-forest of order four. The description of $T$ accounts for
+all absent edges. Each other mask has value at least three.
+This exhausts $t\le5$ and proves (a).
+
+For (b), a connected nonclique contains an induced $P_3$,
+so Lemma~\ref{lem:f-comp} gives value at least two.
+A value-two mask $A$ cannot be full since
+$f_H(V(H))=\alpha(H)\ge3$. Use Lemma~\ref{lem:f-f2}, with
+leaf cliques $K_i$ and collars $B_i$, $t\ge2$.
+Let $U$ be another value-two mask and let $y$ be its virtual
+root. Suppose $k_1\in U\cap K_1$ and some $k_i\in K_i$,
+$i\ne1$, is missed. Choose $a_1\in B_1$, $a_i\in B_i$.
+If $y$ meets $a_i$, the set $\{y,k_1,a_i,k_i\}$ induces the
+tree with edges $yk_1,ya_i,a_ik_i$.
+If $y$ misses $a_i$ but meets $a_1$, use
+$(y,a_1,a_i,k_i)$. If $y$ misses both collar vertices, use
+$(y,k_1,a_1,a_i,k_i)$. The latter two sequences are induced
+paths: distinct leaf cliques are anticomplete, a leaf clique
+meets only its own collar, and the specified root contacts
+exclude all chords. These three cases are exhaustive and
+contradict value two. Thus $U$ contains every other $K_i$.
+Starting with a vertex in $K_2$ and interchanging the indices
+also forces all of $K_1$ into $U$.
+If $t\ge3$, $y$ and one vertex from each of three leaf cliques
+induce a claw. Hence $t=2$.
+
+If $B_0\ne\emptyset$, choose $a_0\in B_0$ and $a_1\in B_1$.
+If $ya_0$ exists, $\{y,a_0,k_1,k_2\}$ is a claw.
+If $y$ misses $a_0,a_1$, use $(y,k_1,a_1,a_0)$.
+If $y$ misses $a_0$ but meets $a_1$, use
+\[
+(k_2,y,a_1,a_0).
+\]
+The last path has edges $k_2y,ya_1,a_1a_0$; its other pairs
+$k_2a_1,k_2a_0,ya_0$ are nonedges. The other listed sets are
+induced for the same collar restrictions and their stated root
+nonedges. If $B_0=\emptyset$, at least one collar, say $B_1$,
+is not a clique: otherwise $H$ is covered by the two cliques
+$K_i\cup B_i$, contradicting $\alpha(H)\ge3$.
+Choose nonadjacent $a,b\in B_1$. If $y$ meets both, use the
+claw on $\{y,a,b,k_2\}$. If it misses both, use the claw on
+$\{k_1,y,a,b\}$. If it meets exactly one, label the missed
+one $b$ and use $(k_2,y,k_1,b)$. The only possible extra pairs
+are $ab$ and wrong-collar leaf contacts, all absent, or the
+root contacts excluded in the respective cases.
+Every case contradicts value two. Therefore $U\subseteq A$.
+The argument applies with $A$ and $U$ interchanged, using the
+decomposition of the proper mask $U$, so also $A\subseteq U$.
+This proves uniqueness.
+
+For (c), if neither mask has value two, both have value at
+least three by (b). Otherwise label the value-two mask $A$
+and the other mask $V\subseteq H-A$, with virtual root $y$.
+If distinct $i,j$ have $k_i\in V\cap K_i$ and
+$k_j\in K_j\setminus V$, choose $a_i\in B_i$, $a_j\in B_j$.
+Then $(y,k_i,a_i,a_j,k_j)$ is an induced $P_5$.
+The root misses the collars and $k_j$, the leaf cliques are
+anticomplete, and leaf-to-wrong-collar edges are absent.
+If no such pair exists, $V=H-A$: an initially met clique
+forces every other clique wholly into $V$, and reversing their
+roles forces the initial clique wholly into $V$ as well.
+For $t\ge3$ take
+$\{y,k_1,k_2,k_3,a_1\}$, whose edges are
+$yk_1,yk_2,yk_3,k_1a_1$.
+For $t=2$ and $a_0\in B_0$, take
+$\{y,k_1,k_2,a_1,a_0\}$, with edges
+$yk_1,yk_2,k_1a_1,a_1a_0$.
+For $t=2$, $B_0=\emptyset$, take nonadjacent $a,b\in B_1$
+and the set $\{y,k_1,k_2,a,b\}$, with edges
+$yk_1,yk_2,k_1a,k_1b$.
+The existence alternatives follow from the two-clique-cover
+argument just given. All remaining pairs are absent by collar
+structure, the specified nonedge, and $V\subseteq H-A$.
+Each is an induced five-vertex tree containing $y$, so
+$f_H(V)\ge4$, proving (c).
+\end{proof}
+
+\begin{lemma}[Portal mask restrictions]\label{lem:f-portalmask}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A Type~1 portal $x$ cannot have $N_P(x)$ inducing a
+nontrivial join. In particular it cannot have a split component
+$H_j$ as the only component of $G[P]$ it meets and meet it in a
+proper mask of value two. The properness
+condition is automatic when $b_j\ge3$.
+\item Suppose $x_1$ is a portal, $x_2$ is a Type~2 portal in a
+different interval, and $N_P(x_1)\subseteq N_P(x_2)$.
+For an oriented path $Q$ write $a\prec_Q b$ when $a$ comes before
+$b$ on $Q$. On every $Q\in\cQ$ ending at $v\in N_P(x_1)$, one has
+$x_2\prec_Q x_1\prec_Q v$.
+\item Distinct Type~2 portals cannot have equal neighbourhoods
+in $P$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (a), suppose $N_P(x)=U_1\vee U_2$ with both parts nonempty.
+On a path ending at $v\in U_1$, the predecessor $x^-$ misses
+$v$: an edge would expose $x$ by rotation, or close the path
+if $x^-$ were first. Thus $x^-\in U_1$. If $x^+=v$, it also
+lies in $U_1$. Otherwise rotate at $x$ to expose $x^+$ while
+retaining predecessor $x^-$; the same nonadjacency forces
+$x^+\in U_1$. The unordered neighbour pair of $x$ stays
+inside $U_1$ under all moves. Reversal preserves it; a rotation
+at its predecessor would expose $x$ and is forbidden; other
+pivots different from $x$ preserve the pair. A pivot at $x$
+replaces one neighbour by an endpoint in $N_P(x)$ which misses
+the retained neighbour, hence is still in $U_1$.
+But a path ending in $U_2$ exists and forces both neighbours
+into $U_2$ by the same argument with the two join parts exchanged.
+This contradicts connectedness of the closure under its moves.
+For a proper value-two mask in a split component,
+Lemmas~\ref{lem:f-join} and~\ref{lem:f-f2} supply at least two
+collars; $B_1$ and $A\setminus B_1\supseteq B_2$ give the
+nontrivial join in the mask. When $b_j\ge3$,
+Lemma~\ref{lem:f-alpha} and $f_H(V(H))=\alpha(H)$ exclude a
+full value-two mask.
+
+For (b), suppose instead $x_1\prec_Q x_2\prec_Q v$.
+The successor $x_2^+$ is in $P$: if it is $v$ this is immediate;
+otherwise rotation at $x_2$ exposes it. Interval rigidity then
+puts $x_2^-$ outside $P$, as its internal interval neighbour.
+Rotate at $x_1$, using $x_1v$. The new endpoint is
+$x_1^+\in N_P(x_1)\subseteq N_P(x_2)$, while the reversal
+makes the successor of $x_2$ its old predecessor outside $P$.
+A second rotation at $x_2$ exposes that vertex, a contradiction.
+Both pivots are legal: portals cannot be first endpoints, and
+in each proposed rotation the indicated successor differs from
+the endpoint; the intervals are distinct. Thus the claimed
+order is forced. For (c), masks are nonempty by
+Lemma~\ref{lem:f-rigid}. Two portals with equal masks cannot
+belong to the same interval, whose masks are disjoint.
+Applying (b) in both orders on a path ending at a common
+neighbour gives opposite strict orders, a contradiction.
+\end{proof}
+
+\begin{lemma}[Portal budgets and boosted overlap]\label{lem:f-boost}
+For a Type~2 interval,
+\begin{align*}
+\operatorname{wt}(\mathcal A_s)+\operatorname{wt}(\mathcal C_s)+c_{\rm cl}(s)&\le F(w_s)\le4,\\
+\operatorname{wt}(\mathcal B_s)+\operatorname{wt}(\mathcal C_s)+c_{\rm cl}(s)&\le F(u_s)\le4.
+\end{align*}
+Fix $a\notin P\cup V(R_s)$ with $\operatorname{wt}(\cH(a))=4$ and put
+\[
+\gamma=\operatorname{wt}(\cH(a)\cap\cH(s)),\qquad
+C_o=\mathcal C_s\setminus\cH(a),\qquad
+c_o=|\{H\in C_o:H\text{ is a clique}\}|.
+\]
+Say that $a$ reaches a portal $x$ if $ax\in E(G)$ or
+$\cH(a)\cap\cH(x)\ne\emptyset$.
+The supports $\cH(a)$ and $\cH(s)$ cannot be disjoint.
+If $a$ reaches both portals, then
+\[
+2\gamma\ge5-d_s+\operatorname{wt}(C_o)+2c_o.
+\]
+If it fails to reach one portal, say $u_s$, then
+\[
+\operatorname{wt}(\mathcal B_s)+\operatorname{wt}(\mathcal C_s)+c_{\rm cl}(s)\le1.
+\]
+In particular a missed portal forces $\mathcal C_s=\emptyset$.
+All these assertions allow arbitrary block counts.
+\end{lemma}
+\begin{proof}
+A common clique is partially met at both portals, since the
+nonempty portal masks are disjoint. Its two forest values are
+each two by Lemma~\ref{lem:f-comp}, rather than its weight one.
+Other met components contribute at least their weights.
+This gives the two lower bounds; the upper bounds follow from the
+rooted trees $\{x\}\cup E_P(x)$.
+
+If $\cH(a)\cap\cH(s)=\emptyset$ and $a$ meets $R_s$, orient
+$R_s$ so a chosen first contact from $w_s$ occurs before $u_s$
+(if the only contact is $u_s$, interchange the portal names).
+Take the induced path from $a$ through that first contact back
+to $w_s$. Its interior is $P$-free. Adjoin $E_P(a)$ and a
+single vertex $p\in N_P(w_s)$. The resulting set induces a
+tree of order at least $2+4+1=7$: $a$ misses the component of
+$p$, $w_s$ misses all supports of $a$, and the interior misses
+$P$. The first-contact choice excludes root chords.
+This is impossible. Thus disjoint supports force $a$ to miss
+$R_s$ entirely; Lemma~\ref{lem:f-cohesion}(a) would then give
+$d_s\ge|V(R_s)|+1\ge3$, also impossible.
+
+For the reaches-both bound write $w=w_s$, $u=u_s$,
+$I_1=\cH(a)\cap\cH(w)$, $I_2=\cH(a)\cap\cH(u)$,
+and $C_a=I_1\cap I_2$.
+Initially consider a two-root tree for each of the root pairs
+$(a,w)$ and $(a,u)$. In the first use forests of weight at least
+$4-\operatorname{wt}(I_1)$ at $a$ and at least
+$\operatorname{wt}(\cH(w))-\operatorname{wt}(I_1)+c_o$ at $w$ on their exclusive supports;
+in the second use weights $4-\operatorname{wt}(I_2)$ and
+$\operatorname{wt}(\cH(u))-\operatorname{wt}(I_2)+c_o$ on the corresponding exclusive supports.
+The extra $c_o$ at each portal is supplied by its proper masks
+in common cliques missed by $a$. For every $H\in C_a$, use
+the two forests of Lemma~\ref{lem:f-split} on the masks
+$N_H(a),N_H(w),N_H(u)$. Their total order is at least $\omega(H)$.
+If both root edges exist, these prescriptions give two induced
+trees on those edges. The vertex sets consist exactly of their
+root pair and the listed exclusive and split forests.
+Each component has one attachment edge; supports are
+anticomplete. Summing orders gives
+\[
+4+8+(3-d_s)+\operatorname{wt}(C_o)-2\gamma+2c_o\le10,
+\]
+which is the required inequality. We verify that replacing a
+missing root edge by a shortest bridge causes no loss in this
+sum at connectivity three.
+
+Suppose exactly one edge is absent, named $au$.
+Since $a$ reaches $u$, $I_2\ne\emptyset$.
+If $I_2\setminus C_a$ contains $H_2$, replace the missing edge
+by a shortest $a$--$u$ path with interior in $H_2$.
+In that tree $H_2$ is a shared support already omitted, so this
+adds at least one vertex without deleting any of its selected
+forests. The other tree's choices are unaffected.
+Otherwise $I_2\subseteq C_a$. Choose $H_0\in C_a$ of minimum
+weight, use a shortest bridge $B_2\subseteq H_0$ for the
+second tree, and omit the two split forests of $H_0$.
+In the first tree we can retain a pair forest in $H_0$ with
+order $h_1$ satisfying $h_1+|B_2|\ge2$:
+if $N_{H_0}(a)\cap N_{H_0}(u)$ contains $p$, take
+$B_2=\{p\}$ and the first forest $\{p\}$. This is valid for
+$(a,w)$ because $p$ misses $w$ by disjoint portal masks.
+If those two masks are disjoint, every shortest bridge has at
+least two vertices, and the first forest may be empty.
+Thus there is no loss when $\omega(H_0)\le2$.
+If $\omega(H_0)=3$, the interval union weight at most three
+forces $\cH(s)=\{H_0\}$, $d_s=0$, and $C_o=\emptyset$;
+Lemma~\ref{lem:f-cohesion}(a) already gives exactly the required
+unboosted inequality. This also covers the case with exactly
+$aw$ absent by exchanging the portal names throughout.
+
+Suppose both edges are absent. If both
+$I_1\setminus C_a$ and $I_2\setminus C_a$ are nonempty, choose
+a bridge in each; these distinct shared supports are already
+omitted in their respective trees, so the sum only increases.
+If precisely one is nonempty, name it $I_1\setminus C_a$ and
+choose its bridge $B_1$. For the other root pair choose a bridge
+$B_2$ in $H_0\in C_a$ and retain the compatible first pair
+forest of order $h_1$ just constructed. Now
+$|B_1|+|B_2|+h_1\ge3\ge\omega(H_0)$, since every component
+has tree order at most five. This replaces the lost split
+contribution without loss. The other choice of the unique
+nonempty difference is obtained by exchanging the portal names.
+Finally, if both differences are empty, then
+$I_1=I_2=C_a\ne\emptyset$. Choose $H_0\in C_a$ of minimum
+weight and use a shortest bridge in $H_0$ for each root pair.
+Their total order is at least two, replacing the split
+contribution if $\omega(H_0)\le2$. If its weight is three,
+again $C_o=\emptyset$ and Lemma~\ref{lem:f-cohesion}(a) applies.
+
+In every bridge construction, the tree's vertex set is its
+shortest root-to-root path together with the listed exclusive
+forests and the retained split forests in the other components.
+Shortestness excludes all bridge chords and unwanted root
+contacts. The bridge component is omitted from forests in that
+tree, and other components are anticomplete to it. In the one
+case retaining a vertex $p$ in the opposite tree, its single
+attachment was checked explicitly. The two trees are separate
+constructions and may reuse vertices; only their orders are
+summed. The four edge patterns and the stated support-difference
+subcases exhaust all reaches-both possibilities.
+
+If $a$ fails to reach $u_s$, its rooted tree of order five is
+anticomplete to $\{u_s\}\cup E_P(u_s)$: there is no root edge,
+no common support, and no wrong-root contact. Separation gives
+$3+\lceil(1+F(u_s))/2\rceil+1\le5$, hence $F(u_s)\le1$.
+This proves the missed-portal bound.
+A common clique contributes at least two to the missed portal's
+budget, and a common nonclique contributes weight at least two.
+Both contradict its bound one. This proves the final assertion.
+\end{proof}

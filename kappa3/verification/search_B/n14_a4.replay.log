@@ -1,0 +1,1 @@
+{"prefix": "n14_a4", "solver": "cadical195", "result": "UNSAT", "seconds": 49.8772885, "proof_lines": 1646792, "stats": {"restarts": 22202, "conflicts": 533537, "decisions": 890895, "propagations": 406355758}}

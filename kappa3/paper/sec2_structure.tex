@@ -1,0 +1,780 @@
+\section{A shortfall in the component weights}\label{s:section}\label{sec:structure}
+
+We first double count weighted interval incidences and show that some
+endpoint component has more runs than its weight. We then use minimum
+order to classify every boundary portal with a nontrivial attachment to
+$D$. Until that final subsection, $G$ is any counterexample, with the
+notation of Section~\ref{sec:foundations}.
+
+\subsection{The incidence identities}
+Lemma~\ref{lem:f-inv} gives $m=\sum_j b_j-1$ intervals.
+Since $\Sall$ separates each $H_j$ from $D$, connectivity three gives
+at least three distinct neighbours in $\Sall$ for each of these sets.
+Lemmas~\ref{lem:f-comp} and~\ref{lem:f-pair} bound singleton-interval
+weight by four and Type-2 interval weight by three, respectively.
+
+Identify singleton intervals with their vertices and put
+\begin{gather*}
+ A=\{v:|J_v|=1,\ \operatorname{wt}(\cH(v))=4\},\qquad a=|A|,\\
+ B_1=\{v:|J_v|=1\}\setminus A,\qquad B_2=\{s:|J_s|\geq2\}.
+\end{gather*}
+Here $|J|$ denotes its number of vertices. Using the Type-2 deficits $d_s$ from Lemma~\ref{lem:f-pair}, put
+\[
+ e_v=3-\operatorname{wt}(\cH(v))\quad(v\in B_1),\qquad
+ D_{\rm low}=\sum_{B_1}e_v+\sum_{B_2}d_s.
+\]
+Thus $0\leq e_v,d_s\leq2$.  A singleton in $B_1$ is full when $e_v=0$ and low otherwise.
+
+Write $\omega_j=\omega(H_j)$ and define
+\begin{gather*}
+ n_j=|N(H_j)\cap\Sall|=3+\sigma_j,\qquad
+ r_j=|\{s\in B_2:H_j\in\mathcal C_s\}|,\\
+ d_{\rm int}(H_j)=n_j-r_j,\qquad
+ \Phi_j=\omega_jd_{\rm int}(H_j)-3b_j.
+\end{gather*}
+Each common Type-2 occurrence contributes two portal incidences but
+only one interval incidence.  Therefore $d_{\rm int}(H_j)$ is exactly
+the number of intervals meeting $H_j$.  All incidence counts here count
+pairs $(x,H_j)$, not graph edges.  Double counting gives
+\[
+ \sum_j\omega_jd_{\rm int}(H_j)=3m+a-D_{\rm low},
+ \qquad
+ 3+\sum_j\Phi_j+D_{\rm low}=a.\tag{GEN-ID}\label{s:genid}
+\]
+Let $\mathcal P_{\rm eq}=\{H_j:b_j=\omega_j\}$ and
+$\mathcal P_{\rm gt}=\{H_j:b_j<\omega_j\}$. Put
+\[
+ \nu_s=\operatorname{wt}(\mathcal C_s\cap\mathcal P_{\rm eq})-d_s,
+ \quad B_2^+=\{s:\nu_s>0\},\quad N^+=\sum_{s\in B_2^+}\nu_s,
+ \quad\Delta=\sum_{B_1}e_v+\sum_{s\in B_2\setminus B_2^+}(-\nu_s).
+\]
+Since $\Phi_j=\omega_j\sigma_j-\omega_jr_j$ when $b_j=\omega_j$,
+\eqref{s:genid} is equivalently
+\begin{equation}\label{s:netid}
+ 3+\sum_{H_j\notin\mathcal P_{\rm eq}}\Phi_j
+   +\sum_{H_j\in\mathcal P_{\rm eq}}\omega_j\sigma_j+\Delta
+   =a+N^+.
+\end{equation}
+This identity is valid even when some $b_j>\omega_j$; such components
+remain in the first sum.  For later incidence calculations define
+$\psi_j(t)=0$ if $H_j\notin\cH(t)$, and otherwise define it to be
+$\omega_j$, except that a common occurrence in a Type-2 interval has
+$\psi_j(t)=2\omega_j$ if $H_j\in\mathcal P_{\rm eq}$.
+Then $\sum_t\psi_j(t)-3b_j$ equals $\omega_j\sigma_j$ for an equality
+component and $\Phi_j$ for every other component.
+
+Assume for the moment that $b_j\leq\omega_j$ for every $j$.
+Since $n_j\geq\max(3,2r_j)$, the three possible strict-excess classes
+satisfy
+\begin{align*}
+ (b_j,\omega_j)=(1,2)&:\quad
+ \Phi_j\geq\max(3-2r_j,2r_j-3)\geq1,\\
+ (b_j,\omega_j)=(1,3)&:\quad
+ \Phi_j\geq\max(6-3r_j,3r_j-3)\geq3,\\
+ (b_j,\omega_j)=(2,3)&:\quad
+ \Phi_j\geq\max(3-3r_j,3r_j-6)\geq0.
+\end{align*}
+The last inequality uses integrality of $r_j$; its minimum is zero at
+$r_j=1,2$.  Thus
+\begin{equation}\label{s:surplus}
+ E:=\sum_{\mathcal P_{\rm gt}}\Phi_j+
+       \sum_{\mathcal P_{\rm eq}}\omega_j\sigma_j\geq0,
+ \qquad 3+E+\Delta=a+N^+.
+\end{equation}
+
+Fix $u\in A$ and set
+$\Omega=\sum_{H_j\in\cH(u)}(\omega_j-b_j)$.
+The bounds $F(u)\leq4=\operatorname{wt}(\cH(u))$ force
+$f_H(u)=\omega(H)$ for every $H\in\cH(u)$, and
+$\sum_{H_j\in\cH(u)}b_j=4-\Omega$.
+Expanding
+$S=2\sum_{H_j\in\cH(u)}\omega_jd_{\rm int}(H_j)-8$
+first by intervals and then using \eqref{s:genid} gives
+\[
+ S=10-6\Omega+2a-2D_{\rm low}
+       -2\sum_{H_j\notin\cH(u)}\Phi_j.
+\]
+The strict-excess terms are nonnegative. The equality terms satisfy
+$-\sum_{H_j\notin\cH(u)}\Phi_j
+ \leq\sum_{s\in B_2}\operatorname{wt}
+ ((\mathcal C_s\cap\mathcal P_{\rm eq})\setminus\cH(u))$.
+Moving these terms and subtracting $2(a-1)$ proves
+\begin{align}
+ &\sum_{v\in A\setminus\{u\}}
+       \bigl(2\operatorname{wt}(\cH(u)\cap\cH(v))-2\bigr)
+   +\sum_{v\in B_1}
+       \bigl(2\operatorname{wt}(\cH(u)\cap\cH(v))+2e_v\bigr)
+       +\sum_{s\in B_2}\operatorname{cost}_u(s)
+       \leq12-6\Omega,\tag{GEN-ROW}\label{s:genrow}\\[-2pt]
+ &\operatorname{cost}_u(s)=
+ 2\operatorname{wt}(\cH(u)\cap\cH(s))+2d_s
+ -2\operatorname{wt}((\mathcal C_s\cap\mathcal P_{\rm eq})
+                          \setminus\cH(u)).\notag
+\end{align}
+
+\begin{proposition}[Common noncliques meet every saturated support]\label{s:offroot}
+For $u\in A$, a nonclique common component of a Type-2 interval cannot
+belong to $\mathcal P_{\rm eq}\setminus\cH(u)$.
+\end{proposition}
+\begin{proof}
+Suppose $H$ is such a component.  By Lemma~\ref{lem:f-mask}(a), one
+portal $x$ has $f_H(x)\geq\omega(H)+1$.
+If $\omega(H)=3$, the pair weight budget leaves no other component.
+The root trees at $u,x$ have orders at least five and five.
+Lemma~\ref{lem:f-cohesion} requires positive common support, although
+there is none.  If $\omega(H)=2$, there is at most one additional
+clique $K$ in the interval support.  Put $g=f_K(x)$, with $g=0$ if it
+is absent.  The trees have orders at least five and four; their
+separation threshold is $3+2+1=6$.  Cohesion requires overlap at least
+$4+(3+g)-3=4+g$, whereas the only possible common component $K$
+contributes at most $f_K(u)+f_K(x)=1+g$.  Both cases are impossible.
+\end{proof}
+
+\begin{theorem}[Component-weight shortfall]\label{thm:s-shortfall}
+For every counterexample $G$ with $\kappa(G)=3$ and $\tree(G)\leq5$,
+and every minimum-cycle factor and associated closure as above, some
+component $H_j$ satisfies $b_j>\omega(H_j)$.
+\end{theorem}
+\begin{proof}
+Suppose instead that $b_j\leq\omega_j$ for every $j$.
+
+\emph{Exclusion of weight three.}
+Suppose $\omega(H_1)=3$, and fix an induced five-vertex tree $T_1$ in
+$H_1$.  By Lemma~\ref{lem:f-sep}, no induced tree of order at least
+four can be anticomplete to $H_1$: the resulting order would be at least
+$3+2+1=6$.  Every other component therefore has tree number at most
+three and has $b_j=1$ by Lemma~\ref{lem:f-join}.
+Every vertex in $A$, and every full singleton, meets $H_1$; otherwise
+its root tree supplies the forbidden anticomplete tree.  A full
+singleton meets only $H_1$.
+
+A Type-2 interval meeting $H_1$ must meet it at both portals and meet
+no other component.  Indeed an exclusive occurrence leaves the other
+portal requiring another positive weight, contrary to the pair bound
+three.  The sum of its two $H_1$ forest values is at least seven by
+Lemma~\ref{lem:f-mask}(a), so one value is four.  That portal has no
+$P$-free neighbour by Lemma~\ref{lem:f-full}; the interval supplies at
+most one neighbour of $\Dout$.  Let $c$ count these intervals.
+A Type-2 interval missing $H_1$ has weight at most one, since its
+pair tree otherwise has at least four vertices and misses $H_1$.
+It consequently has one common clique $K$ and deficit two.
+If its portal $x$ met $d\in\Dout$, choose
+$p\in N_K(x)$ and $q\in K\setminus N_K(x)$.
+Then $(d,x,p,q)$ is induced: $\Dout$ misses $P$, $xq$ is absent,
+and $pq$ is a clique edge.  This four-tree misses $H_1$, a
+contradiction.  Such an interval has net $-1$ and no $\Dout$-hit.
+A low singleton of weight two meeting $d\in\Dout$ gives the
+forbidden tree $\{d,v\}\cup E_P(v)$ of order at least four;
+its only extra edge is $dv$ because $\Dout$ misses $P$.
+Thus only low singletons of weight one can meet $\Dout$.
+
+Let $f$ be the number of full singletons and $l$ the number of
+weight-one singletons.  The boundary of $H_1$ and that of $\Dout$ give
+\[
+ a+f+2c\geq3,\qquad f+c+l\geq3.
+\]
+For every other component the surplus in \eqref{s:netid} is
+nonnegative (it is $\sigma_j$ for a clique, not necessarily $\Phi_j$).
+If $b_1=3$, its surplus is $3(a+f+2c-3)$ and the total positive
+net is $3c$.  If $b_1=1$ or $2$, its term is
+$3(a+f+c-b_1)$ and there is no positive net.
+In either case \eqref{s:netid} yields
+\[
+ 2a+3f+3c+2l\leq3b_1-3\leq6.
+\]
+Subtracting twice $f+c+l\geq3$ gives $2a+f+c\leq0$, contradicting
+$a+f+2c\geq3$.  Hence the only component classes are
+$(b,\omega)=(1,1),(1,2),(2,2)$.
+
+We next list all positive-net intervals.  In the table $K,K',K''$
+are distinct clique components, $H$ has weight two, and in the first
+two rows $b(H)=2$.  Exclusive supports are listed in portal order;
+interchanging the portals is permitted.
+\[
+\begin{array}{c|c|c|c|c|c}
+ \text{type}&\mathcal C_s&(\mathcal A_s,\mathcal B_s)&d_s&\nu_s&
+ |W_s\cap N(\Dout)|\text{ at most}\\ \hline
+ S_0&\{H\}&(\{K\},\varnothing)&0&2&0\\
+ S_1&\{H\}&(\varnothing,\varnothing)&1&1&2\\
+ \alpha&\{K,K'\}&(\varnothing,\varnothing)&1&1&0\\
+ \delta_{\rm nc}&\{K\}&(\{H\},\varnothing)&0&1&0\\
+ \delta_{\rm cl}&\{K\}&(\{K',K''\},\varnothing)&0&1&0\\
+ \beta&\{K\}&(\{K'\},\{K''\})&0&1&0
+\end{array}
+\]
+Here is the exhaustiveness check.  A common weight-two component and
+a common clique require total forest value at least $5+4=9>8$.
+Two common weight-two components exceed the pair weight bound.
+Three common cliques require forest value six at either portal.
+A common weight-two component alone gives positive credit only when
+$b=2$, and its union weight is two or three, giving $S_1,S_0$.
+A common contiguous nonclique earns no credit.  Two common cliques
+leave no possible extra component, since either portal already has
+forest value four.  One common clique gives positive net only with
+union weight three; the extra weight two is either a nonclique,
+two cliques at one portal, or one clique at each portal.
+Without common equality components the net is nonpositive.
+A deficit-two interval has one common clique and net $-1$.
+This proves the list.  Full positive intervals miss $\Dout$ by
+Lemmas~\ref{lem:f-full} and \ref{lem:f-z2}: both portals would have
+forest value at most two if the interval met $\Dout$, inconsistent
+with their common and exclusive forest budgets.  An $\alpha$ interval
+has value four at both portals and also misses $\Dout$.
+
+\emph{The case $a\geq1$.}
+Fix $u\in A$.  Use the notion of reaching a portal from Lemma~\ref{lem:f-boost}.
+Proposition~\ref{s:offroot} removes all common equality noncliques
+off $\cH(u)$.  The reaches-one bound of Lemma~\ref{lem:f-boost}
+gives, after orienting the portals,
+\[
+\operatorname{wt}(\mathcal B_s)+\operatorname{wt}(\mathcal C_s)
++c_{\rm cl}(s)\leq1.
+\]
+Thus such an interval has no common component at all.
+The same lemma excludes intervals with support disjoint from $\cH(u)$.
+For reached-both intervals, the boosted bound and integrality in
+Lemma~\ref{lem:f-boost} give row costs at least six for $d_s=0,1$
+and at least four for $d_s=2$.
+The remaining common-free intervals obey these same bounds by
+Lemma~\ref{lem:f-cohesion}, whose shared-support premise has just
+been checked.  Singleton full and low intervals have costs at least
+four and two; a second vertex of $A$ has cost at least four by
+Lemma~\ref{lem:f-wp}.  For a full singleton $v\in B_1$, its term in \eqref{s:genrow} is
+$2\operatorname{wt}(\cH(u)\cap\cH(v))$.
+We have $F(u)=4$, $F(v)\geq3$, and the threshold in
+Lemma~\ref{lem:f-cohesion}(b) is at least $3+2+1=6>5$.
+Thus $uv$ is an edge or the supports intersect, and the overlap
+inequality of that lemma applies. If the supports were disjoint,
+it would give $0\geq F(u)+F(v)-3\geq4$, a contradiction.
+If their intersection had weight one, it would consist of a single
+clique $K$. Saturation at $u$ gives $f_K(u)=1$, while the other
+components met by $v$ have total weight two, so
+$F(v)\geq f_K(v)+2$ by Lemma~\ref{lem:f-comp}.
+Lemma~\ref{lem:f-cohesion}(b) would then give
+\[
+ 1+f_K(v)\geq F(u)+F(v)-3+\mathbf1_{uv\notin E(G)}
+ \geq f_K(v)+3,
+\]
+a contradiction. Hence
+$\operatorname{wt}(\cH(u)\cap\cH(v))\geq2$, as required.
+These uses are for arbitrary components of weight at most two, as in
+the stated scope of Lemma~\ref{lem:f-boost}.
+
+Let $s_i$ count intervals of type $S_i$, let $f_0$ count full Type-2
+intervals other than $S_0$, let $g_0$ count deficit-one intervals other
+than $S_1$, and let $g_2$ count deficit-two intervals.  Let $b_f,b_l$
+count full and low singletons in $B_1$.  Finally let $h_0\leq f_0$
+and $h_1\leq g_0$ count those intervals which meet $\Dout$.
+These are subsets of the counts, not additional intervals.
+Dividing \eqref{s:genrow} by two gives
+\begin{equation}\label{s:halfrow}
+ 2(a-1)+3(s_0+s_1)+3(f_0+g_0)+2(g_2+b_f)+b_l\leq6.
+\end{equation}
+The positive-net list and \eqref{s:surplus} give
+\begin{equation}\label{s:netbound}
+ 3+E\leq a+2s_0+s_1+f_0-h_0+g_0-h_1-g_2-b_l,
+\end{equation}
+and the boundary capacity is
+\begin{equation}\label{s:hitbound}
+ 3\leq |N(\Dout)|\leq2s_1+2h_0+2h_1+2g_2+b_f+b_l.
+\end{equation}
+In particular $s_0+s_1\leq2$.
+
+If $s_0+s_1=0$, subtract twice \eqref{s:netbound}, with $E$ omitted,
+minus two, from \eqref{s:halfrow}.  This yields
+\[
+ f_0+2h_0+g_0+2h_1+4g_2+2b_f+3b_l\leq2.
+\]
+Its left side dominates the right side of \eqref{s:hitbound}, a
+contradiction.
+
+If $s_0+s_1=2$, \eqref{s:halfrow} forces $a=1$ and all other
+counts to vanish.  If the intervals share their common component
+$H$, it has at least five portal neighbours (including $u$), so
+$E\geq2\sigma_H\geq4$, whereas
+$3+E\leq1+2s_0+s_1\leq5$.
+If one interval is $S_0$, its row cost forces its extra clique into
+$\cH(u)$ as well as its common nonclique.  The weight-four support
+of $u$ cannot then contain two distinct weight-two components.
+The only remaining possibility consists of two $S_1$ intervals on
+distinct components $H,H'$.  Both intervals meet $\Dout$ by
+\eqref{s:hitbound}.  Choose hitting portals $x,y$, one from each.
+If $xy$ is an edge, $\{x,y\}\cup E_H(x)\cup E_{H'}(y)$ is an induced
+tree of order at least six.  If it is absent, let $B$ be a shortest
+$x$--$y$ path with interior in $\Dout$; then
+$V(B)\cup E_H(x)\cup E_{H'}(y)$ is an induced tree of order at least
+seven.  In both sets the roots miss the opposite component, the
+forests are anticomplete, and $\Dout$ misses $P$; shortestness
+excludes all other path edges in the second set.
+
+It remains that $s_0+s_1=1$.  The unused row budget is at most three,
+so $a\leq2$.  Let $H$ be the common nonclique.
+Every vertex of $A$ and every full Type-2 interval meets $H$:
+their required overlap with $\cH(u)$ has weight at least three,
+whereas $\operatorname{wt}(\cH(u)\setminus\{H\})=2$.
+Consequently
+$E\geq2\sigma_H\geq\max(0,2a+4+2f_0-6)$.
+At $a=2$ the unused budget is at most one, and
+\eqref{s:netbound} would give $5\leq2+2s_0+s_1-b_l\leq4$.
+At $a=1,s_0=1$, three hits within the remaining budget three require
+$g_2=b_l=1$ or $b_l=3$: an item of cost three gives at most two hits,
+a full singleton of cost two gives only one, and low singletons cost
+one each.  These two possibilities violate \eqref{s:netbound}.
+At $a=1,s_1=1$, that inequality requires
+$f_0-h_0+g_0-h_1\geq1$.  This consumes all three remaining units,
+and is a nonhitting interval, leaving only the two $S_1$ portals for
+$N(\Dout)$.  This contradicts \eqref{s:hitbound} and exhausts $a\geq1$.
+
+\emph{The case $a=0$.}
+Now
+\begin{equation}\label{s:zeroa}
+ 3+E+\Delta=N^+\geq3.
+\end{equation}
+We specify the induced-tree constructions used in the comparisons.
+If a root $\xi$ supported on $H$ meets $R_s$, where the interval misses
+$H$, take a shortest path $B$ from $\xi$ to either portal in
+$G[\{\xi\}\cup V(R_s)]$, stopping at its first portal $x$.
+Then
+\begin{equation}\label{s:connector}
+ V(B)\cup E_H(\xi)\cup E_P(x)
+\end{equation}
+is induced and is a tree.  Its interior misses $P$; shortestness
+excludes path chords; the roots miss the wrong forests, and different
+components have no cross edges.  Here the forest retained at $x$
+lies on components missed by $\xi$: if the supports are shared, omit
+every shared component from the attached forests, so that
+$E_P(x)$ is retained in full only when its entire support is missed
+by $\xi$.  A shortest bridge through
+one shared clique can replace a missing root edge.  Its internal
+vertices are in that clique and have no edges to the retained forests.
+Disjoint masks make a clique vertex meet at most one portal of a
+single interval.  Choosing a shortest bridge between the two root
+sets excludes additional root contacts.  These observations also
+justify the following full-interval versions: with one root-to-portal
+edge, name the portals so that the edge is $\xi w_s$ and use the
+induced path $(\xi,w_s,u_s)$, and with two use the separate
+root pairs $(\xi,w_s)$ and $(\xi,u_s)$ in
+Lemma~\ref{lem:f-cohesion}, not their triangle.
+
+First suppose there is an $S_0$ interval, with portals $w_0,u_0$,
+common component $H$, and extra clique $K$ at $w_0$.
+The portals are adjacent by Lemma~\ref{lem:f-full}.
+Consider a positive interval $s$ missing $H$.
+We first exclude $\delta_{\rm nc}$ or $\delta_{\rm cl}$ with common
+clique $K$.  Its high portal $y$ has $F(y)=4$ and $f_K(y)=2$.
+Write $h=f_H(w_0)\geq2$ and $g=f_K(w_0)\geq1$.
+The supports of $w_0,y$ intersect only in $K$.
+Their root trees have orders at least four and five, so cohesion
+requires overlap at least $h+g+4-3=h+g+1$, while the available overlap
+is $g+2$, a contradiction.  After this exclusion every portal $x$
+of a remaining positive interval meeting $K$ has $F(x)\geq3$ and
+hence has forest value at least one outside $K$.
+
+The portal $u_0$ has no edge to $R_s$: \eqref{s:connector} would have
+order at least $2+2+2=6$.  The portal $w_0$ also has no edge to $R_s$.
+Indeed take the shortest $w_0$--portal path $B$, ending at $x$.
+If $K\notin\cH(x)$, use
+$V(B)\cup E_H(w_0)\cup E_P(x)$, of order at least $2+2+2$.
+If $K\in\cH(x)$ and $|V(B)|\geq3$, omit $K$ from $E_P(x)$;
+the resulting set has order at least $3+2+1$.
+If $B=(w_0,x)$ and $K\in\cH(x)$, use
+\[
+ \{u_0,w_0,x\}\cup E_H(w_0,u_0)
+       \cup\!\bigcup_{M\in\cH(x)\setminus\{K\}}E_M(x).
+\]
+Its order is at least $3+2+1$.  The backbone is induced because
+$u_0x$ has already been excluded; the $H$ forest is pair-attached to
+$u_0w_0$, $x$ misses $H$, both old portals miss the other retained
+components, and interiors miss $P$.  These checks account for all
+extra pairs in all three constructions.
+
+Thus $\{w_0,u_0\}$ is anticomplete to $V(R_s)$.  If $K$ is shared, join the two portal
+sets through a shortest bridge in $K$, retain both interval paths,
+and attach $E_H(w_0,u_0)$, omitting $K$ elsewhere.  The vertex set has
+at least the four portals, one bridge vertex and two $H$ vertices.
+The bridge has only one contact in each portal pair by disjoint masks
+and shortestness; the paths have no cross edges and their interiors
+miss $P$.  This is an induced tree of order at least seven.
+If no component is shared, the pair trees of the two intervals have
+orders at least five and four and are anticomplete; separation gives
+six.  Therefore every positive interval meets $H$ and contributes
+$\psi_H(s)\geq2\nu_s$.
+It follows that $2\sigma_H\geq2N^+-6$.
+Equation~\eqref{s:zeroa} forces $N^+=3$, $E=\Delta=0$.
+Equality allows exactly one $S_0$ and one $\delta_{\rm nc}$ on $H$:
+an $S_1$ contributes four rather than twice its unit net, and every
+other positive type has been excluded.  The three neighbours of $H$
+are exhausted by these intervals, which both miss $\Dout$.
+Let $K'$ be the common clique of the $\delta_{\rm nc}$ interval and
+$y$ its high portal, supported on $H,K'$ with $F(y)=4$.
+Every $x\in N(\Dout)$ must meet this support.  Otherwise, for
+$d\in N(x)\cap\Dout$, an edge $yx$ gives the induced tree
+$\{y,x,d\}\cup E_P(y)$ of order seven; if $yx$ is absent, the
+five-tree at $y$ and $\{x,d\}\cup E_P(x)$ are anticomplete and
+separation gives six.  Here $y$ misses $\Dout$ by saturation,
+$\Dout$ misses $P$, and the assumed support disjointness excludes all
+other pairs.  Since $H$ is saturated, every such $x$ meets $K'$.
+At least two additional intervals are needed for three distinct
+hitting portals.  Each supplies a new neighbour to $K'$, which
+already has the two portals of its positive interval.  This
+contradicts $\sigma_{K'}=0$.
+
+Next suppose $S_1$ occurs and some positive interval is not $S_1$.
+For an $S_1$ interval with common component $H$,
+Lemma~\ref{lem:f-mask}(a) gives a portal $w$ with $f_H(w)\geq3$.
+Its support is exactly $\{H\}$, so
+$T_w:=\{w\}\cup E_H(w)$ is an induced tree of order at least four.
+Suppose a non-$S_1$ positive interval $s$ misses $H$.
+If $w$ meets $R_s$, take a shortest path $B$ from $w$ to the
+portal set in $G[\{w\}\cup V(R_s)]$, ending at its first portal $x$.
+The set $V(B)\cup E_H(w)\cup E_P(x)$ induces a tree:
+shortestness excludes backbone chords, its interior misses $P$,
+the roots miss the opposite forests, and the forests lie in distinct
+components of $G[P]$. Every portal of a remaining non-$S_1$
+positive type has $F(x)\geq2$, so its order is at least $2+3+2=7$.
+Thus $w$ misses $R_s$.
+If $s$ has type $\alpha$, choose either portal $w_s$.
+Its two common clique masks are nonempty and proper, so
+Lemma~\ref{lem:f-comp} gives $F(w_s)=2+2=4$.
+Use the five-vertex root tree $T_s=\{w_s\}\cup E_P(w_s)$.
+Otherwise $s$ has type $\delta_{\rm nc}$, $\delta_{\rm cl}$ or
+$\beta$, since $S_0$ has already been excluded. Its support has
+weight three, so Lemma~\ref{lem:f-pair} supplies the induced tree
+\[
+ T_s=V(R_s)\cup\bigcup_{M\in\cH(s)}E_M(w_s,u_s)
+\]
+of order at least $2+3=5$.
+In either case $T_s$ is anticomplete to $T_w$: $w$ misses its
+backbone and all its forest supports; its portals miss $H$;
+its interval-interior vertices miss $P$; and its forests lie in
+$P$-components different from $H$.
+Lemma~\ref{lem:f-sep} therefore gives an induced tree of order
+at least $\lceil4/2\rceil+\lceil5/2\rceil+1=6$, a contradiction.  Thus every non-$S_1$ positive
+interval meets each $S_1$ component.  Since $S_0$ is gone, it must be
+$\delta_{\rm nc}$, with a single nonclique component.  All $S_1$
+intervals and all these $\delta_{\rm nc}$ intervals therefore use
+the same $H$.  If $b_S$ counts the $S_1$ intervals,
+\[
+ 2\sigma_H\geq4b_S+2(N^+-b_S)-6,
+ \qquad N^++\Delta+2b_S\leq3,
+\]
+contrary to $N^+\geq3$ and $b_S\geq1$.
+
+If all positive intervals are $S_1$, let $k_i$ count them on each
+component that occurs, and let $h$ count the components with $k_i=1$.
+For $k_i\geq2$, $2\sigma_i\geq4k_i-6$.
+For $k_i=1$, the two path blocks of that component and its unique
+$S_1$ interval form one contiguous subpath.  These subpaths are
+disjoint.  At most two contain endpoints of $Q_0$; every other one
+has two distinct flanking intervals, providing two further portal
+neighbours in addition to its common pair.  Hence its surplus is at
+least two.  Equation~\eqref{s:zeroa} now gives
+\[
+ 3+\Delta\leq\sum_{k_i\geq2}(6-3k_i)
+          +h-2\max(0,h-2)\leq2.
+\]
+Each summand in the first sum is nonpositive, and the last expression
+in $h$ is at most two for every nonnegative integer $h$.
+
+It remains to exclude the four clique-common types.  Each now has
+net one; write $n=N^+=|B_2^+|\geq3$.
+We will count portal incidences into fixed cliques.  Each such clique
+has $b=\omega=1$ and contributes its excess over three incidences to
+$E$.  Unrelated exclusively met noncliques still contribute
+nonnegative surplus; no contiguity assertion about them is needed.
+
+For a $\delta_{\rm nc}$ anchor choose its high root $\xi$, with forest
+values two on its common clique $K$ and its nonclique $H$.
+Against any other high root of value four, cohesion requires overlap
+at least five.  One shared component supplies at most four, so both
+$H,K$ must be shared.  This excludes $\alpha,\delta_{\rm cl}$ and
+forces the common clique of another $\delta_{\rm nc}$ to be $K$.
+Against either portal $x$ of a $\beta$ interval, the root-tree orders
+are at least five and four, so cohesion applies even if the roots
+are nonadjacent.  The only possible shared component is $K$; thus
+each portal must meet $K$, making it the common clique of that
+interval.  All $n$ intervals supply two neighbours of $K$, whence
+$E\geq\sigma_K\geq2n-3$.  Equation~\eqref{s:zeroa} would imply
+$3+(2n-3)\leq n$, impossible.
+
+For an $\alpha$ anchor its high root has forest value two on each
+of two cliques $K_1,K_2$.  Another high root must share at least two
+components, by the same overlap-five bound.  Each portal of a
+$\beta$ interval must share at least one component with the anchor,
+by cohesion at root-tree orders five and four.  Thus every other
+positive interval supplies at least two incidences into
+$\{K_1,K_2\}$, and the anchor supplies four.
+Consequently $E\geq2n-4$, giving $3+(2n-4)\leq n$, again impossible.
+
+For a $\delta_{\rm cl}$ anchor let its common clique be $K_3$ and
+its exclusive cliques $K_1,K_2$.  Its high root $\xi$ has respective
+forest values $2,1,1$.  Another $\delta_{\rm cl}$ high root must
+share at least two components with $\xi$.  It therefore supplies at
+least two incidences into $\mathcal L=\{K_1,K_2,K_3\}$.
+If exactly two are supplied, both are exclusive occurrences: a
+shared common clique alone gives overlap at most four, and a shared
+common clique together with another occurrence gives at least three
+incidences.  The overlap-five inequality then forces one of the two
+exclusive occurrences to be $K_3$.
+For a $\beta$ portal $x$, write $F(x)=3+\eta_x$,
+$\eta_x\in\{0,1\}$.  Cohesion requires overlap at least $4+\eta_x$.
+If only one support component is shared, it cannot be its exclusive
+clique: that would contribute at most $2+(1+\eta_x)<4+\eta_x$.
+It must be its common clique and must be $K_3$.
+Thus a $\beta$ interval supplies at least two incidences; equality
+two forces common clique $K_3$.  If the common cliques differ, both
+support components of each portal must be in $\mathcal L$, giving
+four incidences.  In particular any $\beta$ interval supplying three
+incidences must meet $K_3$.
+
+We obtain $E\geq4+2(n-1)-9=2n-7$, so $n=3$ or $4$.
+If $n=4$, \eqref{s:zeroa} allows total surplus at most one.
+All three other contributions must equal two and therefore meet
+$K_3$, giving it at least $2+3=5$ neighbours, surplus at least two.
+If $n=3$, then $E=\Delta=0$ and each clique has exactly three
+portal neighbours.  The other contributions into $\mathcal L$ have
+sum at most five, and cannot both be two since both would meet
+$K_3$.  They are exactly three and two, say from $s_1,s_2$.
+The two-incidence interval cannot have common clique $K_3$;
+therefore it is $\delta_{\rm cl}$ with a new common clique $K_4$
+and, after exchanging $K_1,K_2$, exclusive support $\{K_2,K_3\}$.
+Now $K_3$ is saturated and is missed by $s_1$.
+The preceding comparison excludes $\beta$ for $s_1$.
+Its three incidences and cohesion with the high root of $s_2$ force
+common clique $K_1$ and exclusive support $\{K_2,K_4\}$:
+its common clique must lie in $\{K_1,K_2\}$, and $K_2$, which already has two neighbours, cannot receive two
+more incidences.
+All three neighbours of every one of $K_1,K_2,K_3,K_4$ are now
+among these three intervals.  Each clique has one path block.
+Contract these four blocks and the three intervals in the alternating
+path of blocks and intervals of $Q_0$.  No one of these seven nodes
+has an adjacent node outside this set: clique boundaries are
+exhausted, and the interval supports contain only these cliques.
+Since that alternating path is connected, these are all its nodes.
+All its portals miss $\Dout$, contradicting $|N(\Dout)|\geq3$.
+
+Finally all positive intervals are $\beta$.
+We record the local comparison needed in this last count, retaining
+partial masks on the exclusive cliques.  Let $s,t$ be distinct such
+intervals, and let $e$ count edges between their portal pairs.
+Each pair is an edge by Lemma~\ref{lem:f-full}.
+The conclusions are
+\begin{equation}\label{s:beta-comparison}
+ \begin{array}{c|c}
+ e&\text{incidences from }t\text{ into }\cH(s)\\ \hline
+ 0,1,2&4\quad(\cH(t)=\cH(s))\\
+ 3&\text{at least }3\\
+ 4&\text{at least }3\text{ unless the common cliques agree;
+ then at least }2.
+ \end{array}
+\end{equation}
+Here are the forest calculations behind the comparison.
+For zero cross edges, if a clique is shared, take a shortest bridge
+between the portal sets through that clique, retain the four portals,
+and attach pair forests in components occurring on only one side.
+The vertex set consists of the two portal edges, the bridge, and
+those forests.  It is induced by disjoint portal masks, shortestness,
+and the absence of cross-portal edges.  The bridge and four portals
+already have at least five vertices; if the supports differ an
+exclusive component adds a vertex, a contradiction.  If no clique
+is shared, the two five-vertex interval trees are anticomplete,
+contrary to separation.
+For one cross edge the four portals form an induced four-vertex
+path.  If the supports differ, their component differences contain
+at least two cliques; attaching their pair forests gives at least
+six vertices.  Wrong-root edges are absent by the component
+differences.
+
+For two cross edges sharing an endpoint, exchange the intervals
+if necessary and write $W_s=\{a,b\}$, $W_t=\{c,d\}$ with cross
+edges $ac,ad$.  Use the induced paths $(b,a,c)$ and $(b,a,d)$.
+For two disjoint cross edges, label them $ac,bd$ and use
+$(b,a,c)$ and $(a,b,d)$.  In each case both portals of $s$ occur,
+and each portal of $t$ is an end of one of the paths.
+On such a path ending at $x\in W_t$, omit shared
+components from both sides, attach the pair forests of $s$ outside
+$\cH(x)$ and the forests of $x$ outside $\cH(s)$.
+Writing $r=|\cH(s)\cap\cH(x)|$, its order is at least
+\[
+ 3+(3-r)+3+\eta_x
+      -\sum_{H\in\cH(s)\cap\cH(x)}f_H(x).
+\]
+Thus
+\begin{equation}\label{s:beta-path}
+ r+\sum_{H\in\cH(s)\cap\cH(x)}f_H(x)\geq4+\eta_x.
+\end{equation}
+If $r\leq1$, the left side is at most three: an exclusive attachment
+has value $1+\eta_x\leq2$, and a common one has value two.
+Both components of $x$ must therefore lie in $\cH(s)$.
+Using both roots gives $\cH(t)=\cH(s)$.
+With three cross edges, the missing edge supplies such a path for
+one root on each side; it forces the other interval's common clique
+and at least one exclusive clique into the anchor support, giving
+at least three incidences.
+With four cross edges apply the adjacent-root cohesion inequality
+to all four root pairs.  If the common clique of $s$ were absent from $\cH(t)$, each
+root of $s$ would have to share its exclusive clique with each
+opposite root: the adjacent-root inequality forbids disjoint
+supports.  The two opposite roots have only their common clique
+in common.  Thus both distinct exclusive cliques of $s$ would
+equal the common clique of $t$, a contradiction.  Exchanging the
+intervals proves mutual inclusion of the common cliques.  This yields at least three incidences.
+If the common cliques agree, the common pair gives two incidences.
+Every tree used in \eqref{s:beta-path} has an induced three-vertex
+backbone, anticomplete forests on component differences, and exactly
+one edge per forest component to the backbone; these observations
+exclude every additional pair.  This proves
+\eqref{s:beta-comparison}.
+
+An anchor supplies four incidences into its three cliques; every
+other positive interval supplies at least two.  As above, $n=3$ or
+$4$.  At $n=4$, total surplus is at most one and each other
+contribution must be two.  By \eqref{s:beta-comparison} all four
+common cliques agree, giving eight neighbours and surplus five.
+At $n=3$, total surplus is zero, so no common clique is repeated.
+Each other interval then contributes at least three incidences to
+the anchor support, giving $4+3+3=10>9$.
+This final contradiction proves the theorem.
+\end{proof}
+
+\subsection{The structure of a minimum-order counterexample}
+Two distinct vertices are \emph{true twins} if they are adjacent and
+have the same neighbours outside their pair.
+
+\begin{lemma}[True-twin deletion]\label{s:twin-deletion}
+Suppose $G$ has minimum order among connected nontraceable graphs with
+$\kappa(G)=3$ and $\tree(G)\le5$. If $a,b$ are distinct true twins in $G$, then $G-a$ has connectivity
+two and a separating pair $S$. Every component of $(G-a)-S$ contains
+a vertex of $N_G(a)\setminus S$.
+\end{lemma}
+\begin{proof}
+Put $G'=G-a$. Deleting at most one further vertex removes at most two
+vertices of $G$, so $\kappa(G')\geq2$, and induced-subgraph
+monotonicity gives $\tree(G')\leq5$. Set $h=\kappa(G')$.
+Adding the true twin $a$ cannot lower connectivity: after deletion of
+fewer than $h$ vertices the old graph remains connected, and, if $a$
+survives, at least one of its $d_{G'}(b)+1\geq h+1$ neighbors
+survives. Thus $h\leq\kappa(G)=3$.
+If $h=3$, the smaller graph $G'$ satisfies the exact hypotheses of
+the theorem and has a Hamiltonian path by minimality. Insert $a$
+next to $b$: if $b$ is an end, extend at that end; if the path contains
+$(p,b,q)$, replace this segment by $(p,a,b,q)$. The new edges $pa,ab$
+exist by the true-twin property. This contradicts nontraceability.
+Hence $h=2$. The factor setup gives at least five vertices in $G$
+and at least four in $G'$, so $G'$ is not the exceptional complete
+graph of connectivity two; it has an actual separating pair $S$.
+If a component of $G'-S$ had no neighbor of $a$, it would remain a
+separate component of $G-S$, contrary to $\kappa(G)=3$.
+No traceability statement at connectivity two is used.
+\end{proof}
+
+\begin{theorem}[Boundary classification]\label{thm:s-lockdown}
+Suppose $G$ has minimum order among connected nontraceable graphs with
+$\kappa(G)=3$ exactly and $\tree(G)\leq5$.  For every minimum-cycle
+factor and associated closure the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item Every component $H_j$ has $\omega(H_j)\leq2$.
+\item Some component, denoted $H_1$, satisfies
+$b_1\geq3$, $\tree(H_1)=4$, $\alpha(H_1)\geq3$, and is not a
+nontrivial join.
+\item $X_2:=\{x\in N(\Dout):f_D(x)\geq2\}$ is nonempty.
+\item Every vertex $x\in X_2$ is a Type-2 portal and has exactly one
+of the following forms.  Either it meets $H_1$, in which case
+\[
+ f_D(x)=f_{H_1}(x)=F(x)=2,\qquad N(x)\cap P=A_1,
+\]
+where $A_1$ is the unique nonempty mask in $H_1$ of $f$-value two;
+there is at most one such portal.  Or it misses $H_1$, has
+$f_D(x)=2$ and $F(x)=1$, and is complete to exactly one
+clique component and misses every other component of $G[P]$.
+Distinct portals of this latter form meet distinct clique components.
+The partner of every portal of the latter form also meets $\Dout$.
+If the former form occurs, all other $P$-components are cliques.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We first show that $G[D]$ cannot be a clique complete to $N(D)$.
+Suppose it is and choose $d\in D$. Since $D$ contains $C_1$, $d$
+has a surviving true twin. Lemma~\ref{s:twin-deletion} supplies a
+separating pair $S$ of $G-d$, every component of $(G-d)-S$ meeting
+$N_G(d)\setminus S$. A surviving vertex of $D\setminus\{d\}$ would
+connect all these neighbours, putting all components together.
+Thus $D\setminus\{d\}\subseteq S$, forcing
+$|D|=3$, $D=V(C_1)$ and $S=D\setminus\{d\}$.
+But every component of $G-D$ meets $N(D)\subseteq V(Q_0)$, and
+$Q_0$ remains intact. Hence $(G-d)-S=G-D$ is connected, a contradiction.
+Lemma~\ref{lem:f-comp}'s characterization of $f=1$ now proves
+$X_2\ne\varnothing$.
+For every $x\in X_2$ the set
+\begin{equation}\label{s:rootedD}
+ \{x\}\cup E_D(x)\cup E_P(x)
+\end{equation}
+induces a tree: $\Dout$ and the $P$-components are mutually
+anticomplete, and each forest component has one root edge.
+Thus $f_D(x)+F(x)\leq4$ and $F(x)\leq2$.
+Every portal has a $P$-neighbour, so $F(x)\geq1$.
+
+If some $H_j$ had weight three, $x$ would miss it by
+Lemma~\ref{lem:f-comp}.  The tree \eqref{s:rootedD}, of order at
+least four, would be anticomplete to a five-tree in $H_j$.
+Separation gives $2+3+1=6$.  This proves (a).
+Theorem~\ref{thm:s-shortfall} gives a component with $b_j>\omega_j$.
+A clique has $b_j=1$ by Lemma~\ref{lem:f-join}, so this component has
+weight two and $b_j\geq3$.  Lemmas~\ref{lem:f-join} and
+\ref{lem:f-alpha} give its non-join property, an induced $P_4$, and
+independence number at least three.  In view of (a) its tree number
+is exactly four.  This proves (b); (c) was established above.
+
+Fix this $H_1$ and an induced four-vertex tree $T_4$ in it.
+Take \emph{any} $x\in X_2$.  If $x$ meets $H_1$, then
+$f_{H_1}(x)\geq2$, and \eqref{s:rootedD} forces
+$f_D(x)=f_{H_1}(x)=F(x)=2$.  It meets no other $P$-component.
+Lemma~\ref{lem:f-mask}(b) gives uniqueness of the mask $A_1$.
+It is proper, since $f_{H_1}(V(H_1))=\alpha(H_1)\geq3$.
+Lemma~\ref{lem:f-portalmask}(a) excludes a Type-1 portal with this
+proper value-two mask in the split component $H_1$, and
+Lemma~\ref{lem:f-portalmask}(c) gives at most one Type-2 portal
+with this exact $P$-neighbourhood.
+
+If $x$ misses $H_1$, the tree \eqref{s:rootedD} is anticomplete to
+$T_4$.  Separation implies
+$\lceil(1+f_D(x)+F(x))/2\rceil+2+1\leq5$, hence
+$1+f_D(x)+F(x)\leq4$.
+Since $f_D(x)\geq2$ and $F(x)\geq1$, equality forces
+$f_D(x)=2,F(x)=1$.  The characterization of $f=1$ shows that $x$
+fully meets exactly one clique component $K$.
+It cannot be a singleton interval: the two adjacent $P$-vertices
+would both belong to $K$ but lie in different path blocks of $K$,
+contradicting $b(K)=1$.
+It is therefore Type 2.  Distinct such portals have different
+cliques by Lemma~\ref{lem:f-portalmask}(c).
+This reasoning applies to every $x\in X_2$, whether or not a portal
+meeting $H_1$ exists.
+
+Suppose the portal $x^*$ meeting $H_1$ exists.
+Its tree \eqref{s:rootedD} has order five.  Any other nonclique
+$P$-component would contain a three-vertex induced tree anticomplete
+to it, and separation would give $3+2+1=6$.  Hence all other
+components are cliques.
+
+Finally let $x\in X_2$ be any clique portal, and let $u$ be its partner.
+Write $J_s$ for their interval. Suppose $u$ misses $\Dout$.  If any interior vertex of $R_s$ lay in,
+or had a neighbour in, $\Dout$, the connected interior of $R_s$
+would belong to that component of $G-(P\cup\Sall)$.
+Its last vertex would then give $u$ a neighbour in $\Dout$.
+Thus $V(R_s)\setminus\{x\}$ is disjoint from and anticomplete to
+$\Dout$; this also holds when the interior is empty.
+Disjoint portal masks and completeness of $x$ to $K$ imply that
+$u$ misses $K$.  Choose $k\in K$.  The set
+\[
+ V(R_s)\cup E_D(x)\cup\{k\}\cup E_P(u)
+\]
+induces a tree of order at least $2+2+1+1=6$.
+Its backbone is the induced path $R_s$; its other edges are $xk$,
+the forest edges, and one attachment edge per component at $x$ or
+$u$.  The path interior misses $P$, its part other than $x$ misses
+$\Dout$, $\Dout$ misses $P$, $u$ misses $K$, and $x$ misses every
+component supporting $E_P(u)$.  Distinct $P$-components are
+anticomplete.  These facts exclude every other pair.
+The contradiction proves the final assertion of (d).
+\end{proof}

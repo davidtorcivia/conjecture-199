@@ -1,0 +1,2 @@
+{"event": "start", "args": {"n": 14, "k": 5, "seconds": 30.0, "prefix": "strong14_on", "tree": 5, "no_lemmas": false, "no_closure": false, "no_ham": false, "fix": "strong14.json", "proof": false}, "revision": 2, "static": 93586, "vars": 33129, "resumed": 0}
+{"event": "end", "result": "UNSAT", "n": 14, "alpha": 5, "seconds": 0.079257667, "iterations": 1, "stats": {"ham": 3}, "solver": {"restarts": 1, "conflicts": 48, "decisions": 28249, "propagations": 53006}}

@@ -1,0 +1,36 @@
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=0 confl=0 time=0.02s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=0 confl=0 time=0.02s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=0 confl=0 time=0.02s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=0 confl=0 time=0.02s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=0 confl=0 time=0.02s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=0 confl=0 time=0.02s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=0 confl=0 time=0.02s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=0 confl=0 time=0.02s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=0 confl=0 time=0.02s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=0 confl=0 time=0.02s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=0 confl=0 time=0.02s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=0 confl=0 time=0.03s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=0 confl=0 time=0.03s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=0 confl=0 time=0.03s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=0 confl=0 time=0.03s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=0 confl=0 time=0.03s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=0 confl=0 time=0.03s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=163 confl=19064 time=2.09s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=213 confl=31161 time=3.34s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=236 confl=43014 time=4.55s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=279 confl=54338 time=5.52s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=204 confl=82391 time=7.03s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=319 confl=81967 time=8.50s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=381 confl=93665 time=9.73s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=343 confl=99000 time=10.02s
+[n=15 a=5] iter=500 confl=129615 clauses=200977 time=14.0s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=348 confl=191829 time=18.82s
+[n=15 a=5] iter=500 confl=178524 clauses=206221 time=19.8s
+[n=15 a=5] iter=500 confl=180639 clauses=208665 time=19.9s
+[n=15 a=5] iter=500 confl=220610 clauses=221458 time=23.7s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=564 confl=211315 time=24.13s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=665 confl=257360 time=29.32s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=601 confl=272115 time=31.69s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=392 confl=342470 time=35.66s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=372 confl=371784 time=37.93s
+UNSAT n=15 alpha=5 tree<=5 lem=1 iters=644 confl=480955 time=56.60s

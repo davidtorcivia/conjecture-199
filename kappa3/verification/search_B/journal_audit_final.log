@@ -1,0 +1,19 @@
+n14_a4.lazy.jsonl {"tree": 36904, "connectivity": 426, "alpha": 26, "ham": 341, "cut3": 304}
+n15_a4.lazy.jsonl {"tree": 38669, "connectivity": 540, "starcount": 6, "cut3": 20}
+n15_a5.lazy.jsonl {"tree": 44182, "connectivity": 1229, "cut3": 117, "starcount": 18}
+n15_a6.lazy.jsonl {"tree": 41030, "connectivity": 1760, "starcount": 2}
+n15_a7.lazy.jsonl {"tree": 8847, "connectivity": 320}
+n16_a4.lazy.jsonl {"tree": 34057, "connectivity": 600, "starcount": 232, "ham": 6, "alpha": 8}
+n16_a5.lazy.jsonl {"tree": 45360, "connectivity": 1380, "starcount": 779, "ham": 66}
+n16_a6.lazy.jsonl {"tree": 35645, "connectivity": 1240, "starcount": 132}
+n16_a7.lazy.jsonl {"starcount": 9214, "tree": 15948, "connectivity": 660}
+n16_a8.lazy.jsonl {"starcount": 25789, "tree": 4501, "connectivity": 120}
+n17_a5.lazy.jsonl {"starcount": 79108, "tree": 77965, "connectivity": 1860, "ham": 208, "cut3": 2}
+n17_a6.lazy.jsonl {"starcount": 25350, "tree": 60594, "connectivity": 2240}
+n17_a7.lazy.jsonl {"starcount": 24271, "tree": 35582, "connectivity": 1240}
+n17_a8.lazy.jsonl {"starcount": 40676, "tree": 13392, "connectivity": 300}
+n18_a5.lazy.jsonl {"starcount": 86286, "tree": 110116, "connectivity": 2205, "cut3": 173, "ham": 87, "alpha": 6}
+n18_a6.lazy.jsonl {"starcount": 69581, "tree": 104272, "connectivity": 3802, "ham": 27, "cut3": 34}
+n18_a7.lazy.jsonl {"starcount": 61148, "tree": 72322, "connectivity": 2560}
+n18_a8.lazy.jsonl {"starcount": 26309, "tree": 32409, "connectivity": 820}
+n18_a9.lazy.jsonl {"starcount": 156935, "tree": 4457, "connectivity": 20}

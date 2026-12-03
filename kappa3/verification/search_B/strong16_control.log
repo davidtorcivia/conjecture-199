@@ -1,0 +1,3 @@
+{'n': 16, 'kappa': 3, 'tree': 5, 'alpha': 5, 'toughness': '5/4', 'ham': True, 'traceable': True}
+{'event': 'end', 'result': 'FOUND', 'n': 16, 'alpha': 5, 'seconds': 0.368843375, 'iterations': 1, 'stats': {}, 'solver': {'restarts': 0, 'conflicts': 52, 'decisions': 40394, 'propagations': 81024}}
+{'event': 'end', 'result': 'UNSAT', 'n': 16, 'alpha': 5, 'seconds': 0.37211220899999997, 'iterations': 1, 'stats': {'ham': 3}, 'solver': {'restarts': 0, 'conflicts': 52, 'decisions': 40394, 'propagations': 81024}}

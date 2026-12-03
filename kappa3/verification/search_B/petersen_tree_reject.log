@@ -1,0 +1,2 @@
+{"event": "start", "args": {"n": 10, "k": 4, "seconds": 20.0, "prefix": "petersen_tree_reject", "tree": 5, "no_lemmas": true, "no_closure": false, "no_ham": false, "fix": "petersen.json", "proof": false}, "static": 6073, "vars": 3125, "resumed": 0}
+{"event": "end", "result": "UNSAT", "n": 10, "alpha": 4, "seconds": 0.010450207999999996, "iterations": 1, "stats": {"tree": 40}, "solver": {"restarts": 0, "conflicts": 0, "decisions": 0, "propagations": 252}}

@@ -1,0 +1,2 @@
+{"event": "start", "args": {"n": 6, "k": 3, "seconds": 20.0, "prefix": "ham_on_reject", "tree": 5, "no_lemmas": true, "no_closure": true, "no_ham": false, "fix": "k33.json", "proof": false}, "static": 117, "vars": 57, "resumed": 0}
+{"event": "end", "result": "UNSAT", "n": 6, "alpha": 3, "seconds": 0.0006570000000000013, "iterations": 1, "stats": {"ham": 3}, "solver": {"restarts": 0, "conflicts": 0, "decisions": 0, "propagations": 57}}

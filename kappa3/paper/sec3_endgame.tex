@@ -1,0 +1,475 @@
+\section{The endgame}\label{sec:endgame}
+We pair the classified portals, show that they form a clique with a
+common neighbourhood in $D$, and determine the structure of $D$.
+The resulting interval interiors then supply explicit cycle merges,
+contradicting the minimum choice of the factor.
+
+\begin{theorem}[Traceability at connectivity three]\label{thm:e-main}
+Every connected graph $G$ with $\kappa(G)=3$ and $\tree(G)\leq5$
+has a Hamiltonian path.
+\end{theorem}
+
+\begin{proof}
+Suppose otherwise, and choose $G$ of minimum order among connected
+nontraceable graphs with $\kappa(G)=3$ and $\tree(G)\le5$.
+Use the setup of Section~\ref{sec:foundations}. By
+Theorem~\ref{thm:s-lockdown}, fix $H_1$ with
+$b_1\ge3$, $\tree(H_1)=4$ and $\alpha(H_1)\ge3$, and fix an induced
+four-vertex tree $T_4$ in $H_1$.
+
+The same theorem classifies every member of the nonempty set $X_2$.
+Call a member with $F(x)=1$ a \emph{clique portal}, and denote its
+unique, fully met component by $K_x$. Distinct clique portals meet
+distinct cliques. The only other possible member, denoted $x^*$ when
+it exists, has $N_P(x^*)=A_1$, the unique value-two mask of $H_1$;
+then all other $P$-components are cliques. Every member of $X_2$ is
+Type~2 and has $f_D(x)=2$.
+
+Throughout, a tree of order at least six is forbidden. A tree of order
+at least five anticomplete to $T_4$ is also forbidden by
+Lemma~\ref{lem:f-sep}, whose explicit shortest-path construction gives
+order at least $3+2+1=6$.
+
+\medskip\noindent
+\emph{Step 1: pairing the vertices of $X_2$.}
+Fix $x\in X_2$, let $u$ be the opposite portal of its Type-2 interval
+$J_s$, and let $R=R_s$ be a shortest $x$--$u$ path in $G[V(J_s)]$.
+The path is induced and its interior misses $P$. If $u$ misses
+$\Dout$, then $V(R)\setminus\{x\}$ is disjoint from and anticomplete
+to $\Dout$: otherwise the connected interior of $R$ lies in the
+component $\Dout$ and its last vertex gives a neighbor of $u$ in
+$\Dout$. With empty interior the assertion follows directly from
+$u$ missing $\Dout$. This observation also excludes edges from the
+interior to any forest chosen in $\Dout$.
+
+First suppose $x=x^*$. If $u$ meets $H_1$, its nonempty mask there is
+disjoint from $A_1$, by Lemma~\ref{lem:f-rigid}. Thus
+Lemma~\ref{lem:f-mask}(c) gives $f_{H_1}(u)\geq4$.
+A neighbor $d\in\Dout$ of $u$ would make
+\[
+ \{d,u\}\cup E_{H_1}(u)
+\]
+an induced tree of order at least six: $d$ misses $P$ and the forest
+has one $u$-edge per component. Hence $u$ misses $\Dout$.
+Apply Lemma~\ref{lem:f-f2} to $H_1,A_1$. Its components outside
+$A_1$ are cliques $K_1,\ldots,K_h$, with $h\geq2$, having disjoint
+nonempty collars $B_i=N_{A_1}(K_i)$. A collar $B_i$ misses every
+$K_j$ with $j\neq i$. Choose $l_1\in N_{H_1}(u)\cap K_1$,
+renumbering these cliques if necessary, and $c_2\in B_2$.
+Then
+\[
+ V(R)\cup E_D(x^*)\cup\{c_2,l_1\}
+\]
+induces a tree of order $|V(R)|+2+2\geq6$.
+Besides the path and forest edges, the edges are the forest
+attachments at $x^*$, $x^*c_2$, and $ul_1$.
+The pairs $uc_2,x^*l_1,c_2l_1$ are nonedges by mask disjointness
+and the collar decomposition. Both chosen $P$-vertices miss
+$\Dout$ and the interior of $R$, and $R-x^*$ misses $\Dout$.
+This is a contradiction, so $u$ misses $H_1$.
+
+All other $P$-components are cliques in this case. Choose
+$k\in N_P(u)$ in one of them. If $u$ misses $\Dout$, the set
+\[
+ V(R)\cup E_D(x^*)\cup E_{H_1}(x^*)\cup\{k\}
+\]
+induces a tree of order at least $2+2+2+1=7$.
+The two forests attach only at $x^*$, and $k$ attaches only at $u$;
+there are no cross-branch edges, because the supports are distinct,
+$\Dout$ misses $P$, $u$ misses $H_1$, and $R-x^*$ misses $\Dout$.
+Therefore $u$ meets $\Dout$.
+
+If $x^*u$ is absent, take a shortest path $B$ in $G[\Dout]$ between
+$N_D(x^*)$ and $N_D(u)$, allowing one vertex if these sets intersect.
+Then
+\[
+ \{x^*,u\}\cup V(B)\cup E_{H_1}(x^*)\cup\{k\}
+\]
+is an induced tree of order at least six. Shortestness makes
+$(x^*,B,u)$ induced, and the two $P$-attachments meet only their
+respective roots; $\Dout$ misses $P$. Thus $x^*u$ is an edge.
+If $d\in N_D(x^*)\mathbin{\triangle}N_D(u)$, the set
+\[
+ \{d,x^*,u\}\cup E_{H_1}(x^*)\cup\{k\}
+\]
+is an induced six-vertex tree. Its edges are $x^*u$, exactly one
+edge from $d$ to these roots, the forest attachments at $x^*$,
+the forest edges, and $uk$; all other pairs are excluded as above.
+Consequently $N_D(x^*)=N_D(u)$ and $u\in X_2$.
+Finally, if $F(u)\geq2$, the set
+\[
+ \{x^*,u\}\cup E_{H_1}(x^*)\cup E_P(u)
+\]
+is an induced tree of order at least six, with backbone $x^*u$ and
+forests on distinct components at its ends. Hence $F(u)=1$ and
+$u$ is a clique portal.
+
+Now suppose $x$ is a clique portal, complete to $K_x$, and its partner
+$u$ is not $x^*$. (A pair containing $x^*$ has just been settled.)
+Choose $k_x\in K_x$. Mask disjointness makes $u$ miss all of $K_x$.
+Theorem~\ref{thm:s-lockdown}(d) gives that $u$ meets $D$.
+
+Suppose $f_D(u)=1$. Then $G[\Dout]$ is a clique complete to $u$.
+Since $f_D(x)=2$, $x$ has both a neighbor $d_1$ and a nonneighbor
+$d_2$ in $\Dout$. According as $xu$ is present or absent, take the
+vertex set
+\[
+ \{d_2,u,x,k_x\}\cup E_P(u)
+ \quad\hbox{or}\quad
+ \{k_x,x,d_1,u\}\cup E_P(u).
+\]
+The displayed four vertices, in that order, form an induced path;
+attach the forest at $u$. The chosen $D$-vertex misses $P$, $u$
+misses $K_x$, and $x$ misses the forest's components, so these are
+induced trees of order $4+F(u)$. If $F(u)\geq2$ this is impossible
+directly. If $F(u)=1$, $u$ is complete to one clique distinct from
+$K_x,H_1$; the five-vertex tree is anticomplete to $T_4$, again
+impossible. Thus $u\in X_2$, and the classification makes it a
+clique portal with $K_u\neq K_x,H_1$.
+
+Choose $k_u\in K_u$. If $xu$ is absent, a shortest $D$-path $B$
+between their neighborhoods gives the induced tree on
+\[
+ \{k_x,x\}\cup V(B)\cup\{u,k_u\}.
+\]
+Its order is at least five and it is anticomplete to $T_4$.
+Shortestness excludes backbone chords, the private cliques are
+distinct, and $\Dout$ misses $P$. Thus $xu$ is present.
+If $d\in N_D(x)\mathbin{\triangle}N_D(u)$, the set
+$\{d,k_x,x,u,k_u\}$ induces a five-vertex tree anticomplete to $T_4$:
+its edges are $k_xx,xu,uk_u$ and exactly one of $dx,du$.
+Hence the $D$-neighborhoods agree. We have proved that every member
+of $X_2$ has its opposite portal in $X_2$, that the two portals are
+adjacent, and that their $D$-neighborhoods coincide. The two portal
+classes and the already settled pair containing $x^*$ exhaust the
+possibilities.
+
+\medskip\noindent
+\emph{Step 2: a clique of pairs with one common mask.}
+Intervals have disjoint vertex sets, so Step 1 writes
+\[
+ X_2=W_{s_1}\mathbin{\dot\cup}\cdots\mathbin{\dot\cup}W_{s_t},
+ \qquad t\geq1.
+\]
+Each pair is an edge with equal nonempty $D$-neighborhoods.
+For every clique portal $p$ choose $k_p\in K_p$; these private
+cliques are distinct for distinct portals.
+
+Consider two pairs consisting of clique portals, say $\{p,p'\}$
+and $\{q,q'\}$. If no cross edge exists, a shortest $D$-path $B$
+between the neighborhoods of $p,q$ gives the induced tree
+\[
+ \{k_p,p\}\cup V(B)\cup\{q,k_q\},
+\]
+of order at least five, anticomplete to $T_4$.
+The private leaves meet only their roots, and shortestness excludes
+all chords on $(p,B,q)$. Thus a cross edge exists; relabel so that
+$pq$ is present. If $pq'$ is absent, $(k_p,p,q,q',k_{q'})$ is an
+induced five-vertex path anticomplete to $T_4$. Hence $pq'$ is
+present. If $p'q$ is absent, $(k_q,q,p,p',k_{p'})$ gives the same
+contradiction, so $p'q$ is present. Finally, if $p'q'$ is absent,
+$(k_{p'},p',q,q',k_{q'})$ gives the contradiction. Each path has
+only its displayed edges because its endpoint leaves belong to
+private, distinct components and its only possible portal chord
+is the stipulated missing edge. Thus all four cross edges exist.
+A vertex $d\in N_D(p)\mathbin{\triangle}N_D(q)$ would make
+$\{d,k_p,p,q,k_q\}$ a five-vertex tree anticomplete to $T_4$,
+with edges $k_pp,pq,qk_q$ and exactly one edge incident with $d$.
+Hence the two pairs have the same $D$-mask.
+
+It remains to compare $\{x^*,u\}$ with a pair $\{q,q'\}$ of
+clique portals. If $x^*$ misses both $q,q'$, take a shortest
+$D$-path $B$ between its neighborhood and that of $q$.
+The set
+\[
+ \{x^*,q,k_q\}\cup V(B)\cup E_{H_1}(x^*)
+\]
+induces a tree of order at least six. Its backbone is
+$(x^*,B,q,k_q)$ and the forest attaches only at $x^*$; shortestness,
+the private clique, and $\Dout$ being anticomplete to $P$ exclude
+all extra edges. Thus, after exchanging $q,q'$, $x^*q$ is present.
+If $x^*q'$ is absent, the set
+\[
+ \{x^*,q,q',k_{q'}\}\cup E_{H_1}(x^*)
+\]
+is an induced six-vertex tree, on backbone $(x^*,q,q',k_{q'})$.
+The two clique portals miss $H_1$, the private leaf misses $x^*,q$,
+and the only possible backbone chord is the absent $x^*q'$.
+Thus $x^*$ sees both portals. For
+$d\in N_D(x^*)\mathbin{\triangle}N_D(q)$, the set
+\[
+ \{d,x^*,q,k_q\}\cup E_{H_1}(x^*)
+\]
+is an induced six-vertex tree: add the pendant $d$ at exactly one
+end of $x^*q$, with the forest at $x^*$ and leaf at $q$.
+The same nonadjacencies apply. Therefore all four portals have
+the same $D$-mask, by the within-pair equalities.
+
+If $u$ misses both $q,q'$, a common $D$-neighbor $d$ makes
+$(k_u,u,d,q,k_q)$ an induced five-vertex path anticomplete to $T_4$.
+If $u$ sees exactly one of $q,q'$, name that vertex $q$; then
+$(k_u,u,q,q',k_{q'})$ is such a path. In the first path $uq$ is
+absent, $d$ misses $P$, and the two leaves are private; in the
+second the only possible portal chord $uq'$ is absent and again
+the leaves are private. These are all possibilities other than
+$u$ seeing both. Hence all four cross edges exist in this case too.
+We conclude that $X_2$ is a clique and that there is a nonempty set
+$D_0\subseteq\Dout$ with
+\begin{equation}\label{e:common-mask}
+ N_D(x)=D_0\quad(x\in X_2),\qquad f_D(D_0)=2.
+\end{equation}
+The last equality follows from the value of any member of $X_2$.
+
+\medskip\noindent
+\emph{Step 3: the whole boundary and the number of pairs.}
+Use the deleted-edge sequences $L_C(a,b)$ and the two-cycle merge
+\eqref{f:two-cycle} from Lemma~\ref{lem:f-merge}.
+
+\begin{claim}[Interior neighbours of classified portals]\label{e:interior-neighbours}
+Every interval-interior vertex adjacent to a member of $X_2$ belongs to $D$.
+\end{claim}
+\begin{proof}
+Let $x\in X_2$ meet such a vertex $v\notin D$. Then $v$ lies in a
+different component of $G-(P\cup\Sall)$ and misses both $D$ and $P$.
+Consequently
+\begin{equation}\label{e:interior-tree}
+\{v,x\}\cup E_D(x)\cup E_P(x)
+\end{equation}
+induces a tree: its only edges besides the two rooted forests are $vx$;
+the forests have one attachment per component and their supports are
+anticomplete. Its order is six if $x=x^*$, and otherwise five and it is
+anticomplete to $T_4$. Both are impossible.
+\end{proof}
+
+Let $Y=N_G(\Dout)\setminus X_2$ and suppose $Y\neq\varnothing$.
+Every $y\in Y$ has $f_D(y)=1$, so $G[\Dout]$ is a clique complete
+to every vertex of $Y$. We first show $|D_0\cap V(C_1)|\leq1$.
+Otherwise choose distinct $d_1,d_2$ in this intersection and reorder
+the cycle on its clique vertex set to make $d_1d_2$ an edge.
+Explicitly, if the remaining vertices are $e_1,\ldots,e_m$, use
+$(d_1,d_2,e_1,\ldots,e_m,d_1)$; every edge exists in the clique.
+This preserves the cycle count and $Q_0$.
+Choose an $X_2$ interval with portals $x,u$. If it has two vertices,
+apply \eqref{f:two-cycle} with
+$(A,B;p,q;c,d)=(C_z,C_1;x,u;d_1,d_2)$.
+The new edges $xd_1,ud_2$ exist by \eqref{e:common-mask}.
+
+If the interval has an interior, let $v$ be its first interior
+vertex adjacent to $x$ on $C_z$. Claim~\ref{e:interior-neighbours} gives $v\in D$. It is distinct
+from $d_1,d_2$, so $vd_2$ exists in the clique $G[D]$.
+Use \eqref{f:two-cycle} with
+$(C_z,C_1;x,v;d_1,d_2)$, whose new edges are $xd_1,vd_2$.
+This proves the claimed intersection bound.
+
+Choose distinct $a,b\in V(C_1)\setminus D_0$, possible since a
+cycle has at least three vertices. They are true twins in the
+whole graph $G$, with
+\[
+ N_G(a)=(\Dout\setminus\{a\})\cup Y.
+\]
+Indeed, $G[\Dout]$ is a clique, $Y$ is complete to it, $X_2$
+misses $a,b$, and $N_G(\Dout)\subseteq\Sall$ excludes all other
+external neighbors. Lemma~\ref{s:twin-deletion} gives a separating
+pair $S$ of $G-a$ with every component meeting $N_G(a)\setminus S$.
+If a vertex $d\in\Dout\setminus\{a\}$ survives $S$, it is adjacent
+to every other surviving neighbor of $a$. The vertex $d$ itself
+and all these neighbors therefore lie in one component, contradicting
+the preceding property of $S$. Hence
+$\Dout\setminus\{a\}\subseteq S$. Since $|\Dout|\geq|V(C_1)|\geq3$
+and $|S|=2$, this forces $\Dout=V(C_1)$ of order three and
+$S=\Dout\setminus\{a\}$.
+But $(G-a)-S=G-\Dout$ is connected: every component meets
+$N_G(\Dout)$ by connectedness of $G$, and all these neighbors lie
+on the intact path $Q_0\subseteq G-\Dout$. This is a contradiction.
+Thus
+\begin{equation}\label{e:boundary}
+ N_G(\Dout)=X_2.
+\end{equation}
+This set separates the nonempty $\Dout$ from $H_1$.
+Connectivity three gives $2t=|X_2|\geq3$, hence $t\geq2$ and
+$|X_2|\geq4$.
+
+\medskip\noindent
+\emph{Step 4: the structure inside $\Dout$.}
+By \eqref{e:common-mask} and the local conclusions of
+Lemma~\ref{lem:f-f2}, we have:
+\begin{enumerate}[label=(\roman*)]
+\item $\alpha(G[D_0])\leq2$;
+\item every component $K$ of $G[\Dout\setminus D_0]$ is a clique,
+complete to its nonempty collar $A_K=N_{D_0}(K)$;
+\item distinct such components have disjoint collars;
+\item $A_K$ is complete to $D_0\setminus A_K$.
+\end{enumerate}
+Only these local conclusions are used; no no-join assumption on
+$G[\Dout]$ and no lower bound on the number of components outside
+$D_0$ is asserted. If $D_0=\Dout$, (ii)--(iv) are vacuous and (i)
+follows directly from $f_D(D_0)=\alpha(G[D_0])=2$.
+
+Every component $K$ in (ii) is in fact a singleton. Suppose it
+contains distinct $a,b$. By \eqref{e:boundary}, no vertex of $K$
+has a neighbor outside $\Dout$, since $X_2$ sees precisely $D_0$.
+Thus $a,b$ are true twins in $G$, with
+\[
+ N_G(a)=(K\setminus\{a\})\cup A_K.
+\]
+Apply Lemma~\ref{s:twin-deletion}, obtaining a separating pair $S$.
+If a vertex of $K\setminus\{a\}$ survives, it connects all surviving
+neighbors of $a$, which is impossible because every component of
+$(G-a)-S$ meets these neighbors. Hence $K\setminus\{a\}\subseteq S$.
+If this set has more than two vertices there is already a
+contradiction. Otherwise at most one vertex of $S$ is outside $K$.
+Choose $x_0\in X_2\setminus S$, possible since $|X_2|\geq4$.
+All surviving neighbors of $a$ are now exactly $A_K\setminus S$,
+and they are adjacent to $x_0$. They lie in one component of
+$(G-a)-S$, whereas every component must contain one of them.
+This is the required contradiction.
+
+Consequently $\Dout\setminus D_0$ is independent. For any simple
+cycle $C\subseteq G[\Dout]$, every vertex has a cycle neighbor
+in $D_0$: an outside vertex has both neighbors there; a vertex in
+$D_0$ cannot have both cycle neighbors outside $D_0$, since those
+would be distinct singleton components with overlapping collars.
+Moreover $C$ has an edge with both ends in $D_0$. Otherwise,
+independence of $\Dout\setminus D_0$ would force alternation, giving
+a $D_0$-vertex with two outside cycle neighbors. We have proved
+\begin{equation}\label{e:cycle-property}
+ \begin{gathered}
+ \text{every vertex of every cycle in $G[\Dout]$ has a cycle
+ neighbor in $D_0$,}\\
+ \text{and every such cycle contains an edge in $G[D_0]$.}
+ \end{gathered}
+\end{equation}
+
+\medskip\noindent
+\emph{Step 5: interval interiors and a clique missing $C_1$.}
+Fix an edge $d_ad_b$ of $C_1$ with $d_a,d_b\in D_0$, supplied by
+\eqref{e:cycle-property}. Write $W_{s_i}=\{x_i,u_i\}$.
+Each $J_{s_i}$ has at least three vertices: a two-vertex interval
+would give \eqref{f:two-cycle} with
+$(C_z,C_1;x_i,u_i;d_a,d_b)$, using $x_id_a,u_id_b$.
+Let $v_i,w'_i$ be the interior neighbors of $x_i,u_i$, respectively,
+on that interval. They can coincide if the interval has three vertices.
+Claim~\ref{e:interior-neighbours} puts both $v_i,w'_i$ in $D$.
+The connected interior of
+$J_{s_i}$ lies entirely in $\Dout$, and its two end vertices belong
+to $D_0$ by their portal edges and \eqref{e:common-mask}.
+
+Neither end vertex meets $V(C_1)$. Indeed, write $p,v$ for the portal and interior neighbour at either end; if $vc\in E(G)$ for $c\in V(C_1)$, choose a cycle
+neighbor $c^*\in D_0$ of $c$ by \eqref{e:cycle-property}.
+Then \eqref{f:two-cycle} with $(C_z,C_1;p,v;c^*,c)$ uses the
+new edges $pc^*$ and $vc$ and merges the cycles.
+Define
+\[
+ U=\{d\in D_0\setminus V(C_1):N_G(d)\cap V(C_1)=\varnothing\}.
+\]
+We have $v_i,w'_i\in U$ for every $i$, so $U\neq\varnothing$.
+Also $U$ is a clique: two nonadjacent vertices of $U$, together with
+$d_a$, would be an independent triple in $D_0$, contradicting (i).
+
+\medskip\noindent
+\emph{Step 6: the final cycle merges.}
+First observe that if
+$y\in\Dout\setminus(U\cup V(C_1))$ has a neighbor $a\in U$,
+then $y$ has a neighbor in $V(C_1)$. If $y\in D_0$, this is exactly
+the definition of $U$. Otherwise $\{y\}$ is a singleton component
+outside $D_0$ whose collar $A_{\{y\}}$ contains $a$. If $d_a$ were
+outside that collar, property (iv) would force $ad_a$ to be an
+edge, contrary to $a\in U$. Hence $yd_a$ is an edge, proving
+the observation also when $y\notin D_0$.
+
+\emph{Case 6A.} Suppose some $J_{s_k}$ has an interior vertex
+outside $U$. Starting from $x_k$ and walking along its interior,
+which starts in $U$ and lies in $\Dout$, let $y$ be the first vertex
+outside $U$, and let $a\in U$ be its predecessor. The edge $ay$
+is an old edge of $C_z$. The observation gives $yc$ with
+$c\in V(C_1)$; choose a $C_1$-neighbor $c^*\in D_0$ of $c$.
+Orient $C_z$ so that $a\to y$ is forward. Since $t\geq2$, choose
+a different $X_2$ interval and denote its forward exit edge by
+$w\to u$, with $w\in U$ and $u\in X_2$. Different intervals are
+disjoint, so $w\neq a$ and $wa$ is an edge of the clique $U$.
+Removing $ay,wu$ leaves the two directed paths
+\[
+ Q_1=(u,q_1,\ldots,q_h,a),\qquad
+ Q_2=(y,r_1,\ldots,r_p,w),
+\]
+where a displayed internal list is allowed to be empty.
+The explicit new cycle is
+\begin{equation}\label{e:merge-6a}
+ a,q_h,\ldots,q_1,u,\ L_{C_1}(c^*,c),\
+ y,r_1,\ldots,r_p,w,a.
+\end{equation}
+Its new edges are $uc^*$, by $X_2$--$D_0$ completeness, $cy$,
+by the observation, and $wa$, by the clique property of $U$.
+All remaining edges are old edges traversed in one of their two
+directions. The first segment traverses $Q_1$ backwards and the
+last traverses $Q_2$ forwards; these paths partition $V(C_z)$.
+The middle segment visits each vertex of $C_1$ once. Thus
+\eqref{e:merge-6a} is a simple cycle on precisely
+$V(C_z)\cup V(C_1)$, with its final $a$ only closing the cycle.
+The vertex $z$ occurs once and both old edges at $z$ survive, since
+neither removed edge is incident with $z$. Replacing the two cycles
+by this one contradicts minimality of the factor's cycle count.
+
+\emph{Case 6B.} Suppose every interior vertex of every $X_2$
+interval lies in $U$. Connectedness of $G[\Dout]$, together with
+$U\neq\varnothing$ and its anticompleteness to the nonempty
+$V(C_1)$, supplies an edge from $U$ to a vertex
+$y\in\Dout\setminus(U\cup V(C_1))$. This vertex is not on $C_z$.
+To see this, a vertex of $V(C_z)\cap\Dout$ is an interval interior
+vertex. Its entire connected interior run lies in $\Dout$, putting
+both portals in $N_G(\Dout)=X_2$. Step 1 identifies the interval as
+one of $J_{s_1},\ldots,J_{s_t}$, so all its interior vertices lie
+in $U$ in the present case. This excludes $y$.
+Consequently $y\in V(C_j)$ for some $j\geq2$. The cycle $C_j$
+is disjoint from $P\cup\Sall$ and connected, so
+$V(C_j)\subseteq\Dout$. In particular, if $r=1$, Case 6B is
+already impossible; no additional cycle is assumed without this
+argument.
+
+\emph{Case 6B(i).} If $V(C_j)\cap U\neq\varnothing$, then $C_j$
+has a crossing edge $ay_0$, where $a\in U$ and $y_0\notin U$.
+The observation gives $y_0c$ for some $c\in V(C_1)$; choose a
+$C_1$-neighbor $c^*\in D_0$ of $c$. The new cycle is
+\begin{equation}\label{e:merge-6bi}
+ L_{C_z}(v_1,x_1),\ L_{C_1}(c^*,c),\ L_{C_j}(y_0,a),\ v_1.
+\end{equation}
+The new edges are $x_1c^*$, by \eqref{e:common-mask}, $cy_0$,
+by the observation, and $av_1$, because $a,v_1$ are distinct
+members of the clique $U$ on different factor cycles.
+Each of the three displayed paths spans its own old cycle, and
+those cycles are disjoint. Hence the sequence visits their union
+once before closing. It retains both old edges at $z$ and replaces
+three factor cycles by one, again a contradiction.
+
+\emph{Case 6B(ii).} Suppose $V(C_j)\cap U=\varnothing$.
+For the original vertex $y$ adjacent to $U$, choose $c\in V(C_1)$
+with $yc$ an edge, and a $C_1$-neighbor $c^*\in D_0$ of $c$.
+By \eqref{e:cycle-property}, $y$ has a $C_j$-neighbor $y'\in D_0$.
+If $y'c^*$ is an edge, use the cycle
+\begin{equation}\label{e:merge-6bii-edge}
+ L_{C_1}(c,c^*),\ L_{C_j}(y',y),\ c.
+\end{equation}
+Its new edges $c^*y'$ and $yc$ are precisely the assumed edge and
+the edge supplied by the observation. The two paths span disjoint
+old cycles, so this merges $C_1,C_j$, leaving $C_z$ unchanged.
+
+If $y'c^*$ is absent, then $v_1,c^*,y'$ are three distinct vertices
+of $D_0$, lying on three different factor cycles. The edge $v_1c^*$
+is absent by $v_1\in U$. Since $\alpha(G[D_0])\leq2$, the edge
+$v_1y'$ must be present. Now use
+\begin{equation}\label{e:merge-6bii-nonedge}
+ L_{C_z}(v_1,x_1),\ L_{C_1}(c^*,c),\ L_{C_j}(y,y'),\ v_1.
+\end{equation}
+The new edges are $x_1c^*$, by completeness, $cy$, by the observation,
+and $y'v_1$, by the independence bound. Each path lists its old
+cycle exactly once, so this is a simple cycle on the union of the
+three old cycles. Both old edges at $z$ survive, and the number
+of factor cycles drops by two.
+
+The alternatives 6A and 6B are exhaustive, as are whether $C_j$
+meets $U$ and whether $y'c^*$ exists within Case 6B. In every case
+the new cycle or cycles leave all other factor cycles unchanged
+and give a 2-factor with fewer cycles. Extra edges of $G^+$ do not
+matter, since a factor cycle need not be induced. These contradictions
+complete the proof.
+\end{proof}

@@ -1,0 +1,1 @@
+{"prefix": "n14_a4", "solver": "glucose42", "result": "UNSAT", "seconds": 50.446762625, "proof_lines": 1151322, "stats": {"restarts": 502, "conflicts": 552926, "decisions": 1008700, "propagations": 789046658}}

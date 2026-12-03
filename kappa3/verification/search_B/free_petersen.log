@@ -1,0 +1,2 @@
+{"event": "start", "args": {"n": 10, "k": 4, "seconds": 20.0, "prefix": "free_petersen", "tree": 7, "no_lemmas": true, "no_closure": false, "no_ham": false, "fix": null, "proof": false}, "static": 6028, "vars": 3125, "resumed": 0}
+{"event": "end", "result": "FOUND", "n": 10, "alpha": 4, "seconds": 0.977037792, "iterations": 1454, "stats": {"tough": 48, "ham": 4362, "connectivity": 226, "tree": 93, "alpha": 38}, "solver": {"restarts": 1008, "conflicts": 20183, "decisions": 1093168, "propagations": 2933270}}

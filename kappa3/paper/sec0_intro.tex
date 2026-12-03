@@ -1,0 +1,20 @@
+\section{Introduction}\label{sec:intro}
+For a graph $G$ let $\tree(G)$ be the largest order of an induced subgraph of $G$ that is a tree, and $\kappa(G)$ its vertex connectivity, with $\kappa(K_n)=n-1$. Conjecture~199 of \emph{Written on the Wall~II} asserts that every connected graph with $\tree(G)\le\kappa(G)+2$ has a Hamiltonian path; a graph with a Hamiltonian path is called \emph{traceable}. The cases $\kappa(G)\le 2$ are proved in~\cite{paper}. This note proves the next case.
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+Every connected graph $G$ with $\kappa(G)=3$ and $\tree(G)\le 5$ is traceable.
+\end{theorem}
+
+The theorem is restated and proved as Theorem~\ref{thm:e-main}. The argument has three parts.
+
+\smallskip\noindent\emph{Section~\ref{sec:foundations}.} Add a new vertex $z$ adjacent to every vertex of $G$. By~\cite{paper} the graph $G+z$ has a spanning subgraph in which every vertex has degree two; choose one with the fewest cycles, and delete $z$ from its cycle to obtain a path $Q_0$. If $G$ is not traceable there is at least one further cycle. We study the set $P$ of all ends of paths obtained from $Q_0$ by reversals and P\'osa rotations~\cite{Posa}, the maximal subpaths of $Q_0-P$ (the \emph{intervals}) and their end vertices (the \emph{portals}), and prove the facts about them that are needed later: the vertices of $P$ have no neighbours outside $P$ and the portals; the components of $G[P]$ meet $Q_0$ in a number of runs that does not depend on the path; and a family of inequalities bounding, for a vertex or an interval outside a component $H$ of $G[P]$, the size of an induced forest of $H$ attached to it.
+
+\smallskip\noindent\emph{Section~\ref{sec:structure}.} A counting argument over the intervals shows that in a non-traceable graph with $\kappa=3$ and $\tree\le5$ some component $H$ of $G[P]$ meets $Q_0$ in more than $\lceil\tree(H)/2\rceil$ runs (Theorem~\ref{thm:s-shortfall}). For a counterexample of minimum order this is sharpened to a precise description of one such component and of the portals attached to the part of the graph containing the other cycles (Theorem~\ref{thm:s-lockdown}).
+
+\smallskip\noindent\emph{Section~\ref{sec:endgame}.} From that description we derive, in six steps, either a smaller counterexample or a spanning subgraph of $G+z$ of the same kind with fewer cycles. Both are impossible.
+
+\subsection*{Status}
+This paper has not been peer reviewed. The proof was developed with large language models, which proposed and wrote the arguments (see the acknowledgements), and was checked in several rounds by separate model sessions, including sessions that saw only this paper; it has not been checked by a human expert or formally verified. The argument given here does not rely on computer search. Separately, the same statement was checked by a computer-assisted route: a reduction to graphs of order between $11$ and~$18$, followed by exhaustive searches. The programs and logs of the searches accompany this paper; the reduction has not been written up, and nothing in this paper depends on either. Corrections are welcome.
+
+\subsection*{Conventions}
+Graphs are finite and simple. For a vertex set $X$, $N(X)$ is the set of vertices outside $X$ with a neighbour in $X$. Two vertex sets are \emph{anticomplete} if there is no edge between them and \emph{complete} if every edge between them is present. A graph is a \emph{join} if its vertex set splits into two non-empty parts complete to each other. The order of a tree or path is its number of vertices.

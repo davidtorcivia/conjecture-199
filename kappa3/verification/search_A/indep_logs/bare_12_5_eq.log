@@ -1,0 +1,1 @@
+UNSAT n=12 K=5 mode=eq lemmas=0 tree<=5 iters=1435 static=13633 lazy=17811 {'tree': 16383, 'cut': 478, 'tough': 65, 'alpha': 0, 'ham': 885} time=13.9s

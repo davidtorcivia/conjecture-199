@@ -1,0 +1,2 @@
+{"event": "start", "args": {"n": 15, "k": 7, "seconds": 60.0, "prefix": "n15_a7", "tree": 5, "no_lemmas": false, "no_closure": false, "no_ham": false, "fix": null, "proof": false}, "revision": 2, "static": 129329, "vars": 45429, "resumed": 0}
+{"event": "end", "result": "UNSAT", "n": 15, "alpha": 7, "seconds": 3.749307375, "iterations": 254, "stats": {"tree": 8847, "connectivity": 320}, "solver": {"restarts": 2459, "conflicts": 57131, "decisions": 2329905, "propagations": 45552820}}

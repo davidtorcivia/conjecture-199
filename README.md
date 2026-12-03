@@ -18,10 +18,18 @@ Under the hypothesis `tree(G) <= kappa(G) + 2`:
 - if `G` is not 1-tough then `G` has a Hamiltonian path (so the conjecture is reduced to 1-tough graphs); the proof uses two finite computer checks;
 - `G` has a spanning subgraph consisting of one path and cycles; for `kappa >= 3` every Tutte-type counting obstruction to a Hamiltonian path is absent; 1-tough graphs with odd `kappa` have a 2-factor;
 - the conjecture holds for `kappa <= 2`, bipartite graphs, claw-free graphs and interval graphs, and (computer-assisted, with exact rational certificates) for split graphs with `kappa <= 11`;
-- for `kappa = 3` the conjecture follows from the Hamiltonicity of 3-connected 1-tough graphs with `tree <= 5`;
+- for `kappa = 3` the conjecture follows from the Hamiltonicity of 3-connected 1-tough graphs with `tree <= 5`; **this case is now proved in a separate paper, see [`kappa3/`](kappa3/)**;
 - examples showing which natural routes fail, including triangle-free graphs satisfying the hypothesis whose independence number exceeds `kappa + 1`.
 
 Several of the smaller results were obtained independently, and formally verified in Lean, by contributors to the [Left to Solve](https://github.com/lefttosolve2/open-math-agents) project; the paper's "Related work" section lists the overlaps.
+
+## Connectivity three (added December 2026, version 1.1)
+
+The directory [`kappa3/`](kappa3/) contains a second paper,
+
+> David Torcivia, *Graffiti Conjecture 199 for connectivity three: a proof without computer search* (2026)
+
+which proves the conjecture for `kappa(G) = 3`: every connected graph with vertex connectivity 3 and no induced tree on six vertices has a Hamiltonian path. It also contains the programs and logs of an independent computer-assisted check of the same statement. See [`kappa3/README.md`](kappa3/README.md) for the status of that proof. The main paper in `paper/` is unchanged from version 1.0.
 
 ## Status
 

@@ -1,0 +1,15 @@
+{
+  "event": "end",
+  "result": "FOUND",
+  "n": 6,
+  "alpha": 3,
+  "seconds": 0.0007073749999999997,
+  "iterations": 1,
+  "stats": {},
+  "solver": {
+    "restarts": 0,
+    "conflicts": 0,
+    "decisions": 0,
+    "propagations": 57
+  }
+}
