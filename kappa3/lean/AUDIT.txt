@@ -1,0 +1,13 @@
+'WrittenOnTheWallII.GraphConjecture199.conjecture199_restricted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WrittenOnTheWallII.GraphConjecture199.conjecture199_connectivity_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'K3.Imported.path_cycles_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3.Imported.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3.component_weight_shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3.boundary_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3.endgame_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3.true_twin_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K3.two_cycle_merge' depends on axioms: [propext, Classical.choice, Quot.sound]

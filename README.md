@@ -29,11 +29,11 @@ The directory [`kappa3/`](kappa3/) contains a second paper,
 
 > David Torcivia, *Graffiti Conjecture 199 for connectivity three: a proof without computer search* (2026)
 
-which proves the conjecture for `kappa(G) = 3`: every connected graph with vertex connectivity 3 and no induced tree on six vertices has a Hamiltonian path. It also contains the programs and logs of an independent computer-assisted check of the same statement. See [`kappa3/README.md`](kappa3/README.md) for the status of that proof. The main paper in `paper/` is unchanged from version 1.0.
+which proves the conjecture for `kappa(G) = 3`: every connected graph with vertex connectivity 3 and no induced tree on six vertices has a Hamiltonian path. It also contains the programs and logs of an independent computer-assisted check of the same statement. That theorem has been formally verified in Lean 4: see [`kappa3/lean/`](kappa3/lean/). See [`kappa3/README.md`](kappa3/README.md) for the status of that proof. The main paper in `paper/` is unchanged from version 1.0.
 
 ## Status
 
-This is a preprint and has not been peer reviewed. The arguments were developed with the help of large language models (Anthropic's Claude models) under the author's direction, and the proofs have not been formally verified. Each section was cross-checked by a separate model session working only from the text, and, where feasible, statements were tested by exhaustive computation on small graphs with independently written programs.
+This is a preprint and has not been peer reviewed. The arguments were developed with the help of large language models (Anthropic's Claude models) under the author's direction, and the proofs in the main paper have not been formally verified (the `kappa = 3` theorem of the second paper has been: see `kappa3/lean/`). Each section was cross-checked by a separate model session working only from the text, and, where feasible, statements were tested by exhaustive computation on small graphs with independently written programs.
 
 In the paper, statements that rely on a computation are marked *computer-assisted*, with a description of what was computed, and a few statements are given as conditional (notably the size bounds in the section on `kappa = 3`). Corrections and comments are welcome.
 
